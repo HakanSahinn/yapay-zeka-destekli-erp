@@ -1,0 +1,44 @@
+[
+  {
+    "phase": "draft",
+    "product": "QA-P-85707941",
+    "account": "QA-A-85707941",
+    "stock": "0.0000",
+    "balance": "0.00"
+  },
+  {
+    "phase": "posted",
+    "product": "QA-P-85707941",
+    "account": "QA-A-85707941",
+    "stock": "2.0000",
+    "balance": "-240.00"
+  },
+  {
+    "phase": "cancelled",
+    "product": "QA-P-85707941",
+    "account": "QA-A-85707941",
+    "stock": "0.0000",
+    "balance": "0.00"
+  },
+  {
+    "phase": "admin_sale_posted",
+    "product": "DEMO-P1",
+    "account": "QA-A-85707941",
+    "stock": "99.0000",
+    "balance": "120.00"
+  },
+  {
+    "phase": "final_admin_sale_cancelled",
+    "product": "DEMO-P1",
+    "account": "QA-A-85707941",
+    "stock": "100.0000",
+    "balance": "0.00"
+  },
+  {
+    "phase": "final_qa_stock",
+    "product": "QA-P-85707941",
+    "account": "QA-A-85707941",
+    "stock": "0.0000",
+    "balance": "0.00"
+  }
+]

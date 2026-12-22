@@ -1,0 +1,28 @@
+PASS: migration matches model
+PASS: idempotent draft retry
+PASS: idempotency payload conflict
+PASS: draft has no stock effect
+PASS: purchase receipt and repeat posting
+PASS: purchase credit including tax
+PASS: sale stock issue
+PASS: sale debit including tax
+PASS: tenant read isolation
+PASS: cross tenant write rejected
+PASS: insufficient stock rolls back
+PASS: failed posting leaves no partial ledger
+PASS: stale concurrent stock version rejected
+PASS: concurrency failure rolls back all changes
+PASS: reversal restores stock exactly once
+PASS: ledger mutation rejected
+PASS: posted financial fields immutable
+PASS: invalid quantity rejected
+PASS: master stale version rejected
+SUCCESS: 19 integration checks
+PASS: anonymous API rejected (401)
+PASS: viewer write rejected (403)
+PASS: missing tenant rejected (403)
+PASS: wrong audience rejected (401)
+PASS: expired JWT rejected (401)
+PASS: invalid signature rejected (401)
+PASS: operator authenticated and DTO validated (400)
+SUCCESS: 26 total SQL/HTTP checks

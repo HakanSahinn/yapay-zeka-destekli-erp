@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "source_sha256": "e1fb46443e6d277130307e44fa6f6e4db69a8b30d4742bfbbbabfc148caf9436",
+  "tenant_id": "00000000-0000-0000-0000-000000000001",
+  "as_of_exclusive": "2026-11-20",
+  "window_days": 30,
+  "windows": 3,
+  "limitations": [
+    "Sales are not unconstrained demand; stockouts are unobserved.",
+    "Source label is supplied by the operator, not independently verified.",
+    "Offline evaluation does not change production models or write SQL."
+  ],
+  "products": {
+    "00000000-0000-0000-0000-000000000002": {
+      "observations": 730,
+      "zero_days": 0,
+      "folds": [
+        {
+          "train_through": "2026-08-21",
+          "test_start": "2026-08-22",
+          "test_end": "2026-09-20",
+          "selected_model": "xgboost",
+          "validation_folds": [
+            {
+              "train_through": "2026-05-23",
+              "validation_start": "2026-05-24",
+              "xgboost": {
+                "mae": 6.6129886945088705,
+                "rmse": 7.805242532168555,
+                "mape_percent": 35.6679299849262,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 31.39076911950413
+              },
+              "seasonal_naive": {
+                "mae": 8.3,
+                "rmse": 11.226456846812058,
+                "mape_percent": 36.24513783233359,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 39.39873417721519
+              }
+            },
+            {
+              "train_through": "2026-06-22",
+              "validation_start": "2026-06-23",
+              "xgboost": {
+                "mae": 5.765263907114664,
+                "rmse": 6.9212775159629665,
+                "mape_percent": 58.61601175867148,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 38.866947688413475
+              },
+              "seasonal_naive": {
+                "mae": 5.033333333333333,
+                "rmse": 6.6257075093909785,
+                "mape_percent": 46.70097669549423,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 33.93258426966292
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 3.183882300059001,
+            "rmse": 3.6881295512345185,
+            "mape_percent": 47.12616383369676,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 32.93671344888621
+          },
+          "baseline_metrics": {
+            "mae": 3.8333333333333335,
+            "rmse": 5.141335753803026,
+            "mape_percent": 52.30044899201245,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 39.6551724137931
+          },
+          "underperformed_baseline": false
+        },
+        {
+          "train_through": "2026-09-20",
+          "test_start": "2026-09-21",
+          "test_end": "2026-10-20",
+          "selected_model": "seasonal_naive",
+          "validation_folds": [
+            {
+              "train_through": "2026-06-22",
+              "validation_start": "2026-06-23",
+              "xgboost": {
+                "mae": 5.765263907114664,
+                "rmse": 6.9212775159629665,
+                "mape_percent": 58.61601175867148,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 38.866947688413475
+              },
+              "seasonal_naive": {
+                "mae": 5.033333333333333,
+                "rmse": 6.6257075093909785,
+                "mape_percent": 46.70097669549423,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 33.93258426966292
+              }
+            },
+            {
+              "train_through": "2026-07-22",
+              "validation_start": "2026-07-23",
+              "xgboost": {
+                "mae": 3.741808303197225,
+                "rmse": 4.4599340271796,
+                "mape_percent": 37.535071779871366,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 29.618535381508377
+              },
+              "seasonal_naive": {
+                "mae": 3.6666666666666665,
+                "rmse": 4.661902329879224,
+                "mape_percent": 40.96389541594146,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 29.023746701846964
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 3.7666666666666666,
+            "rmse": 5.056349144063003,
+            "mape_percent": 45.02821398874031,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 35.09316770186335
+          },
+          "baseline_metrics": {
+            "mae": 3.7666666666666666,
+            "rmse": 5.056349144063003,
+            "mape_percent": 45.02821398874031,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 35.09316770186335
+          },
+          "underperformed_baseline": false
+        },
+        {
+          "train_through": "2026-10-20",
+          "test_start": "2026-10-21",
+          "test_end": "2026-11-19",
+          "selected_model": "xgboost",
+          "validation_folds": [
+            {
+              "train_through": "2026-07-22",
+              "validation_start": "2026-07-23",
+              "xgboost": {
+                "mae": 3.741808303197225,
+                "rmse": 4.4599340271796,
+                "mape_percent": 37.535071779871366,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 29.618535381508377
+              },
+              "seasonal_naive": {
+                "mae": 3.6666666666666665,
+                "rmse": 4.661902329879224,
+                "mape_percent": 40.96389541594146,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 29.023746701846964
+              }
+            },
+            {
+              "train_through": "2026-08-21",
+              "validation_start": "2026-08-22",
+              "xgboost": {
+                "mae": 3.183882300059001,
+                "rmse": 3.6881295512345185,
+                "mape_percent": 47.12616383369676,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 32.93671344888621
+              },
+              "seasonal_naive": {
+                "mae": 3.8333333333333335,
+                "rmse": 5.141335753803026,
+                "mape_percent": 52.30044899201245,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 39.6551724137931
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 2.5586006164550783,
+            "rmse": 3.306725483549963,
+            "mape_percent": 26.581838193421376,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 21.440787288729705
+          },
+          "baseline_metrics": {
+            "mae": 3.3333333333333335,
+            "rmse": 4.396968652757639,
+            "mape_percent": 29.274710153967114,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 27.932960893854748
+          },
+          "underperformed_baseline": false
+        }
+      ],
+      "pooled_selected_metrics": {
+        "mae": 3.1697165277269153,
+        "rmse": 4.086701998633892,
+        "mape_percent": 39.57873867195281,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 29.40974097890952
+      },
+      "pooled_baseline_metrics": {
+        "mae": 3.6444444444444444,
+        "rmse": 4.876246279442598,
+        "mape_percent": 42.20112437823996,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 33.81443298969072
+      }
+    },
+    "00000000-0000-0000-0000-000000000003": {
+      "observations": 730,
+      "zero_days": 0,
+      "folds": [
+        {
+          "train_through": "2026-08-21",
+          "test_start": "2026-08-22",
+          "test_end": "2026-09-20",
+          "selected_model": "xgboost",
+          "validation_folds": [
+            {
+              "train_through": "2026-05-23",
+              "validation_start": "2026-05-24",
+              "xgboost": {
+                "mae": 8.419223022460937,
+                "rmse": 13.317066703557124,
+                "mape_percent": 24.93010608110585,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 29.165899615915485
+              },
+              "seasonal_naive": {
+                "mae": 12.033333333333333,
+                "rmse": 17.004901254246278,
+                "mape_percent": 36.81769919837885,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 41.685912240184756
+              }
+            },
+            {
+              "train_through": "2026-06-22",
+              "validation_start": "2026-06-23",
+              "xgboost": {
+                "mae": 4.504707145690918,
+                "rmse": 5.401303598895936,
+                "mape_percent": 28.75946962258024,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 23.584854165921037
+              },
+              "seasonal_naive": {
+                "mae": 4.433333333333334,
+                "rmse": 5.671566509057851,
+                "mape_percent": 29.831316717272088,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 23.211169284467715
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 4.48884867032369,
+            "rmse": 6.8211875617574185,
+            "mape_percent": 50.79159416548211,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 35.81528194407199
+          },
+          "baseline_metrics": {
+            "mae": 4.666666666666667,
+            "rmse": 5.440588203494177,
+            "mape_percent": 56.63922507113044,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 37.234042553191486
+          },
+          "underperformed_baseline": false
+        },
+        {
+          "train_through": "2026-09-20",
+          "test_start": "2026-09-21",
+          "test_end": "2026-10-20",
+          "selected_model": "xgboost",
+          "validation_folds": [
+            {
+              "train_through": "2026-06-22",
+              "validation_start": "2026-06-23",
+              "xgboost": {
+                "mae": 4.504707145690918,
+                "rmse": 5.401303598895936,
+                "mape_percent": 28.75946962258024,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 23.584854165921037
+              },
+              "seasonal_naive": {
+                "mae": 4.433333333333334,
+                "rmse": 5.671566509057851,
+                "mape_percent": 29.831316717272088,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 23.211169284467715
+              }
+            },
+            {
+              "train_through": "2026-07-22",
+              "validation_start": "2026-07-23",
+              "xgboost": {
+                "mae": 3.2255723317464193,
+                "rmse": 4.191603190267323,
+                "mape_percent": 33.04558278938261,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 20.900036706780252
+              },
+              "seasonal_naive": {
+                "mae": 3.7666666666666666,
+                "rmse": 4.8545511292669135,
+                "mape_percent": 34.789581690301844,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 24.406047516198704
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 3.020743401845296,
+            "rmse": 3.8101655910622183,
+            "mape_percent": 19.74889020660334,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 20.09363681937004
+          },
+          "baseline_metrics": {
+            "mae": 3.2666666666666666,
+            "rmse": 4.328202090167848,
+            "mape_percent": 20.314767914690517,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 21.729490022172946
+          },
+          "underperformed_baseline": false
+        },
+        {
+          "train_through": "2026-10-20",
+          "test_start": "2026-10-21",
+          "test_end": "2026-11-19",
+          "selected_model": "xgboost",
+          "validation_folds": [
+            {
+              "train_through": "2026-07-22",
+              "validation_start": "2026-07-23",
+              "xgboost": {
+                "mae": 3.2255723317464193,
+                "rmse": 4.191603190267323,
+                "mape_percent": 33.04558278938261,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 20.900036706780252
+              },
+              "seasonal_naive": {
+                "mae": 3.7666666666666666,
+                "rmse": 4.8545511292669135,
+                "mape_percent": 34.789581690301844,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 24.406047516198704
+              }
+            },
+            {
+              "train_through": "2026-08-21",
+              "validation_start": "2026-08-22",
+              "xgboost": {
+                "mae": 4.48884867032369,
+                "rmse": 6.8211875617574185,
+                "mape_percent": 50.79159416548211,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 35.81528194407199
+              },
+              "seasonal_naive": {
+                "mae": 4.666666666666667,
+                "rmse": 5.440588203494177,
+                "mape_percent": 56.63922507113044,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 37.234042553191486
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 3.3134774525960284,
+            "rmse": 4.0376123912593425,
+            "mape_percent": 21.18104187254638,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 19.801658083243197
+          },
+          "baseline_metrics": {
+            "mae": 3.8666666666666667,
+            "rmse": 4.864839839775475,
+            "mape_percent": 24.415170768468656,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 23.107569721115535
+          },
+          "underperformed_baseline": false
+        }
+      ],
+      "pooled_selected_metrics": {
+        "mae": 3.6076898415883383,
+        "rmse": 5.077672544451826,
+        "mape_percent": 30.573842081543944,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 24.431308182313803
+      },
+      "pooled_baseline_metrics": {
+        "mae": 3.933333333333333,
+        "rmse": 4.898979485566356,
+        "mape_percent": 33.789721251429874,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 26.63656884875846
+      }
+    },
+    "00000000-0000-0000-0000-000000000004": {
+      "observations": 730,
+      "zero_days": 0,
+      "folds": [
+        {
+          "train_through": "2026-08-21",
+          "test_start": "2026-08-22",
+          "test_end": "2026-09-20",
+          "selected_model": "xgboost",
+          "validation_folds": [
+            {
+              "train_through": "2026-05-23",
+              "validation_start": "2026-05-24",
+              "xgboost": {
+                "mae": 9.054512977600098,
+                "rmse": 12.483381914492675,
+                "mape_percent": 29.143610801284215,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 27.327503956539527
+              },
+              "seasonal_naive": {
+                "mae": 8.933333333333334,
+                "rmse": 14.059397805975427,
+                "mape_percent": 29.03491151432463,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 26.961770623742453
+              }
+            },
+            {
+              "train_through": "2026-06-22",
+              "validation_start": "2026-06-23",
+              "xgboost": {
+                "mae": 4.2720947265625,
+                "rmse": 5.379377134544177,
+                "mape_percent": 19.90683091384185,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 18.467268270443082
+              },
+              "seasonal_naive": {
+                "mae": 6.3,
+                "rmse": 8.130190649671137,
+                "mape_percent": 28.975134140907816,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 27.23342939481268
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 3.7137629350026446,
+            "rmse": 4.479524563363425,
+            "mape_percent": 31.434710072396904,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 20.442731752308138
+          },
+          "baseline_metrics": {
+            "mae": 4.033333333333333,
+            "rmse": 4.922736366426028,
+            "mape_percent": 31.966811151718698,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 22.201834862385322
+          },
+          "underperformed_baseline": false
+        },
+        {
+          "train_through": "2026-09-20",
+          "test_start": "2026-09-21",
+          "test_end": "2026-10-20",
+          "selected_model": "xgboost",
+          "validation_folds": [
+            {
+              "train_through": "2026-06-22",
+              "validation_start": "2026-06-23",
+              "xgboost": {
+                "mae": 4.2720947265625,
+                "rmse": 5.379377134544177,
+                "mape_percent": 19.90683091384185,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 18.467268270443082
+              },
+              "seasonal_naive": {
+                "mae": 6.3,
+                "rmse": 8.130190649671137,
+                "mape_percent": 28.975134140907816,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 27.23342939481268
+              }
+            },
+            {
+              "train_through": "2026-07-22",
+              "validation_start": "2026-07-23",
+              "xgboost": {
+                "mae": 3.0830160776774087,
+                "rmse": 3.8717434334851526,
+                "mape_percent": 22.76377399227275,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 16.31225437924555
+              },
+              "seasonal_naive": {
+                "mae": 4.4,
+                "rmse": 5.291502622129181,
+                "mape_percent": 38.822137159269666,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 23.28042328042328
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 3.2657901128133138,
+            "rmse": 4.222012425918084,
+            "mape_percent": 16.114949739600558,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 15.380487187503833
+          },
+          "baseline_metrics": {
+            "mae": 4.066666666666666,
+            "rmse": 4.932882862316247,
+            "mape_percent": 19.086760185854086,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 19.15227629513344
+          },
+          "underperformed_baseline": false
+        },
+        {
+          "train_through": "2026-10-20",
+          "test_start": "2026-10-21",
+          "test_end": "2026-11-19",
+          "selected_model": "xgboost",
+          "validation_folds": [
+            {
+              "train_through": "2026-07-22",
+              "validation_start": "2026-07-23",
+              "xgboost": {
+                "mae": 3.0830160776774087,
+                "rmse": 3.8717434334851526,
+                "mape_percent": 22.76377399227275,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 16.31225437924555
+              },
+              "seasonal_naive": {
+                "mae": 4.4,
+                "rmse": 5.291502622129181,
+                "mape_percent": 38.822137159269666,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 23.28042328042328
+              }
+            },
+            {
+              "train_through": "2026-08-21",
+              "validation_start": "2026-08-22",
+              "xgboost": {
+                "mae": 3.7137629350026446,
+                "rmse": 4.479524563363425,
+                "mape_percent": 31.434710072396904,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 20.442731752308138
+              },
+              "seasonal_naive": {
+                "mae": 4.033333333333333,
+                "rmse": 4.922736366426028,
+                "mape_percent": 31.966811151718698,
+                "mape_excluded_zero_days": 0,
+                "wape_percent": 22.201834862385322
+              }
+            }
+          ],
+          "selected_metrics": {
+            "mae": 7.266277694702149,
+            "rmse": 11.473214316285317,
+            "mape_percent": 28.807837658075247,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 28.569899192800058
+          },
+          "baseline_metrics": {
+            "mae": 3.8,
+            "rmse": 4.427188724235731,
+            "mape_percent": 17.56555731820596,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 14.941022280471822
+          },
+          "underperformed_baseline": true
+        }
+      ],
+      "pooled_selected_metrics": {
+        "mae": 4.748610247506035,
+        "rmse": 7.517228567005203,
+        "mape_percent": 25.452499156690905,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 21.973003715966232
+      },
+      "pooled_baseline_metrics": {
+        "mae": 3.966666666666667,
+        "rmse": 4.766783215358364,
+        "mape_percent": 22.873042885259583,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 18.354755784061698
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-24",
+  "phase": "Frontend tasarım altyapısı ve ilk dashboard",
+  "general": {
+    "startedAt": "2026-11-24T16:02:58.2954395+03:00",
+    "finishedAt": "2026-11-24T16:06:25.0926488+03:00",
+    "passed": true,
+    "initialServices": "running",
+    "regressionChecks": 468,
+    "regressionPassed": true,
+    "liveOidcInvoiceMrp": true,
+    "restartPersistence": true,
+    "restoredServices": true,
+    "error": null,
+    "log": "PROJE_KLASORU\\.local\\logs\\general-checks-20261124-160258.log",
+    "typedClientLive": true
+  },
+  "regression": {
+    "backendChecks": 277,
+    "frontendChecks": 104,
+    "pythonUnitChecks": 28,
+    "pythonSqlChecks": 14,
+    "mrpChecks": 45,
+    "total": 468,
+    "passed": true,
+    "at": "2026-11-24T16:03:58.4906059+03:00"
+  },
+  "browser": {
+    "desktop1440": true,
+    "tablet768": true,
+    "mobile390": true,
+    "mobileHorizontalOverflow": false,
+    "tabletHorizontalOverflow": false,
+    "assistantQuickAnalysis": true,
+    "assistantMobileFullWidth": true,
+    "httpsCspConsoleErrors": 0,
+    "scope": "Örnek dashboard ve panel; yeni canlı dashboard için tam giriş sonrası tarayıcı turu yapılmış sayılmaz"
+  },
+  "build": true,
+  "npmAuditDuringInstallFindings": 0,
+  "devUrl": "http://127.0.0.1:5173/design",
+  "limitations": [
+    "Sohbet kural tabanlı prototip; LLM bağlı değil",
+    "AI tasarrufu canlı modda hesaplanmıyor",
+    "Canlı tablo ilk 100 sipariş; limit açıkça gösterilir",
+    "Aylık 100 faturayı aşan sonuçta ciro toplamı yerine çizgi gösterilir",
+    "Ayrıntılı sipariş ve mal kabul ekranları bu fazda yok"
+  ]
+}

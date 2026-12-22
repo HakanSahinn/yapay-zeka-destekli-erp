@@ -1,0 +1,72 @@
+@baseUrl = https://localhost:7043
+@accessToken = REPLACE_WITH_EXISTING_OIDC_ACCESS_TOKEN
+@productId = REPLACE_WITH_PRODUCT_UUID
+@accountId = REPLACE_WITH_ACCOUNT_UUID
+@invoiceId = REPLACE_WITH_INVOICE_UUID
+@rowVersion = REPLACE_WITH_LATEST_BASE64_ROWVERSION
+
+### Public OpenAPI (local opt-in; no token needed)
+GET {{baseUrl}}/openapi/v1.json
+
+### Verified session
+GET {{baseUrl}}/api/session
+Authorization: Bearer {{accessToken}}
+
+### Search and pagination
+GET {{baseUrl}}/api/products?page=1&pageSize=25&search=DEMO&sort=code&desc=false
+Authorization: Bearer {{accessToken}}
+
+### Account statement; UTC lower inclusive, upper exclusive
+GET {{baseUrl}}/api/accounts/{{accountId}}/statement?page=1&pageSize=25&from=2026-11-01T00:00:00Z&to=2026-12-01T00:00:00Z
+Authorization: Bearer {{accessToken}}
+
+### Create draft; generate one unique idempotencyKey for one intended operation
+# Reusing this literal example key is not appropriate for unrelated invoices.
+POST {{baseUrl}}/api/invoices
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "number": "FRONTEND-DEMO-001",
+  "idempotencyKey": "REPLACE_WITH_UNIQUE_OPERATION_KEY",
+  "accountId": "{{accountId}}",
+  "type": 2,
+  "invoiceDate": "2026-11-22T12:00:00+03:00",
+  "items": [{"productId":"{{productId}}","quantity":2,"unitPrice":100,"taxRate":20}]
+}
+
+### Read latest invoice before edit/post/cancel
+GET {{baseUrl}}/api/invoices/{{invoiceId}}
+Authorization: Bearer {{accessToken}}
+
+### Post: creates stock and account movements in the configured tenant
+POST {{baseUrl}}/api/invoices/{{invoiceId}}/post
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"rowVersion":"{{rowVersion}}"}
+
+### Cancel: use the NEW rowVersion from latest response; reverses posted effects
+POST {{baseUrl}}/api/invoices/{{invoiceId}}/cancel
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"rowVersion":"{{rowVersion}}"}
+
+### Read-only MRP; incoming is planner input, not a recorded purchase order
+POST {{baseUrl}}/api/mrp/suggestions
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"items":[{"productId":"{{productId}}","leadTimeDays":7,"confirmedIncomingQuantity":0}]}
+
+### Full mixed account statement (candidate schema required)
+GET {{baseUrl}}/api/v2/accounts/{{accountId}}/statement?page=1&pageSize=25
+Authorization: Bearer {{accessToken}}
+
+### Cash draft creation; intentional mutation; preserve key for retry
+POST {{baseUrl}}/api/cash-transactions
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{"number":"REPLACE_WITH_UNIQUE_CASH_NUMBER","idempotencyKey":"REPLACE_WITH_UNIQUE_CASH_KEY","accountId":"{{accountId}}","type":1,"transactionDate":"2026-11-22T00:00:00Z","amount":100.00,"description":"Collection draft"}

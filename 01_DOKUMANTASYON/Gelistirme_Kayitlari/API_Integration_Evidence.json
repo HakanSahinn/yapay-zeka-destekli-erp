@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "integrated_and_verified",
+  "verifiedAtUtc": "2026-11-22T17:24:52.566034+00:00",
+  "general": {
+    "startedAt": "2026-11-22T20:20:08.4524713+03:00",
+    "finishedAt": "2026-11-22T20:23:17.5339452+03:00",
+    "passed": true,
+    "initialServices": "running",
+    "regressionChecks": 455,
+    "regressionPassed": true,
+    "liveOidcInvoiceMrp": true,
+    "restartPersistence": true,
+    "restoredServices": true,
+    "error": null,
+    "log": "PROJE_KLASORU\\.local\\logs\\general-checks-20261122-202008.log",
+    "typedClientLive": true
+  },
+  "counts": {
+    "backendChecks": 277,
+    "frontendChecks": 91,
+    "pythonUnitChecks": 28,
+    "pythonSqlChecks": 14,
+    "mrpChecks": 45,
+    "total": 455,
+    "passed": true,
+    "at": "2026-11-22T20:21:00.2295550+03:00"
+  },
+  "liveTypedClient": {
+    "startedAtUtc": "2026-11-22T17:22:02.897983+00:00",
+    "database": "ERP_Phase3_Test_a6a83bc5c0024fc3ab1d0b826b9a235a",
+    "passed": true,
+    "databaseRemoved": true,
+    "workflowTests": 1,
+    "integrityCounts": {
+      "AccountMovements": 735,
+      "Accounts": 2,
+      "AuditEvents": 38,
+      "CashTransactions": 1,
+      "FinancialControls": 1,
+      "GoodsReceiptItems": 1,
+      "GoodsReceipts": 1,
+      "InvoiceItems": 2195,
+      "Invoices": 733,
+      "InvoiceTerms": 1,
+      "PaymentAllocations": 1,
+      "Products": 4,
+      "PurchaseOrderItems": 1,
+      "PurchaseOrders": 1,
+      "StockMovements": 2195
+    },
+    "permanentDatabaseUnchanged": true,
+    "stableServicesUnchanged": true,
+    "finishedAtUtc": "2026-11-22T17:22:36.782022+00:00"
+  },
+  "ready": {
+    "status": "ready",
+    "database": true,
+    "ai": true
+  },
+  "integrityCounts": {
+    "AccountMovements": 775,
+    "Accounts": 2,
+    "AuditEvents": 58,
+    "CashTransactions": 6,
+    "FinancialControls": 0,
+    "GoodsReceiptItems": 0,
+    "GoodsReceipts": 0,
+    "InvoiceItems": 2210,
+    "Invoices": 748,
+    "InvoiceTerms": 0,
+    "PaymentAllocations": 0,
+    "Products": 4,
+    "PurchaseOrderItems": 0,
+    "PurchaseOrders": 0,
+    "StockMovements": 2225
+  },
+  "temporaryDatabasesRemaining": [],
+  "migrations": [
+    "20261120112758_InitialCreate",
+    "20261122101926_AddCashTransactions",
+    "20261122114124_AddProcurement",
+    "20261122115025_AddFinancialControls"
+  ],
+  "originalPdfSha256": "31697b18da7bdaf8832dc736298089f4164c2e35adb35c5ceddcfd7da6d51a49",
+  "contractOperations": 48,
+  "contractSchemas": 63,
+  "newDependencies": false,
+  "databaseSchemaChanged": false,
+  "servicesRunning": true,
+  "limitations": [
+    "New module screen design/implementation remains.",
+    "Live client test uses jsdom and actual HTTP, not a real browser click-through.",
+    "Normal frontend run skips the live workflow without credentials; general runner executes it separately.",
+    "Real customer data and production hosting are outside this local integration."
+  ]
+}

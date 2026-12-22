@@ -1,0 +1,29 @@
+# Yerel çalışma ortamı: parolalar, sertifikalar, veritabanı yedekleri ve günlükler
+.local/
+.env
+*.pfx
+*.bak
+**/appsettings.Local.json
+
+# Yalnızca geliştirme bilgisayarında duran belgeler ve ayarlar
+/Bitirme Projesi.pdf
+/01_DOKUMANTASYON/Juri_Prova_Rehberi.md
+/01_DOKUMANTASYON/Gelistirme_Kayitlari/Rota_ERP_Proje_Inceleme_Raporu.pdf
+.codex/
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Python
+.venv/
+__pycache__/
+
+# Arayüz
+**/node_modules/
+06_FRONTEND/dist/
+*.tsbuildinfo

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-11-22T17:57:42.516325+00:00",
+  "scope": "Local development backend and API handoff; new frontend screens excluded",
+  "general": {
+    "startedAt": "2026-11-22T20:51:11.5913659+03:00",
+    "finishedAt": "2026-11-22T20:54:15.1283866+03:00",
+    "passed": true,
+    "initialServices": "running",
+    "regressionChecks": 455,
+    "regressionPassed": true,
+    "liveOidcInvoiceMrp": true,
+    "restartPersistence": true,
+    "restoredServices": true,
+    "error": null,
+    "log": "PROJE_KLASORU\\.local\\logs\\general-checks-20261122-205111.log",
+    "typedClientLive": true
+  },
+  "ci": {
+    "startedAt": "2026-11-22T20:48:03.4459578+03:00",
+    "finishedAt": "2026-11-22T20:49:24.0013664+03:00",
+    "passed": true,
+    "initialServices": "running",
+    "servicesRestored": true,
+    "error": null
+  },
+  "regression": {
+    "backendChecks": 277,
+    "frontendChecks": 91,
+    "pythonUnitChecks": 28,
+    "pythonSqlChecks": 14,
+    "mrpChecks": 45,
+    "total": 455,
+    "passed": true,
+    "at": "2026-11-22T20:51:56.9665386+03:00"
+  },
+  "liveClient": {
+    "startedAtUtc": "2026-11-22T17:52:59.223098+00:00",
+    "database": "ERP_Phase3_Test_bb642eb5290e4a909ccef4030b215b04",
+    "passed": true,
+    "databaseRemoved": true,
+    "workflowTests": 1,
+    "integrityCounts": {
+      "AccountMovements": 735,
+      "Accounts": 2,
+      "AuditEvents": 38,
+      "CashTransactions": 1,
+      "FinancialControls": 1,
+      "GoodsReceiptItems": 1,
+      "GoodsReceipts": 1,
+      "InvoiceItems": 2195,
+      "Invoices": 733,
+      "InvoiceTerms": 1,
+      "PaymentAllocations": 1,
+      "Products": 4,
+      "PurchaseOrderItems": 1,
+      "PurchaseOrders": 1,
+      "StockMovements": 2195
+    },
+    "permanentDatabaseUnchanged": true,
+    "stableServicesUnchanged": true,
+    "finishedAtUtc": "2026-11-22T17:53:33.245813+00:00"
+  },
+  "restore": {
+    "source": "ERP_Development",
+    "target": "ERP_Restore_Test_ef6d9788a3444ab5a563c580f4fcffcb",
+    "backup": "PROJE_KLASORU\\.local\\backups\\automatic-20261122T174357-c43dc78f\\ERP_Development.bak",
+    "passed": true,
+    "removed": true,
+    "startedAtUtc": "2026-11-22T17:43:58.633269+00:00",
+    "tableCounts": {
+      "AccountMovements": 781,
+      "Accounts": 2,
+      "AuditEvents": 87,
+      "CashTransactions": 8,
+      "FinancialControls": 0,
+      "GoodsReceiptItems": 0,
+      "GoodsReceipts": 0,
+      "InvoiceItems": 2211,
+      "Invoices": 749,
+      "InvoiceTerms": 0,
+      "PaymentAllocations": 0,
+      "Products": 4,
+      "PurchaseOrderItems": 0,
+      "PurchaseOrders": 0,
+      "StockMovements": 2227
+    },
+    "finishedAtUtc": "2026-11-22T17:44:10.048070+00:00"
+  },
+  "performance": {
+    "source": "synthetic local workload",
+    "atUtc": "2026-11-22T17:48:54.1944338+00:00",
+    "products": 5000,
+    "accounts": 2000,
+    "requests": 160,
+    "concurrency": 8,
+    "p50Ms": 13.8266,
+    "p95Ms": 30.9395,
+    "maxMs": 55.9568,
+    "passed": true,
+    "limitations": "LocalDB/application read benchmark; not a production capacity or HTTP latency guarantee."
+  },
+  "integrity": {
+    "atUtc": "2026-11-22T17:57:41.439928+00:00",
+    "tableCounts": {
+      "AccountMovements": 787,
+      "Accounts": 2,
+      "AuditEvents": 116,
+      "CashTransactions": 10,
+      "FinancialControls": 0,
+      "GoodsReceiptItems": 0,
+      "GoodsReceipts": 0,
+      "InvoiceItems": 2212,
+      "Invoices": 750,
+      "InvoiceTerms": 0,
+      "PaymentAllocations": 0,
+      "Products": 4,
+      "PurchaseOrderItems": 0,
+      "PurchaseOrders": 0,
+      "StockMovements": 2229
+    },
+    "migrations": [
+      "20261120112758_InitialCreate",
+      "20261122101926_AddCashTransactions",
+      "20261122114124_AddProcurement",
+      "20261122115025_AddFinancialControls"
+    ],
+    "temporaryDatabases": [],
+    "services": [
+      {
+        "name": "keycloak",
+        "running": true
+      },
+      {
+        "name": "ai",
+        "running": true
+      },
+      {
+        "name": "backend",
+        "running": true
+      }
+    ],
+    "readiness": {
+      "status": "ready",
+      "database": true,
+      "ai": true
+    },
+    "originalPdfSha256": "31697b18da7bdaf8832dc736298089f4164c2e35adb35c5ceddcfd7da6d51a49",
+    "dbccAndConstraints": "clean",
+    "stockAndAccountLedgerMismatches": 0,
+    "passed": true
+  },
+  "security": {
+    "npm": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "pythonPackages": 26,
+    "pythonFindings": 0,
+    "nugetFindings": 0
+  },
+  "knownLimitations": [
+    "No production deployment",
+    "No actual customer history/model validation",
+    "No second physical machine installation",
+    "No new frontend screen browser tour",
+    "No independent penetration test"
+  ],
+  "ciInitialFailure": "Running API locked DLL during rebuild; CI lifecycle corrected and full rerun passed",
+  "sources": {
+    "01_DOKUMANTASYON/run_ci_checks.ps1": "9abde959f323e318ce3429f21e2439e407904c502dce2498a5992aaf87d6e446",
+    "01_DOKUMANTASYON/run_general_checks.ps1": "a3baeb531091d8df13a6f560edb19c476de1e3c6e714ed704e7f0800ec800e62",
+    "01_DOKUMANTASYON/OpenApi.v1.json": "9024cd3c347f24ce8cac84dbb97ca943c14aa607eaf830e1921c9742411cf55b",
+    "04_AI_MODULE/e2e_runner.py": "032841aaff90bfc700a1da4aa81017beee39639d9b3d2d6b19d0408635f364ad",
+    "02_VERITABANI/Database_Design_and_Scripts.sql": "33cfee7ec802d42f9acb538541c629cf0b78e19eb91789a658d862c739914239"
+  },
+  "backupTask": {
+    "TaskName": "RotaERP-Development-Backup",
+    "LastTaskResult": 0,
+    "LastRunTime": "2026-11-22T16:45:16+03:00",
+    "NextRunTime": "2026-11-23T12:00:00+03:00"
+  },
+  "expectedFailureProbe": {
+    "injection": "Mocked dotnet restore failure in temporary runner copy",
+    "expectedFailureObserved": true,
+    "servicesRestored": true,
+    "startedAt": "2026-11-22T20:56:54.3023288+03:00",
+    "finishedAt": "2026-11-22T20:57:13.2174794+03:00"
+  }
+}

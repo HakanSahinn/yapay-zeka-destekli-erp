@@ -1,0 +1,51 @@
+{
+  "clientDate": "2026-11-26",
+  "scope": "Stock/account/statement UI",
+  "general": {
+    "startedAt": "2026-11-26T10:04:26.0795995+03:00",
+    "finishedAt": "2026-11-26T10:09:00.8328980+03:00",
+    "passed": true,
+    "initialServices": "stopped",
+    "regressionChecks": 483,
+    "regressionPassed": true,
+    "liveOidcInvoiceMrp": true,
+    "restartPersistence": true,
+    "restoredServices": true,
+    "error": null,
+    "log": "PROJE_KLASORU\\.local\\logs\\general-checks-20261126-100426.log",
+    "typedClientLive": true
+  },
+  "counts": {
+    "backendChecks": 277,
+    "frontendChecks": 119,
+    "pythonUnitChecks": 28,
+    "pythonSqlChecks": 14,
+    "mrpChecks": 45,
+    "total": 483,
+    "passed": true,
+    "at": "2026-11-26T10:06:11.7610087+03:00"
+  },
+  "newFrontendChecks": 15,
+  "buildPassed": true,
+  "schemaChanged": false,
+  "newPackages": false,
+  "pythonEnvironmentRepair": "Same Python 3.12.14; existing packages retained",
+  "browser": {
+    "previewScreens": [
+      "products",
+      "accounts",
+      "statements"
+    ],
+    "widths": [
+      360,
+      768,
+      1440
+    ],
+    "realAuthenticatedFormClickThrough": false
+  },
+  "limitations": [
+    "Preview is read-only",
+    "New procurement/financial module screens remain",
+    "Assistant is rule based"
+  ]
+}

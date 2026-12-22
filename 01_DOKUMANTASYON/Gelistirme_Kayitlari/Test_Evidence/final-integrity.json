@@ -1,0 +1,30 @@
+{
+  "verified_at_utc": "2026-11-22T09:49:48.247683+00:00",
+  "api_health": {
+    "status": "alive"
+  },
+  "removed_test_databases": [
+    "ERP_Phase2_Test_d9424cfd31c04fa69dc6cbb5bbdfe795",
+    "ERP_Phase3_Test_85b541c5cd6d4b6bb369e8b1b3ce02f9"
+  ],
+  "dbcc_clean": true,
+  "stock_summary_mismatches": 0,
+  "balance_summary_mismatches": 0,
+  "browser_invoices": [
+    {
+      "number": "QA-ADMIN-85707941",
+      "status": 3
+    },
+    {
+      "number": "QA-ALIS-85707941",
+      "status": 3
+    },
+    {
+      "number": "QA-SATIS-85707941",
+      "status": 3
+    }
+  ],
+  "rejected_sale_movements": 0,
+  "compiled_source_files_unchanged": 76,
+  "tested_source_archive": "PROJE_KLASORU\\.local\\deliveries\\RotaERP-source-20261120T141224502037Z.zip"
+}

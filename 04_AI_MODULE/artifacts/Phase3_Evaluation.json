@@ -1,0 +1,601 @@
+{
+  "source": "synthetic_test_database",
+  "seed": {
+    "tenant_id": "0a11bb68-1163-4cc8-ad71-88527510c8d5",
+    "products": [
+      "6d41ab15-a0e6-52a3-be15-bc65c317c23d",
+      "a3ef8f09-aea9-58ed-b237-61444c266742",
+      "c5c4677d-39ef-5de4-9fe4-d485fc77fb47"
+    ],
+    "start_date": "2024-12-23",
+    "end_date": "2026-12-22",
+    "sales_days": 730,
+    "rows": {
+      "Products": 3,
+      "Accounts": 1,
+      "Invoices": 731,
+      "InvoiceItems": 2193,
+      "StockMovements": 2193,
+      "AccountMovements": 731
+    },
+    "source": "synthetic"
+  },
+  "results": [
+    {
+      "product_id": "6d41ab15-a0e6-52a3-be15-bc65c317c23d",
+      "schema_version": 1,
+      "selected_model": "xgboost",
+      "trained_through": "2026-12-22",
+      "horizon_days": 30,
+      "validation_folds": [
+        {
+          "train_through": "2026-09-23",
+          "validation_start": "2026-09-24",
+          "xgboost": {
+            "mae": 2.284214210510254,
+            "rmse": 2.7275119756671975,
+            "mape_percent": 24.995463235302314,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 21.75442105247861
+          },
+          "seasonal_naive": {
+            "mae": 3.7666666666666666,
+            "rmse": 4.520324472129555,
+            "mape_percent": 36.545556295556295,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 35.87301587301587
+          }
+        },
+        {
+          "train_through": "2026-10-23",
+          "validation_start": "2026-10-24",
+          "xgboost": {
+            "mae": 2.2749964714050295,
+            "rmse": 2.8239034604226942,
+            "mape_percent": 22.40577014328177,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 20.19227637341742
+          },
+          "seasonal_naive": {
+            "mae": 3.1333333333333333,
+            "rmse": 3.7058512292499457,
+            "mape_percent": 31.571882366000015,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 27.810650887573964
+          }
+        }
+      ],
+      "test_start": "2026-11-23",
+      "test_metrics": {
+        "xgboost": {
+          "mae": 4.690048853556315,
+          "rmse": 5.789525655657306,
+          "mape_percent": 34.29315229960151,
+          "mape_excluded_zero_days": 0,
+          "wape_percent": 31.476837943330978
+        },
+        "seasonal_naive": {
+          "mae": 5.033333333333333,
+          "rmse": 6.82886032463202,
+          "mape_percent": 37.547958991373314,
+          "mape_excluded_zero_days": 0,
+          "wape_percent": 33.78076062639821
+        }
+      },
+      "metrics": {
+        "mae": 4.690048853556315,
+        "rmse": 5.789525655657306,
+        "mape_percent": 34.29315229960151,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 31.476837943330978
+      },
+      "total_predicted_quantity": 445.9108190536499,
+      "daily_forecast": [
+        {
+          "date": "2026-12-23",
+          "quantity": 16.348785400390625
+        },
+        {
+          "date": "2026-12-24",
+          "quantity": 15.669612884521484
+        },
+        {
+          "date": "2026-12-25",
+          "quantity": 15.451361656188965
+        },
+        {
+          "date": "2026-12-26",
+          "quantity": 10.238261222839355
+        },
+        {
+          "date": "2026-12-27",
+          "quantity": 10.314684867858887
+        },
+        {
+          "date": "2026-12-28",
+          "quantity": 18.788949966430664
+        },
+        {
+          "date": "2026-12-29",
+          "quantity": 17.7003173828125
+        },
+        {
+          "date": "2026-12-30",
+          "quantity": 17.92344093322754
+        },
+        {
+          "date": "2026-12-31",
+          "quantity": 16.16012191772461
+        },
+        {
+          "date": "2027-01-01",
+          "quantity": 15.348570823669434
+        },
+        {
+          "date": "2027-01-02",
+          "quantity": 8.37148380279541
+        },
+        {
+          "date": "2027-01-03",
+          "quantity": 9.408766746520996
+        },
+        {
+          "date": "2027-01-04",
+          "quantity": 17.071269989013672
+        },
+        {
+          "date": "2027-01-05",
+          "quantity": 17.7003173828125
+        },
+        {
+          "date": "2027-01-06",
+          "quantity": 17.92344093322754
+        },
+        {
+          "date": "2027-01-07",
+          "quantity": 17.221776962280273
+        },
+        {
+          "date": "2027-01-08",
+          "quantity": 15.592737197875977
+        },
+        {
+          "date": "2027-01-09",
+          "quantity": 9.494192123413086
+        },
+        {
+          "date": "2027-01-10",
+          "quantity": 9.522333145141602
+        },
+        {
+          "date": "2027-01-11",
+          "quantity": 15.005290031433105
+        },
+        {
+          "date": "2027-01-12",
+          "quantity": 15.768446922302246
+        },
+        {
+          "date": "2027-01-13",
+          "quantity": 15.768446922302246
+        },
+        {
+          "date": "2027-01-14",
+          "quantity": 16.153844833374023
+        },
+        {
+          "date": "2027-01-15",
+          "quantity": 16.01624870300293
+        },
+        {
+          "date": "2027-01-16",
+          "quantity": 10.012928009033203
+        },
+        {
+          "date": "2027-01-17",
+          "quantity": 9.356836318969727
+        },
+        {
+          "date": "2027-01-18",
+          "quantity": 17.28006935119629
+        },
+        {
+          "date": "2027-01-19",
+          "quantity": 18.132238388061523
+        },
+        {
+          "date": "2027-01-20",
+          "quantity": 18.132238388061523
+        },
+        {
+          "date": "2027-01-21",
+          "quantity": 18.03380584716797
+        }
+      ]
+    },
+    {
+      "product_id": "a3ef8f09-aea9-58ed-b237-61444c266742",
+      "schema_version": 1,
+      "selected_model": "xgboost",
+      "trained_through": "2026-12-22",
+      "horizon_days": 30,
+      "validation_folds": [
+        {
+          "train_through": "2026-09-23",
+          "validation_start": "2026-09-24",
+          "xgboost": {
+            "mae": 3.081892808278402,
+            "rmse": 3.8066794391221377,
+            "mape_percent": 19.91952498524245,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 20.143090250185633
+          },
+          "seasonal_naive": {
+            "mae": 4.166666666666667,
+            "rmse": 5.394441583704471,
+            "mape_percent": 25.75027087809764,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 27.233115468409586
+          }
+        },
+        {
+          "train_through": "2026-10-23",
+          "validation_start": "2026-10-24",
+          "xgboost": {
+            "mae": 4.056070137023926,
+            "rmse": 6.252048490810928,
+            "mape_percent": 20.626454458428253,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 22.326991579948217
+          },
+          "seasonal_naive": {
+            "mae": 6.566666666666666,
+            "rmse": 9.534149149242422,
+            "mape_percent": 32.35149836403706,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 36.14678899082569
+          }
+        }
+      ],
+      "test_start": "2026-11-23",
+      "test_metrics": {
+        "xgboost": {
+          "mae": 13.764604568481445,
+          "rmse": 14.687151992772137,
+          "mape_percent": 86.61693960559359,
+          "mape_excluded_zero_days": 0,
+          "wape_percent": 56.48948523316598
+        },
+        "seasonal_naive": {
+          "mae": 12.6,
+          "rmse": 17.035257556021865,
+          "mape_percent": 71.17805658804045,
+          "mape_excluded_zero_days": 0,
+          "wape_percent": 51.70998632010944
+        }
+      },
+      "metrics": {
+        "mae": 13.764604568481445,
+        "rmse": 14.687151992772137,
+        "mape_percent": 86.61693960559359,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 56.48948523316598
+      },
+      "total_predicted_quantity": 663.7594547271729,
+      "daily_forecast": [
+        {
+          "date": "2026-12-23",
+          "quantity": 25.993078231811523
+        },
+        {
+          "date": "2026-12-24",
+          "quantity": 27.1722354888916
+        },
+        {
+          "date": "2026-12-25",
+          "quantity": 24.74850845336914
+        },
+        {
+          "date": "2026-12-26",
+          "quantity": 10.236968994140625
+        },
+        {
+          "date": "2026-12-27",
+          "quantity": 10.402935981750488
+        },
+        {
+          "date": "2026-12-28",
+          "quantity": 23.106529235839844
+        },
+        {
+          "date": "2026-12-29",
+          "quantity": 24.629257202148438
+        },
+        {
+          "date": "2026-12-30",
+          "quantity": 24.77583885192871
+        },
+        {
+          "date": "2026-12-31",
+          "quantity": 24.84632682800293
+        },
+        {
+          "date": "2027-01-01",
+          "quantity": 30.948938369750977
+        },
+        {
+          "date": "2027-01-02",
+          "quantity": 10.642694473266602
+        },
+        {
+          "date": "2027-01-03",
+          "quantity": 10.315174102783203
+        },
+        {
+          "date": "2027-01-04",
+          "quantity": 24.64670181274414
+        },
+        {
+          "date": "2027-01-05",
+          "quantity": 24.567617416381836
+        },
+        {
+          "date": "2027-01-06",
+          "quantity": 25.10378646850586
+        },
+        {
+          "date": "2027-01-07",
+          "quantity": 25.159435272216797
+        },
+        {
+          "date": "2027-01-08",
+          "quantity": 27.18352699279785
+        },
+        {
+          "date": "2027-01-09",
+          "quantity": 10.378721237182617
+        },
+        {
+          "date": "2027-01-10",
+          "quantity": 9.909323692321777
+        },
+        {
+          "date": "2027-01-11",
+          "quantity": 23.16984748840332
+        },
+        {
+          "date": "2027-01-12",
+          "quantity": 24.605575561523438
+        },
+        {
+          "date": "2027-01-13",
+          "quantity": 25.90839958190918
+        },
+        {
+          "date": "2027-01-14",
+          "quantity": 24.58773422241211
+        },
+        {
+          "date": "2027-01-15",
+          "quantity": 26.047080993652344
+        },
+        {
+          "date": "2027-01-16",
+          "quantity": 11.275309562683105
+        },
+        {
+          "date": "2027-01-17",
+          "quantity": 11.595850944519043
+        },
+        {
+          "date": "2027-01-18",
+          "quantity": 29.54754638671875
+        },
+        {
+          "date": "2027-01-19",
+          "quantity": 29.917240142822266
+        },
+        {
+          "date": "2027-01-20",
+          "quantity": 30.350629806518555
+        },
+        {
+          "date": "2027-01-21",
+          "quantity": 31.98664093017578
+        }
+      ]
+    },
+    {
+      "product_id": "c5c4677d-39ef-5de4-9fe4-d485fc77fb47",
+      "schema_version": 1,
+      "selected_model": "xgboost",
+      "trained_through": "2026-12-22",
+      "horizon_days": 30,
+      "validation_folds": [
+        {
+          "train_through": "2026-09-23",
+          "validation_start": "2026-09-24",
+          "xgboost": {
+            "mae": 3.3497519493103027,
+            "rmse": 4.224911285782453,
+            "mape_percent": 16.559962868389903,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 15.556123603608215
+          },
+          "seasonal_naive": {
+            "mae": 3.3666666666666667,
+            "rmse": 4.505552130427524,
+            "mape_percent": 16.914153688847293,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 15.634674922600619
+          }
+        },
+        {
+          "train_through": "2026-10-23",
+          "validation_start": "2026-10-24",
+          "xgboost": {
+            "mae": 4.13001651763916,
+            "rmse": 6.79300696653634,
+            "mape_percent": 15.439876817319526,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 15.334219743709754
+          },
+          "seasonal_naive": {
+            "mae": 5.6,
+            "rmse": 10.289152864384253,
+            "mape_percent": 20.784799714306352,
+            "mape_excluded_zero_days": 0,
+            "wape_percent": 20.792079207920793
+          }
+        }
+      ],
+      "test_start": "2026-11-23",
+      "test_metrics": {
+        "xgboost": {
+          "mae": 11.098036702473959,
+          "rmse": 13.285915247878144,
+          "mape_percent": 35.492093432607405,
+          "mape_excluded_zero_days": 0,
+          "wape_percent": 30.94248151247386
+        },
+        "seasonal_naive": {
+          "mae": 15.066666666666666,
+          "rmse": 20.432001044113782,
+          "mape_percent": 45.25274003452363,
+          "mape_excluded_zero_days": 0,
+          "wape_percent": 42.00743494423792
+        }
+      },
+      "metrics": {
+        "mae": 11.098036702473959,
+        "rmse": 13.285915247878144,
+        "mape_percent": 35.492093432607405,
+        "mape_excluded_zero_days": 0,
+        "wape_percent": 30.94248151247386
+      },
+      "total_predicted_quantity": 1089.6958808898926,
+      "daily_forecast": [
+        {
+          "date": "2026-12-23",
+          "quantity": 42.85922622680664
+        },
+        {
+          "date": "2026-12-24",
+          "quantity": 41.24371337890625
+        },
+        {
+          "date": "2026-12-25",
+          "quantity": 45.459320068359375
+        },
+        {
+          "date": "2026-12-26",
+          "quantity": 19.707910537719727
+        },
+        {
+          "date": "2026-12-27",
+          "quantity": 18.051769256591797
+        },
+        {
+          "date": "2026-12-28",
+          "quantity": 43.722042083740234
+        },
+        {
+          "date": "2026-12-29",
+          "quantity": 43.560546875
+        },
+        {
+          "date": "2026-12-30",
+          "quantity": 45.693016052246094
+        },
+        {
+          "date": "2026-12-31",
+          "quantity": 44.41007614135742
+        },
+        {
+          "date": "2027-01-01",
+          "quantity": 43.45491409301758
+        },
+        {
+          "date": "2027-01-02",
+          "quantity": 19.047025680541992
+        },
+        {
+          "date": "2027-01-03",
+          "quantity": 17.904804229736328
+        },
+        {
+          "date": "2027-01-04",
+          "quantity": 43.19968795776367
+        },
+        {
+          "date": "2027-01-05",
+          "quantity": 42.13682556152344
+        },
+        {
+          "date": "2027-01-06",
+          "quantity": 41.03464126586914
+        },
+        {
+          "date": "2027-01-07",
+          "quantity": 43.369361877441406
+        },
+        {
+          "date": "2027-01-08",
+          "quantity": 40.51643753051758
+        },
+        {
+          "date": "2027-01-09",
+          "quantity": 16.978673934936523
+        },
+        {
+          "date": "2027-01-10",
+          "quantity": 17.57624053955078
+        },
+        {
+          "date": "2027-01-11",
+          "quantity": 42.791194915771484
+        },
+        {
+          "date": "2027-01-12",
+          "quantity": 42.08407974243164
+        },
+        {
+          "date": "2027-01-13",
+          "quantity": 41.69587326049805
+        },
+        {
+          "date": "2027-01-14",
+          "quantity": 40.71992111206055
+        },
+        {
+          "date": "2027-01-15",
+          "quantity": 40.54328536987305
+        },
+        {
+          "date": "2027-01-16",
+          "quantity": 16.532793045043945
+        },
+        {
+          "date": "2027-01-17",
+          "quantity": 19.933143615722656
+        },
+        {
+          "date": "2027-01-18",
+          "quantity": 44.59264373779297
+        },
+        {
+          "date": "2027-01-19",
+          "quantity": 43.72203826904297
+        },
+        {
+          "date": "2027-01-20",
+          "quantity": 43.35886764526367
+        },
+        {
+          "date": "2027-01-21",
+          "quantity": 43.795806884765625
+        }
+      ]
+    }
+  ]
+}

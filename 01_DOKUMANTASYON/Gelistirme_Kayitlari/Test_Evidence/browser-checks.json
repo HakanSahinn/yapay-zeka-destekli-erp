@@ -1,0 +1,37 @@
+{
+  "browserRunDate": "2026-11-20",
+  "recoveredAtUtc": "2026-11-22T09:48:07.067Z",
+  "checks": [
+    "Operator gerçek PKCE girişi ve genel bakış",
+    "Ürün oluşturma/düzenleme/arama/kritik filtre: stok 0, kritik 5",
+    "Cari oluşturma/düzenleme/arama: bakiye 0",
+    "Fatura listesi ikinci sayfa: Sayfa 2/50",
+    "Taslak oluşturma ve düzenleme: 120 -> 240, satır ekleme/kaldırma; SQL stok/bakiye 0",
+    "Satın alma onayı: stok 2, bakiye -240; cari ekstresi -240, onaylı düzenleme yok",
+    "İptal cari ekstresi: -240/+240, kapanış 0; geçmiş bitiş filtresi boş sonuç",
+    "Stok ekstresi: +2/-2, kapanış 0",
+    "MRP geçmişsiz ürün: açık 422 hata, sıfır talep üretilmedi",
+    "MRP DEMO-P3/7g: 169,0498 öneri; model MAE 7,2663 > 3,8 uyarısı görünür",
+    "MRP teyitli giriş 1000: eski sonuç temizlendi, tekrar hesap 0",
+    "390x844 giriş sonrası MRP: yatay taşma yok",
+    "Gerçek token süre sonu: açık uyarıyla giriş ekranına dönüş",
+    "Zorunlu alanlar boşken kayıt engelli; yetersiz stok 409 ve taslak korunuyor",
+    "Çıkış SSO oturumunu kapatıyor; yeniden girişte Keycloak formu",
+    "Viewer gerçek giriş; MRP menüde yok, doğrudan ekran yetki açıklaması",
+    "Viewer ürün/cari/fatura okuyor; oluşturma/düzenleme kontrolleri yok",
+    "Admin gerçek giriş ve satış/onay/iptal: DEMO-P1 100->99->100, test cari 0->120->0",
+    "390x844 ürün düzenleme modalı: alanlar ve Kaydet/Vazgeç görünür",
+    "İki gerçek sekme: ilk güncelleme başarılı, eski RowVersion 409; üzerine yazılmadı",
+    "Final cari ekstresi: dört hareket -240/+240/+120/-120, kapanış 0",
+    "Sayfa yenilemede bellek tokenı kayboluyor, giriş ekranı",
+    "22 Kasım bağlantı toparlama: son Admin SSO dönüşü doğrulandı; açık oturum kapatıldı"
+  ],
+  "productCode": "QA-P-85707941",
+  "accountCode": "QA-A-85707941",
+  "invoices": [
+    "QA-ALIS-85707941",
+    "QA-SATIS-85707941",
+    "QA-ADMIN-85707941"
+  ],
+  "consoleErrorsAtFinalSnapshot": 0
+}

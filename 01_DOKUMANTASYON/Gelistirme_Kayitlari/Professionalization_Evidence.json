@@ -1,0 +1,218 @@
+{
+  "schema_version": 2,
+  "status": "deployed_and_verified",
+  "verifiedAtUtc": "2026-11-22T13:45:18.817081+00:00",
+  "general": {
+    "startedAt": "2026-11-22T16:41:53.5089892+03:00",
+    "finishedAt": "2026-11-22T16:44:23.2643288+03:00",
+    "passed": true,
+    "initialServices": "running",
+    "regressionChecks": 388,
+    "regressionPassed": true,
+    "liveOidcInvoiceMrp": true,
+    "restartPersistence": true,
+    "restoredServices": true,
+    "error": null,
+    "log": "PROJE_KLASORU\\.local\\logs\\general-checks-20261122-164153.log"
+  },
+  "counts": {
+    "backendChecks": 277,
+    "frontendChecks": 24,
+    "pythonUnitChecks": 28,
+    "pythonSqlChecks": 14,
+    "mrpChecks": 45,
+    "total": 388,
+    "passed": true,
+    "at": "2026-11-22T16:42:39.2461709+03:00"
+  },
+  "candidateGeneral": {
+    "startedAt": "2026-11-22T16:36:44.3640015+03:00",
+    "finishedAt": "2026-11-22T16:38:42.1920558+03:00",
+    "passed": true,
+    "regressionChecks": 388,
+    "regressionPassed": true,
+    "liveOidcInvoiceMrp": true,
+    "restartPersistence": true,
+    "restoredServices": true,
+    "permanentDatabaseMigrated": false,
+    "error": null
+  },
+  "candidateRealOidcChecks": {
+    "startedAtUtc": "2026-11-22T13:37:37.599201+00:00",
+    "finishedAtUtc": "2026-11-22T13:38:42.129118+00:00",
+    "checks": 32,
+    "expectedChecks": 32,
+    "passed": true,
+    "database": "ERP_Phase3_Test_34c9ab4cf5ea4a598ff7475f31c740a4",
+    "databaseRemoved": true,
+    "stableServicesUnchanged": true,
+    "permanentDatabaseMigrated": false
+  },
+  "deployment": {
+    "startedAtUtc": "2026-11-22T13:41:10.794777+00:00",
+    "passed": true,
+    "permanentDatabase": "ERP_Development",
+    "initialServices": "running",
+    "backup": "PROJE_KLASORU\\.local\\backups\\automatic-20261122T134111-9b4ecaa3\\ERP_Development.bak",
+    "restoreRehearsal": {
+      "source": "ERP_Development",
+      "target": "ERP_Restore_Test_fc36ade824df4e0bb87a612c36a80c99",
+      "backup": "PROJE_KLASORU\\.local\\backups\\automatic-20261122T134111-9b4ecaa3\\ERP_Development.bak",
+      "passed": true,
+      "removed": true,
+      "startedAtUtc": "2026-11-22T13:41:11.552650+00:00",
+      "tableCounts": {
+        "AccountMovements": 763,
+        "Accounts": 2,
+        "CashTransactions": 2,
+        "InvoiceItems": 2208,
+        "Invoices": 746,
+        "Products": 4,
+        "StockMovements": 2221
+      },
+      "migrationRehearsal": true,
+      "existingRowsPreserved": true,
+      "afterMigrationCounts": {
+        "AccountMovements": 763,
+        "Accounts": 2,
+        "AuditEvents": 0,
+        "CashTransactions": 2,
+        "FinancialControls": 0,
+        "GoodsReceiptItems": 0,
+        "GoodsReceipts": 0,
+        "InvoiceItems": 2208,
+        "Invoices": 746,
+        "InvoiceTerms": 0,
+        "PaymentAllocations": 0,
+        "Products": 4,
+        "PurchaseOrderItems": 0,
+        "PurchaseOrders": 0,
+        "StockMovements": 2221
+      },
+      "finishedAtUtc": "2026-11-22T13:41:15.908428+00:00"
+    },
+    "changedSourceFiles": 89,
+    "existingRowsPreserved": true,
+    "preservedTables": {
+      "AccountMovements": {
+        "count": 763,
+        "sha256": "d78f33ad9535216d139e5f5508123429f9ebb104f269fa35f3c96cdbfc20d58e"
+      },
+      "Accounts": {
+        "count": 2,
+        "sha256": "619ca6557b7ff54e5f8c2490b9f0c98ab57b9fc705fa431ca5af7188c66b4d00"
+      },
+      "CashTransactions": {
+        "count": 2,
+        "sha256": "e591c01fb2b422ddca737ccaeb7873626d3857ebf1bfc3296c3bec88ef85911c"
+      },
+      "InvoiceItems": {
+        "count": 2208,
+        "sha256": "837855d5d30ecbfd9ae5d5d0536996e64e801e8c9217504c469a39004ebfd086"
+      },
+      "Invoices": {
+        "count": 746,
+        "sha256": "5e868931c2337a93bad4d23d2a0cac3fcc9cde7cbd1c5b0347a2a1bbadd5e817"
+      },
+      "Products": {
+        "count": 4,
+        "sha256": "916154e93736f3c7cebfa161407453ac58fb9cea5c3e6ec42523325723d04ab8"
+      },
+      "StockMovements": {
+        "count": 2221,
+        "sha256": "f0abb6214b7178fb7b1cd48662a35fb272f8878477e6d5d001e2977459b1ffcb"
+      }
+    },
+    "integrityCounts": {
+      "AccountMovements": 763,
+      "Accounts": 2,
+      "AuditEvents": 0,
+      "CashTransactions": 2,
+      "FinancialControls": 0,
+      "GoodsReceiptItems": 0,
+      "GoodsReceipts": 0,
+      "InvoiceItems": 2208,
+      "Invoices": 746,
+      "InvoiceTerms": 0,
+      "PaymentAllocations": 0,
+      "Products": 4,
+      "PurchaseOrderItems": 0,
+      "PurchaseOrders": 0,
+      "StockMovements": 2221
+    },
+    "finishedAtUtc": "2026-11-22T13:41:24.097675+00:00"
+  },
+  "integrityCounts": {
+    "AccountMovements": 769,
+    "Accounts": 2,
+    "AuditEvents": 29,
+    "CashTransactions": 4,
+    "FinancialControls": 0,
+    "GoodsReceiptItems": 0,
+    "GoodsReceipts": 0,
+    "InvoiceItems": 2209,
+    "Invoices": 747,
+    "InvoiceTerms": 0,
+    "PaymentAllocations": 0,
+    "Products": 4,
+    "PurchaseOrderItems": 0,
+    "PurchaseOrders": 0,
+    "StockMovements": 2223
+  },
+  "temporaryDatabasesRemaining": [],
+  "scheduledBackup": {
+    "name": "RotaERP-Development-Backup",
+    "state": "Ready",
+    "lastResult": 0,
+    "lastRun": "2026-11-22T16:45:16.0000000+03:00",
+    "nextRun": "2026-11-23T12:00:00.0000000+03:00",
+    "runLevel": "Limited"
+  },
+  "performance": {
+    "source": "synthetic local workload",
+    "atUtc": "2026-11-22T13:40:18.3552151+00:00",
+    "products": 5000,
+    "accounts": 2000,
+    "requests": 160,
+    "concurrency": 8,
+    "p50Ms": 14.1358,
+    "p95Ms": 35.4047,
+    "maxMs": 58.1304,
+    "passed": true,
+    "limitations": "LocalDB/application read benchmark; not a production capacity or HTTP latency guarantee."
+  },
+  "vulnerabilities": {
+    "nuget": 0,
+    "npm": 0,
+    "python": 0,
+    "pythonPackagesChecked": 26
+  },
+  "sourceReview": {
+    "sourceFiles": 183,
+    "utf8AndJsonValid": true,
+    "pythonSyntaxValid": true,
+    "pythonCommentsRemaining": 0,
+    "csharpCommentsRemoved": 44,
+    "csharpTokenPreservationVerified": true,
+    "powershellCommentsRemoved": 4,
+    "frontendCommentsRemoved": 1,
+    "sqlStringLiteralsPreserved": true,
+    "pdfSha256": "31697b18da7bdaf8832dc736298089f4164c2e35adb35c5ceddcfd7da6d51a49",
+    "atUtc": "2026-11-22T13:45:16.016733+00:00"
+  },
+  "permanentMigrations": [
+    "20261120112758_InitialCreate",
+    "20261122101926_AddCashTransactions",
+    "20261122114124_AddProcurement",
+    "20261122115025_AddFinancialControls"
+  ],
+  "servicesRunning": true,
+  "frontendRemaining": true,
+  "limitations": [
+    "Frontend screens for new modules remain.",
+    "No real customer data supplied; model accuracy on real data not validated.",
+    "Local Windows development environment, not production hosting.",
+    "Remote GitHub pipeline and second physical machine not exercised.",
+    "Performance is a local synthetic read workload."
+  ]
+}

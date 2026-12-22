@@ -1,0 +1,298 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rota ERP Proje İnceleme Raporu</title><style>body{margin:0;background:#edf1f5;color:#17212b;font:16px/1.65 Segoe UI,Arial,sans-serif}main{max-width:960px;margin:32px auto;background:white;padding:55px 65px;box-shadow:0 6px 30px #0001}h1,h2,h3{color:black;line-height:1.25}h1{font-size:38px}h2{font-size:27px;margin-top:0}h3{font-size:19px;margin-bottom:8px}section{padding:36px 0;border-top:1px solid #d9e1ea}table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}th,td{border:1px solid #d9d9d9;padding:11px 13px;text-align:left;vertical-align:middle}th{background:#263e58;color:white}tr:nth-child(even){background:#f3f6f9}nav ol{columns:2}a{color:#1c527e}pre{white-space:pre-wrap;font:14px/1.7 Consolas,monospace}svg{width:100%;margin:15px 0}.date{color:#5b6470}.formula{font-weight:600} @media(max-width:700px){main{margin:0;padding:25px}nav ol{columns:1}table{font-size:12px}td,th{padding:7px}}@media print{body{background:white}main{margin:0;padding:0;box-shadow:none}section{break-before:page;border:0}h2,h3{break-after:avoid}tr{break-inside:avoid}nav{display:none}}</style><main><p class="date">22 KASIM 2026 · YEREL GELİŞTİRME KABULÜ</p><h1>Rota ERP Proje İnceleme Raporu</h1><p>İşlevler mimari güvenilirlik ve frontend teslimi</p><p style="border-left:4px solid #1c527e;background:#f3f6f9;padding:12px 16px">Bu rapor 22 Kasım 2026 tarihindeki durumu anlatır ve değiştirilmeden saklanır. O tarihten sonra satın alma, mal kabul ve finans ekranları, otomatik kritik stok alarmı ve kart silme eklendi; tablo, işlem ve test sayıları ile model sonuçları değişti. Güncel durum için SRS_Gereksinim_Dokumani.pdf ve Duzeltme_Raporu.md dosyalarına bakın.</p><p style="border-left:4px solid #1c527e;background:#f3f6f9;padding:12px 16px">Bu rapor 22 Kasım 2026 tarihindeki durumu anlatır ve değiştirilmeden saklanır. O tarihten sonra satın alma, mal kabul ve finans ekranları, otomatik kritik stok alarmı ve kart silme eklendi; tablo, işlem ve test sayıları ile model sonuçları değişti. Güncel durum için SRS_Gereksinim_Dokumani.pdf ve Duzeltme_Raporu.md dosyalarına bakın.</p><nav aria-label="İçindekiler"><ol>
+<li><a href="#s0">Yönetici değerlendirmesi</a></li>
+<li><a href="#s1">Proje ne işe yarar</a></li>
+<li><a href="#s2">Modüller ve iş yetenekleri</a></li>
+<li><a href="#s3">Sistem mimarisi</a></li>
+<li><a href="#s4">Veritabanı ve veri sahipliği</a></li>
+<li><a href="#s5">Belge yaşam döngüsü ve işlem güvenliği</a></li>
+<li><a href="#s6">Satın alma ve finans akışları</a></li>
+<li><a href="#s7">Yapay zekâ ve stok ikmal hesabı</a></li>
+<li><a href="#s8">Sentetik model sonuçlarının yorumu</a></li>
+<li><a href="#s9">Güvenlik ve denetlenebilirlik</a></li>
+<li><a href="#s10">API sözleşmesi ve frontend devri</a></li>
+<li><a href="#s11">Çalıştırma ve işletim</a></li>
+<li><a href="#s12">Test sonuçları ve kabul kanıtı</a></li>
+<li><a href="#s13">Kalan işler ve inceleme rehberi</a></li>
+<li><a href="#s14">API operasyon envanteri</a></li>
+<li><a href="#s15">Kanıt dosyaları ve teknik başvuru</a></li>
+</ol></nav>
+<section id="s0"><h2>1 Yönetici değerlendirmesi</h2>
+<p>Rota ERP; ürün stoklarını, müşteri ve tedarikçi hesaplarını, faturaları, tahsilat ve ödemeleri, satın alma siparişlerini ve mal kabullerini aynı veri bütünlüğü kuralları altında yöneten bir ERP uygulamasıdır. Geçmiş satışlardan gelecek satış miktarını tahmin eden ayrı bir Python servisini, stok ikmal kararına yardımcı olacak şekilde iş akışına bağlar.</p>
+<p>Yerel geliştirme kapsamındaki backend, veritabanı, gerçek kimlik doğrulama, API sözleşmesi ve tipli istemci tamamlanmıştır. Mevcut React ekranları bu istemciyi kullanmaktadır. Yeni satın alma, mal kabul, tahsilat/ödeme, eşleme, vade, audit ve dönem ekranları frontend çalışmasına bırakılmıştır. Bu rapor hem projeyi anlamak hem de frontend geliştirirken güvenli işlem sınırlarını görmek için hazırlanmıştır.</p>
+<table><thead><tr><th scope="col">Teslim unsuru</th><th scope="col">Durum</th></tr></thead><tbody>
+<tr><td>İş API ve kalıcı demo</td><td>Ana proje klasöründe çalışıyor</td></tr>
+<tr><td>SQL şeması</td><td>15 iş tablosu ve 4 uygulanmış migration</td></tr>
+<tr><td>API sözleşmesi</td><td>48 operasyon ve 63 şema</td></tr>
+<tr><td>Tipli TypeScript istemcisi</td><td>48 operasyon için üretilmiş tipler ve çağrılar</td></tr>
+<tr><td>Genel regresyon</td><td>455 başarılı kontrol</td></tr>
+<tr><td>Gerçek istemci akışı</td><td>Ayrıca 1 geniş JWT HTTP SQL Python testi başarılı</td></tr>
+<tr><td>Yeni modül ekranları</td><td>Frontend geliştirmesi bekleniyor</td></tr>
+</tbody></table>
+<p>Bu teslim yerel demo ve geliştirme ortamı için doğrulanmıştır. Üretim sunucusu, gerçek işletme verisiyle model başarısı, cihaz dışı yedekleme ve ikinci fiziksel makine doğrulaması bu kabulün içinde değildir. Bunlar frontend eksikliği olarak değil, gerçek kullanıma geçiş koşulları olarak değerlendirilmelidir.</p>
+<p>Ana proje yolu PROJE_KLASORU; ERP adresi https://localhost:7043. Rapor tarihi 22 Kasım 2026, saat dilimi Europe/Istanbul. Güncel test zamanları ve sonuçları test bölümünde ayrıca verilmiştir.</p>
+</section>
+<section id="s1"><h2>2 Proje ne işe yarar</h2>
+<h3>İşletmede çözdüğü problem</h3>
+<p>Bir işletmede ürün miktarı, satış faturası ve müşteri borcu ayrı kaydedildiğinde aralarında tutarsızlık oluşabilir. Rota ERP, bir belgenin stok ve cari etkisini tek işleme bağlar. Fatura onaylanmadan gerçek stok veya bakiye değişmez; onayda hareketler ve özetler birlikte yazılır. İptalde kayıt silmek yerine ters hareket bırakılır. Böylece mevcut rakamın hangi belgelerden oluştuğu incelenebilir.</p>
+<p>Satın alma süreci fiziksel teslim ile finansal borcu ayırır. Sipariş tedarik planını gösterir; mal kabul depoya giren miktarı gösterir; alış faturası tedarikçiye olan mali yükümlülüğü oluşturur. Bu ayrım kısmi teslimleri, henüz faturalanmamış kabulleri ve faturanın stok girişini yanlışlıkla ikinci kez artırmasını yönetmek için önemlidir.</p>
+<h3>Kimler hangi amaçla kullanır</h3>
+<table><thead><tr><th scope="col">Kullanıcı</th><th scope="col">Temel ihtiyaç</th></tr></thead><tbody>
+<tr><td>Operasyon sorumlusu</td><td>Kartlar, fatura, sipariş ve mal kabul işlemleri</td></tr>
+<tr><td>Finans sorumlusu</td><td>Tahsilat/ödeme, eşleme, açık fatura ve vade takibi</td></tr>
+<tr><td>Yönetici</td><td>Özetler, denetim geçmişi ve dönem kontrolü</td></tr>
+<tr><td>Planlamacı</td><td>Stok, beklenen giriş ve tahminle ikmal önerisi</td></tr>
+<tr><td>Frontend geliştiricisi</td><td>Sözleşmesi ve istemcisi hazır iş akışlarına ekran oluşturma</td></tr>
+</tbody></table>
+<h3>Bilerek sınırlandırılan kapsam</h3>
+<p>Sistem tek depo, tek para birimi ve temel stok birimi için tasarlanmıştır. Tam muhasebe, e Fatura mevzuat entegrasyonu, banka bağlantısı, çoklu döviz, çoklu depo, üretim reçetesi ve malzeme patlatma içermez. MRP adı burada stok ikmal önerisini ifade eder. Yasal muhasebe veya üretim planlama ürününün bütün yeteneklerinin bulunduğu düşünülmemelidir.</p>
+<p>Yapay zekâ satın alma kararı vermez ve kendiliğinden sipariş oluşturmaz. Kullanıcının inceleyeceği bir miktar önerir. Tarihsel satış, gerçek talebin gözlenebilen kısmıdır; stok yokluğu nedeniyle kaçırılan satışlar mevcut veriden ölçülemez.</p>
+</section>
+<section id="s2"><h2>3 Modüller ve iş yetenekleri</h2>
+<table><thead><tr><th scope="col">Modül</th><th scope="col">Backend davranışı</th><th scope="col">Ekran durumu</th></tr></thead><tbody>
+<tr><td>Ürün ve cari</td><td>Kart, liste, arama, sıralama, sürümlü güncelleme</td><td>Mevcut</td></tr>
+<tr><td>Fatura</td><td>Taslak, düzenleme, onay, iptal ve ters hareket</td><td>Mevcut</td></tr>
+<tr><td>Stok ve cari ekstre</td><td>Kaynak türleriyle v2 hareket dökümü</td><td>Mevcut</td></tr>
+<tr><td>Satın alma</td><td>Sipariş, onay, kalan teslim ve iptal</td><td>Yeni ekran gerekli</td></tr>
+<tr><td>Mal kabul</td><td>Kısmi giriş ve kabulden alış faturası</td><td>Yeni ekran gerekli</td></tr>
+<tr><td>Tahsilat ve ödeme</td><td>Taslak, düzenleme, onay ve ters kayıt</td><td>Yeni ekran gerekli</td></tr>
+<tr><td>Eşleme ve vade</td><td>Fatura ödeme ilişkisi, açık tutar ve gecikme</td><td>Yeni ekran gerekli</td></tr>
+<tr><td>Denetim ve dönem</td><td>Admin audit ve geçmiş gün kapatma</td><td>Yeni ekran gerekli</td></tr>
+<tr><td>Planlama</td><td>Manuel veya açık sipariş tabanlı MRP</td><td>Mevcut temel ekran</td></tr>
+<tr><td>İşletim</td><td>Health, log, trace, yedek ve restore araçları</td><td>Komut satırı araçları</td></tr>
+</tbody></table>
+<p>Liste uçları sayfalama ve tanımlı filtrelerle çalışır. Bütün veriyi tarayıcıya alıp frontend üzerinde filtreleme beklenmez. Kartların stok ve bakiye özetleri form alanı olarak yazılamaz; bunları değiştiren otorite iş servisleri ve hareket kayıtlarıdır.</p>
+<p>Kart, belge ve hareketlerin tenant ilişkisi korunur. Aynı ürün veya cari farklı firmalarda aynı kimlikle ilişkilendirilemez. Belge durumları ve kaynak bağlantıları sunucuda doğrulandığı için bir düğmeyi gizlemek güvenlik mekanizması yerine geçmez.</p>
+<p>Yeni ekranların iş kurallarını yeniden hesaplaması gerekmez. Örneğin açık faturanın kalan tutarı, siparişin kalan miktarı ve MRP sonucu API tarafından hesaplanır. Frontend bu sonuçları gösterir ve kullanıcının bir sonraki komutunu gönderir. Bu yaklaşım farklı ekranların farklı finansal sonuç üretmesini önler.</p>
+</section>
+<section id="s3"><h2>4 Sistem mimarisi</h2>
+<p>Uygulama, katmanlı bir .NET iş sistemi ile ayrı çalışan bir Python tahmin servisinden oluşur. Backend içindeki modüller aynı ilişkisel veritabanını ve transaction sınırını kullanır. Bu nedenle bütün backend için dağıtık mikroservis mimarisi iddiası doğru değildir; ayrı tahmin bileşeni olan katmanlı bir uygulamadır.</p>
+<svg viewBox="0 0 485 80" role="img" aria-label="architecture"><rect x="0" y="5" width="145" height="65" rx="5" fill="#edf2f7" stroke="#b7c6d6"/><text x="72" y="31" text-anchor="middle" font-size="11" font-weight="bold">React</text><text x="72" y="52" text-anchor="middle" font-size="10">Oturum ve ekran</text><rect x="170" y="5" width="145" height="65" rx="5" fill="#edf2f7" stroke="#b7c6d6"/><text x="242" y="31" text-anchor="middle" font-size="11" font-weight="bold">WebAPI ve Business</text><text x="242" y="52" text-anchor="middle" font-size="10">Kimlik ve iş kuralları</text><rect x="340" y="5" width="145" height="65" rx="5" fill="#edf2f7" stroke="#b7c6d6"/><text x="412" y="31" text-anchor="middle" font-size="11" font-weight="bold">MSSQL ve Python</text><text x="412" y="52" text-anchor="middle" font-size="10">Kayıt ve tahmin</text><path d="M145 37h25m-5 -4l5 4 -5 4" fill="none" stroke="#586f89"/><path d="M315 37h25m-5 -4l5 4 -5 4" fill="none" stroke="#586f89"/></svg>
+<table><thead><tr><th scope="col">Bileşen</th><th scope="col">Sorumluluk</th></tr></thead><tbody>
+<tr><td>ERP.Entities</td><td>Varlıklar, belge durumları ve temel veri modeli</td></tr>
+<tr><td>ERP.DataAccess</td><td>EF Core, tenant filtreleri, FK ve SQL kısıtları, migration</td></tr>
+<tr><td>ERP.Business</td><td>İş kuralları, transaction, fatura/cash/tedarik/finans/MRP servisleri</td></tr>
+<tr><td>ERP.WebAPI</td><td>HTTP uçları, JWT ve rol kontrolü, hata ve gözlemleme sınırı</td></tr>
+<tr><td>Python FastAPI</td><td>Günlük satışları okuma, model seçimi ve 30 günlük tahmin</td></tr>
+<tr><td>React ve tipli istemci</td><td>Oturum, kullanıcı etkileşimi ve API çağrıları</td></tr>
+</tbody></table>
+<p>EF Core DbContext kısa iş işlemlerinin Unit of Work sınırıdır; ek bir genel repository katmanı kullanılmaz. Bir fatura onayında belge, hareket ve özet değişiklikleri aynı SQL transaction içinde tamamlanır. Tahmin gibi daha uzun ağ çağrıları sırasında SQL transaction açık tutulmaz; hesaplama sonunda kullanılan sürümler yeniden doğrulanır.</p>
+<p>React aynı HTTPS origin üzerinden sunulur. Kullanıcı Keycloak üzerinde oturum açar, tarayıcı API için Bearer JWT gönderir. Python servis anahtarı tarayıcıya verilmez. Python, backend tarafından tenant için yetkilendirilmiş servis kimliğiyle çağrılır; yerel iletişim yalnızca loopback üzerinden yapılır.</p>
+</section>
+<section id="s4"><h2>5 Veritabanı ve veri sahipliği</h2>
+<p>SQL Server LocalDB üzerindeki ERP_Development kalıcı demo veritabanıdır. Dört migration uygulanmıştır; testlerde ayrıca model ile migration arasında fark olmadığı doğrulanır. Teslim SQL dosyası aynı test veritabanında iki kez çalıştırılarak tekrar uygulanabilirliği sınanır.</p>
+<table><thead><tr><th scope="col">Tablo grubu</th><th scope="col">Tablolar</th><th scope="col">Amaç</th></tr></thead><tbody>
+<tr><td>Ana veriler</td><td>Products, Accounts</td><td>Ürün ve cari kartları ile özetler</td></tr>
+<tr><td>Faturalar</td><td>Invoices, InvoiceItems</td><td>Belge başlığı ve sabitlenmiş fiyat/vergi satırları</td></tr>
+<tr><td>Esas hareketler</td><td>StockMovements, AccountMovements</td><td>Stok/cari etkisi ve ters kayıtlar</td></tr>
+<tr><td>Nakit belgeleri</td><td>CashTransactions</td><td>Tahsilat ve ödeme yaşam döngüsü</td></tr>
+<tr><td>Sipariş</td><td>PurchaseOrders, PurchaseOrderItems</td><td>Beklenen teslim ve sipariş satırları</td></tr>
+<tr><td>Mal kabul</td><td>GoodsReceipts, GoodsReceiptItems</td><td>Fiilî teslim ve kaynak satırları</td></tr>
+<tr><td>Finansal kontrol</td><td>PaymentAllocations, InvoiceTerms, FinancialControls</td><td>Eşleme, vade ve kapanış</td></tr>
+<tr><td>Denetim</td><td>AuditEvents</td><td>Aktör, değişen alanlar, gerekçe ve trace</td></tr>
+</tbody></table>
+<p>TenantId ve kaynak kimliklerini kapsayan bileşik yabancı anahtarlar, uygulamanın yanlış firmaya ilişki kurmasını veritabanı düzeyinde de engeller. Hareket kaynağı stok için fatura satırı veya mal kabul satırıdır; cari için fatura veya cash belgesidir. XOR kısıtları tek hareketin iki kaynağa birden bağlanmasını önler. Tek ters kayıt sınırı benzersiz indekslerle desteklenir.</p>
+<p>SQL rowversion alanı son değişiklik sürümüdür; kullanıcı tarafından seçilen tarih değildir. Miktar ve birim fiyat decimal(18,4), parasal toplam decimal(18,2) ile saklanır. Finansal hesapların otoritesi backend decimal hesabıdır. Çok büyük değerler JavaScript number ile tam temsil edilemeyebileceğinden frontend tasarımında desteklenen sayı aralığı ayrıca ele alınmalıdır.</p>
+<p>CurrentStock hareket miktarlarının toplamına, CurrentBalance cari hareket tutarlarının toplamına eşit olmalıdır. Son kontroller bütün tenant kayıtlarında bu eşitlikleri denetler. Bu mutabakat, yalnızca bir faturanın doğru görünmesinden daha güçlü bir bütünlük kontrolüdür.</p>
+</section>
+<section id="s5"><h2>6 Belge yaşam döngüsü ve işlem güvenliği</h2>
+<svg viewBox="0 0 485 80" role="img" aria-label="lifecycle"><rect x="0" y="5" width="145" height="65" rx="5" fill="#edf2f7" stroke="#b7c6d6"/><text x="72" y="31" text-anchor="middle" font-size="11" font-weight="bold">Taslak</text><text x="72" y="52" text-anchor="middle" font-size="10">Etki yok</text><rect x="170" y="5" width="145" height="65" rx="5" fill="#edf2f7" stroke="#b7c6d6"/><text x="242" y="31" text-anchor="middle" font-size="11" font-weight="bold">Onaylı</text><text x="242" y="52" text-anchor="middle" font-size="10">Hareket ve özet</text><rect x="340" y="5" width="145" height="65" rx="5" fill="#edf2f7" stroke="#b7c6d6"/><text x="412" y="31" text-anchor="middle" font-size="11" font-weight="bold">İptal</text><text x="412" y="52" text-anchor="middle" font-size="10">Ters kayıt</text><path d="M145 37h25m-5 -4l5 4 -5 4" fill="none" stroke="#586f89"/><path d="M315 37h25m-5 -4l5 4 -5 4" fill="none" stroke="#586f89"/></svg>
+<p>Taslak belge düzenlenebilir ve stok/cari hareketi üretmez. Onay, iş kurallarını yeniden doğrular ve esas kayıtları üretir. Onaylı belgenin mali içeriği sonradan değiştirilmez. İptal, orijinal hareketi silmeden eşit büyüklükte ters hareket oluşturur. Aynı işlem ikinci kez uygulanarak stok veya bakiye tekrarlanamaz.</p>
+<table><thead><tr><th scope="col">İşlem</th><th scope="col">Stok</th><th scope="col">Cari</th></tr></thead><tbody>
+<tr><td>Bağımsız alış faturası onayı</td><td>Artar</td><td>Azalır</td></tr>
+<tr><td>Satış faturası onayı</td><td>Azalır</td><td>Artar</td></tr>
+<tr><td>Tahsilat onayı</td><td>Değişmez</td><td>Azalır</td></tr>
+<tr><td>Ödeme onayı</td><td>Değişmez</td><td>Artar</td></tr>
+<tr><td>Mal kabul</td><td>Artar</td><td>Değişmez</td></tr>
+<tr><td>Mal kabule bağlı alış faturası</td><td>Değişmez</td><td>Azalır</td></tr>
+<tr><td>Fatura ödeme eşlemesi</td><td>Değişmez</td><td>Değişmez</td></tr>
+</tbody></table>
+<p>Pozitif cari tutar borç, negatif tutar alacak işaretidir. Satış müşterinin borcunu artırır; tahsilat bu borcu azaltır. Alış tedarikçiye olan yükümlülüğü negatif yönde gösterir; ödeme sıfıra yaklaştırır. Bunlar tek cari hareket modelinin işaret kurallarıdır; tam çift taraflı muhasebe defteri değildir.</p>
+<p>Idempotency anahtarı aynı oluşturma komutunun tekrarlanmasını güvenli kılar. Aynı anahtarla farklı içerik gönderilirse çakışma döner. RowVersion ise başka kullanıcının arada değiştirdiği belgeye eski veriyle yazılmasını engeller. Bu iki mekanizma farklı sorunları çözer ve birlikte kullanılmalıdır.</p>
+<p>Negatif stok üretecek onay veya ters kayıt reddedilir. Eşzamanlılık hatasında yalnızca başlık değil bütün transaction geri alınır. HTTP 409 alan frontend güncel belgeyi yeniden okumalı ve kullanıcıya çakışmayı açıklamalıdır. Ağ kesintisinde yazma isteği körlemesine tekrarlanmamalı; işlem sonucu önce mevcut anahtar ve belge üzerinden araştırılmalıdır.</p>
+</section>
+<section id="s6"><h2>7 Satın alma ve finans akışları</h2>
+<h3>Örnek satın alma</h3>
+<p>On adet ürün için sipariş açıldığını ve siparişin onaylandığını düşünelim. İlk teslimde altı adet kabul edilirse stok altı artar; siparişte dört adet kalan görünür. Kalan dört adet dışında yeni mal kabul yapılamaz. Siparişteki fiyat ve vergi, kabulden oluşturulan alış faturası taslağına taşınır. Bu fatura onaylandığında yalnızca cari etki doğar; altı adet stok ikinci kez eklenmez.</p>
+<p>Aktif bağlı faturası olan mal kabul iptal edilemez. Güvenli geri alma sırası önce aktif ödeme eşlemelerini çözmek, bağlı faturayı iptal etmek, mal kabulü iptal etmek ve son olarak uygunsa siparişi iptal etmektir. Kabul edilen stok sonradan satılmışsa, stok eksiye düşeceği için mal kabul iptali reddedilir. Taslak sipariş satırları değiştirilemez; hatalı sipariş iptal edilip yeni anahtarla oluşturulur.</p>
+<h3>Tahsilat ile fatura kapatma arasındaki fark</h3>
+<p>1.000 tutarlı bir satış faturası ve aynı cariye ait 600 tutarlı tahsilat varsayalım. Tahsilat onaylandığı anda cari bakiye 600 azalır. Bu tahsilatı faturaya eşlemek, hangi faturanın ne kadar kapandığını belirtir: faturanın açık tutarı 400 olur. Eşleme cari bakiyeyi yeniden azaltmaz. Eşlemeyi geri almak da yeni cari hareket üretmez; tahsilat hâlâ geçerlidir.</p>
+<p>Eşleme yalnızca aynı tenant ve carideki onaylı satış ile tahsilat veya alış ile ödeme arasında yapılır. Fatura ya da nakit belgesinin kullanılabilir tutarı aşılamaz. Aktif eşleme bulunan belgeyi iptal etmek için önce eşleme çözülür. Vade değişikliği fatura sürümüyle korunur; açık fatura raporu kalan tutarı ve gecikme gününü sunar.</p>
+<h3>Dönem kapanışı</h3>
+<p>Admin geçmiş bir UTC gününe kadar mali dönemi kapatabilir. Kapanış yalnızca ileri gider ve uygulamada yeniden açma ucu yoktur. Finansal yazmalar ile kapanış aynı tenant transaction kilidini paylaşır; böylece kapanışla yarışan geç kayıt denetlenir. Kalıcı demoda deneme amaçlı kapanış yapılmaz. Bu özellik yalnızca silinen test veritabanlarında sınanmıştır.</p>
+</section>
+<section id="s7"><h2>8 Yapay zekâ ve stok ikmal hesabı</h2>
+<p>Tahmin girdisi tenant için onaylı ve iptal edilmemiş satış faturalarından oluşan günlük seridir. En fazla son 730 tamamlanmış UTC gün kullanılır; bugün tamamlanmadığı için dışlanır. En az 180 günlük geçmiş gerekir. Canlı okuyucu ilk satıştan sonraki boş günleri sıfır sayar; çevrimdışı günlük CSV kalite kapısı eksik satırları reddeder. Gerçek veri hazırlanırken bu iki kaynak sözleşmesi dikkate alınmalıdır.</p>
+<p>XGBoost; hafta günü, yıllık mevsimsellik, eğilim, 1/7/14/28 günlük gecikmeler ve önceki 7/28 gün ortalamalarıyla çalışır. Referans model son haftayı tekrarlar. İki ardışık 30 günlük validation penceresinde ortalama MAE karşılaştırılır; eşitlikte basit referans seçilir. Son 30 gün model seçimine katılmayan test penceresidir. Gelecek 30 günlük tahmin adım adım üretilir; geleceğin gerçek satışları özelliklere sızdırılmaz.</p>
+<p class="formula">Öneri = yukarıYuvarla4(max(0, tahmini satış + emniyet stoğu - mevcut stok - teyitli giriş))</p>
+<p>Örneğin tedarik süresindeki tahmini satış 180, emniyet stoğu 30, mevcut stok 100 ve teyitli giriş 40 ise öneri 70 birimdir. Bu yalnızca açıklayıcı bir hesap örneğidir. Sipariş tabanlı uç, ilgili tedarik penceresinden önce beklenen açık siparişlerin kalan miktarını kullanır; gecikmiş siparişler de dahildir. Manuel uç ayrı planlayıcı girdisi alır. Aynı giriş iki kaynaktan toplanmaz.</p>
+<table><thead><tr><th scope="col">Ölçü</th><th scope="col">Nasıl okunmalı</th></tr></thead><tbody>
+<tr><td>MAE</td><td>Ortalama mutlak hata; ürün miktarı biriminde</td></tr>
+<tr><td>RMSE</td><td>Büyük hataları daha çok ağırlıklandırır</td></tr>
+<tr><td>MAPE</td><td>Sıfır gerçek satış günleri dışlanır; dışlanan gün sayısı verilir</td></tr>
+<tr><td>WAPE</td><td>Toplam mutlak hata / toplam satış; payda sıfırsa null</td></tr>
+</tbody></table>
+<p>Üç sentetik ürünün holdout metrikleri ve ayrıca üç dış pencere değerlendirmesi raporlanır. Bu iki deney aynı sonuç kümesi değildir. Bir sentetik deneyde modelin referansı geçmesi gerçek işletmede de geçeceğini göstermez. Tahmin hatası, yetersiz geçmiş veya yoğun servis sıfır talep olarak gizlenmez. Model çıktısı sipariş vermez; stok ve sipariş sürümleri hesaplama sırasında değişirse sonuç 409 ile reddedilir.</p>
+</section>
+<section id="s8"><h2>9 Sentetik model sonuçlarının yorumu</h2>
+<p>Son genel koşunun sentetik modeli 2024-11-22 ile 2026-11-21 arasındaki 730 günlük satış serisini kullanır. Üç ürün aynı deterministik veri üretim yaklaşımıyla hazırlanmıştır. Aşağıdaki metrikler model seçiminde kullanılmayan son 30 günlük test penceresine aittir.</p>
+<table><thead><tr><th scope="col">Ürün ve aday</th><th scope="col">MAE miktar</th><th scope="col">WAPE yüzde</th></tr></thead><tbody>
+<tr><td>Demo 1 / XGBoost</td><td>3.534</td><td>28.048</td></tr>
+<tr><td>Demo 1 / Haftalık referans</td><td>5.067</td><td>40.212</td></tr>
+<tr><td>Demo 2 / XGBoost</td><td>4.231</td><td>23.375</td></tr>
+<tr><td>Demo 2 / Haftalık referans</td><td>6.033</td><td>33.333</td></tr>
+<tr><td>Demo 3 / XGBoost</td><td>4.024</td><td>14.940</td></tr>
+<tr><td>Demo 3 / Haftalık referans</td><td>5.667</td><td>21.040</td></tr>
+</tbody></table>
+<p>Bu deneyde üç üründe de validation seçimi XGBoost olmuştur. Testteki haftalık referans karşılaştırması ayrıca gösterilir. Ürünün satış ölçeği değiştikçe MAE tek başına ürünler arası başarı sıralaması kurmak için yeterli değildir; WAPE, sıfır satış politikası ve işletmenin stok maliyeti birlikte incelenmelidir.</p>
+<p>Phase8_Evaluation.json ayrı bir rolling değerlendirmedir: üç dış test penceresinde her seferinde yalnızca önceki geçmişle model seçimi yeniden yapılır. O tarihsel deneyde üçüncü ürünün birleşik seçili model hatası referanstan kötü kalmıştır. Son holdout tablosunun iyi olması bu eski dış test bulgusunu ortadan kaldırmaz. Model kalitesini tek olumlu tabloyla sunmamak gerekir.</p>
+<h3>Gerçek işletme verisi geldiğinde</h3>
+<p>Önce ürün kimlikleri, günlük kapsam, eksik günler, iadeler, stok yokluğu ve olağan dışı kampanyalar incelenmelidir. Kalite kapısı geçtikten sonra dış test pencereleri işletmenin tedarik süresine göre değerlendirilmelidir. Kabul edilebilir hata eşiği ve yanlış ikmal maliyeti işletme tarafından belirlenmelidir. Mevcut CSV araçları SQL verisini değiştirmeden bu değerlendirmeyi yapabilir.</p>
+<p>Sistem olasılıksal tahmin aralığı veya otomatik yeniden eğitim/sürüm terfisi sunmaz. Tahmin istek sırasında hesaplanır; kalıcı model deposu ya da cache yoktur. Bu durum yerel demo için basittir; üretim hacminde gecikme, tekrar üretilebilir model sürümü ve izleme ayrı tasarım kararı gerektirir.</p>
+</section>
+<section id="s9"><h2>10 Güvenlik ve denetlenebilirlik</h2>
+<p>Keycloak gerçek OIDC sağlayıcısıdır. React public istemci, authorization code ve S256 PKCE kullanır; tarayıcıya client secret konulmaz. Token JavaScript belleğinde tutulur. API; issuer, audience, imza, süre ve GUID biçimindeki sub ile tenant_id alanlarını doğrular. Geliştirme için kimlik kontrolünü atlayan bir token endpoint kullanılmaz.</p>
+<table><thead><tr><th scope="col">Yetki</th><th scope="col">Admin</th><th scope="col">Operator</th><th scope="col">Viewer</th></tr></thead><tbody>
+<tr><td>İş verilerini okuma</td><td>Var</td><td>Var</td><td>Var</td></tr>
+<tr><td>Normal iş yazmaları</td><td>Var</td><td>Var</td><td>Yok</td></tr>
+<tr><td>Audit olaylarını okuma</td><td>Var</td><td>Yok</td><td>Yok</td></tr>
+<tr><td>Dönem kapatma</td><td>Var</td><td>Yok</td><td>Yok</td></tr>
+</tbody></table>
+<p>Firma izolasyonu yalnızca ekranda filtreleme değildir. Tenant kimliği doğrulanmış kimlik bağlamından alınır; EF okuma filtreleri, yazma kontrolleri ve bileşik ilişkiler bunu destekler. İstek gövdesindeki başka tenant kimliğiyle veri erişimi açılmaz. Bu teknik izolasyon, kullanıcı/rol sağlama ve gerçek işletme hesap yönetimi sürecinin ayrıca kurulması ihtiyacını kaldırmaz.</p>
+<p>Audit olayları iş kaydıyla aynı SaveChanges transaction içinde yazılır. Aktör, değişen alanlar, önceki/yeni değerler, gerekçe ve trace ilişkisi korunur. X-Change-Reason en fazla 500 karakterdir. Denetim geçmişi uygulama üzerinden değiştirilemez veya silinemez; ancak doğrudan DBA SQL değişikliklerini yakalayan bağımsız bir veritabanı denetim sistemi değildir.</p>
+<p>Python servisi tenant için ayrı ve benzersiz bir servis anahtarı ister. Anahtar yalnızca ait olduğu tenantı yetkilendirir. Yerel HTTP loopback dışına taşınacaksa ağ kısıtları ve HTTPS veya mTLS gerekir. Gerçek üretimde minimum yetkili SQL kullanıcıları, sır rotasyonu, sertifika yaşam döngüsü ve erişim kayıtları ayrıca işletilmelidir.</p>
+<p>Kaynak paketine .local, sertifika özel anahtarı, token, parola, veritabanı yedeği veya bağımlılık klasörü alınmaz. Güvenlik taramalarının temiz olması bağımsız sızma testi yapıldığı veya hiç açık bulunamayacağı anlamına gelmez.</p>
+</section>
+<section id="s10"><h2>11 API sözleşmesi ve frontend devri</h2>
+<p>OpenAPI 3.0.3 sözleşmesinin sürümü 1.4.0 olup 48 operasyon ve 63 şema içerir. Sözleşme backend assembly içine gömülür; opt-in /openapi/v1.json adresinden sunulur. Üretilen TypeScript tiplerinin sözleşmeyle eşleşmesi --check komutuyla doğrulanır. Backend route ve DTO kontrolleri de sözleşme kaymasını yakalar.</p>
+<p>Frontend doğrudan yeni fetch katmanları yazmak yerine src/services.ts içindeki erp metotlarını kullanmalıdır. Bu katman tanımlı path ve query alanlarını serileştirir, token sağlar ve ortak hata davranışını uygular. İstek iptali ve 70 saniye zaman sınırı vardır. Yazmalar otomatik yeniden denenmez. Public health istekleri Authorization taşımaz; normal API çağrıları aynı origin sınırında kalır.</p>
+<table><thead><tr><th scope="col">Yanıt</th><th scope="col">Frontend davranışı</th></tr></thead><tbody>
+<tr><td>400 / 422</td><td>İlgili alanları ve iş mesajını göster</td></tr>
+<tr><td>401</td><td>Oturumun yenilenmesi için giriş akışını işlet</td></tr>
+<tr><td>403</td><td>Yetki yetersizliğini göster; komutu tekrarlama</td></tr>
+<tr><td>404</td><td>Kayıt bulunamadı veya erişilebilir değil mesajı</td></tr>
+<tr><td>409</td><td>Güncel belgeyi oku; sürüm/iş kuralı çakışmasını açıkla</td></tr>
+<tr><td>503 / 504 / ağ hatası</td><td>İşlem durumunu araştır; yazmayı körlemesine tekrarlama</td></tr>
+</tbody></table>
+<p>ApiError hata durumunu, güvenli mesajı, traceId ve varsa retryAfter bilgisini taşır. RowVersion base64 olarak korunmalıdır. Aynı oluşturma niyeti için idempotencyKey sabit tutulmalı; gerçekten yeni belge için yeni anahtar üretilmelidir. Tarih alanlarının UTC iş günü semantiği ve tarih/saat ile yalnızca tarih ayrımı korunmalıdır.</p>
+<p>Cari için /api/v2/accounts/{id}/statement, stok için /api/v2/products/{id}/movements kullanılmalıdır. Yeni kaynak geçmişi bulunan kartlarda eski v1 uçları bilinçli 409 döner. Ekstre satırında yalnızca invoiceId varsayılmamalı; sourceType, sourceId ve sourceNumber üzerinden fatura, cash ve mal kabul ayrılmalıdır.</p>
+<p>İlk ekran sırası sipariş ve kısmi kabul, bağlı alış faturası, tahsilat/ödeme ve eşleme, açık fatura/vade, son olarak Admin audit ve kapanış olmalıdır. Her ekranın yükleniyor, boş sonuç, doğrulama hatası, yetki ve çakışma durumları tasarlanmalı; rol, mobil görünüm ve gerçek tarayıcı akışı ayrıca sınanmalıdır.</p>
+</section>
+<section id="s11"><h2>12 Çalıştırma ve işletim</h2>
+<pre>Set-Location &#x27;PROJE_KLASORU&#x27;
+.\05_DEV_ENVIRONMENT\development.ps1 status
+.\05_DEV_ENVIRONMENT\development.ps1 start</pre>
+<p>Ortam zaten çalışıyorsa start tekrar verilmez. Yeniden başlatmak için stop ardından start kullanılır. Durdurma veritabanını veya kimlik deposunu silmez. ERP https://localhost:7043, Keycloak https://localhost:8443, AI http://127.0.0.1:8000 adresindedir. Demo kullanıcı adları demo-admin, demo-operator ve demo-viewer; parolalar yalnızca bu bilgisayarın .local/development.json dosyasındadır.</p>
+<p>/health/live süreç canlılığını gösterir. /health/ready SQL ve AI erişimini sınar; hazır olmayan ortamda 503 verir. Readiness, kullanıcının oturum açabildiğini veya her üründe tahmine yetecek veri bulunduğunu garanti etmez. Bunlar gerçek OIDC ve MRP senaryolarıyla ayrıca doğrulanır.</p>
+<p>JSON loglar route şablonu, süre, durum ve trace kimliğini taşır. Yanıttaki X-Trace-Id ile .NET ve AI logları ilişkilendirilebilir. OpenTelemetry dışa aktarımı varsayılan kapalıdır; tanımlanan alıcıya açıldığında .NET HTTP ve SQL spanları/metrikleri üretir. SQL metni ve tam URL gibi değerler ayıklanır. Python iç işlemleri ayrı SDK spanları üretmez.</p>
+<pre>.\01_DOKUMANTASYON\run_general_checks.ps1
+.\01_DOKUMANTASYON\run_ci_checks.ps1
+&amp; .\04_AI_MODULE\.venv\Scripts\python.exe .\05_DEV_ENVIRONMENT\backup_restore.py drill</pre>
+<p>Yedek COPY_ONLY ve CHECKSUM ile alınır; VERIFYONLY kontrol edilir. Drill gerçek geri yüklemeyi yeni ERP_Restore_Test_GUID hedefine yapar, bütünlük ve ledger kontrolünden sonra yalnızca kendi hedefini temizler. Kalıcı veritabanı üzerine RESTORE veya REPLACE desteği yoktur. Günlük RotaERP-Development-Backup görevi mevcut kullanıcı hesabında saat 12.00 için kuruludur; yedekler kendiliğinden silinmez.</p>
+<p>Yeni bilgisayarda .NET 8, LocalDB, sqlcmd, ODBC Driver 18, Python 3.11+ ve Node 24.21+ 24 serisi ön koşulları gerekir. .venv ve node_modules taşınmaz; kilitli dosyalardan yeniden kurulur. İkinci fiziksel makinede tam kurulum bu çalışma içinde yapılmış sayılmaz.</p>
+</section>
+<section id="s12"><h2>13 Test sonuçları ve kabul kanıtı</h2>
+<p>Genel kabul koşusu 2026-11-22T20:51:11.5913659+03:00 ile 2026-11-22T20:54:15.1283866+03:00 arasında başarıyla tamamlandı. Başlangıçtaki çalışan servis durumu geri yüklendi. CI ek koşusu 2026-11-22T20:48:03.4459578+03:00 ile 2026-11-22T20:49:24.0013664+03:00 arasında tamamlandı; servis durumunu geri yükledi.</p>
+<table><thead><tr><th scope="col">Kontrol grubu</th><th scope="col">Sonuç</th></tr></thead><tbody>
+<tr><td>Backend SQL HTTP sözleşme</td><td>277 başarılı</td></tr>
+<tr><td>React ve tipli istemci</td><td>91 başarılı</td></tr>
+<tr><td>Python birim</td><td>28 başarılı</td></tr>
+<tr><td>Python SQL ve API</td><td>14 başarılı</td></tr>
+<tr><td>Tahmin ve MRP</td><td>45 başarılı</td></tr>
+<tr><td>Toplam regresyon</td><td>455 başarılı</td></tr>
+<tr><td>Gerçek JWT istemci akışı</td><td>Ayrıca 1 başarılı senaryo</td></tr>
+<tr><td>Yedekten gerçek restore</td><td>Başarılı; test hedefi silindi</td></tr>
+</tbody></table>
+<p>Yerel performans: 5.000 ürün, 2.000 cari, 160 okuma ve 8 eşzamanlı istemci. P50 13.83 ms, P95 30.94 ms, en uzun 55.96 ms. Bu sayılar sentetik yerel uygulama/SQL okumalarıdır.</p>
+<p>npm ve NuGet taramalarında bildirilen açık 0; 26 Python paketinin resmi PyPI sürüm kayıtlarında bildirilen açık 0. DBCC CHECKDB, CHECKCONSTRAINTS ve bütün tenant stok/cari mutabakatı temiz. Geçici test veritabanı kalmadı. Orijinal Bitirme Projesi PDF dosyasının SHA-256 değeri önceki kayıtla eşleşti.</p>
+<p>CI ilk denemede çalışan API DLL kilidi nedeniyle derlenemedi. Betik servisleri durdurup finally içinde geri açacak şekilde düzeltildi; tam koşu geçti. Ayrı hata enjeksiyonunda da başarısızlığın iletilmesi ve servislerin geri açılması doğrulandı. İlk başarısızlık kabul sonucu olarak gösterilmedi.</p>
+<p>Genel koşu transaction, tenant/rol, idempotency, ters kayıt, negatif stok, sürüm çakışması, sözleşme ve AI/MRP davranışlarını kapsar. SQL iki kez uygulanır; şema farkı aranır. Gerçek istemci senaryosu siparişten ödeme ve iptale uzanır; iç assertionlar ayrı test sayılmaz.</p>
+<p>48 operasyonun tamamı sözleşme testinden geçer; hepsinin canlı çağrıldığı iddia edilmez. Kimlik bilgisi olmayan normal frontend koşusunda atlanan 1 test genel koşuda gerçek JWT ile ayrıca çalışır.</p>
+<p>Yeni ekran tarayıcı turu, bağımsız sızma testi, üretim yükü ve gerçek veriyle model kabulü yapılmadı. Genel demo kontrolünün iptal belgeleri geçmişte korunur; net stok/bakiye etkisi sıfırdır. Dönem kapanışı yalnızca silinen test veritabanında sınandı.</p>
+</section>
+<section id="s13"><h2>14 Kalan işler ve inceleme rehberi</h2>
+<h3>Frontend başlamadan tamamlananlar</h3>
+<p>İş servisleri, migrationlar, kalıcı yerel demo, gerçek OIDC, rol/tenant güvenliği, API sözleşmesi, 48 metotlu tipli istemci, mevcut ekran bağlantıları, bütünlük kontrolleri, yedek/restore araçları ve yerel işletim betikleri hazırdır. Bu incelemede eski kapsamı anlatan teknik özet ve işletim rehberi güncellendi; model raporunu üreten kaynak da sipariş tabanlı MRP gerçeğine uyarlandı. Yeni paket veya şema eklenmedi.</p>
+<table><thead><tr><th scope="col">Sonraki iş</th><th scope="col">Tamamlanma ölçütü</th></tr></thead><tbody>
+<tr><td>Yeni modül ekranları</td><td>İlgili API akışının başarılı ve hata durumları kullanılabiliyor</td></tr>
+<tr><td>Rol ve mobil doğrulama</td><td>Üç rolün yetkileri ve dar ekranda form/listeler sınanmış</td></tr>
+<tr><td>Gerçek tarayıcı turu</td><td>Girişten belge iptaline kadar kullanıcı akışı kaydedilmiş</td></tr>
+<tr><td>Gerçek veri değerlendirmesi</td><td>İşletme verisiyle kalite ve dış test sonuçları incelenmiş</td></tr>
+<tr><td>Üretime geçiş</td><td>Sunucu, TLS, sırlar, SQL yetkileri ve cihaz dışı restore planı doğrulanmış</td></tr>
+</tbody></table>
+<h3>Projeyi incelerken sorulacak sorular</h3>
+<p>Bir fatura neden doğrudan silinemiyor? Çünkü etkisini kanıtlayan geçmiş korunur. Mal kabulden sonra fatura neden stok artırmıyor? Çünkü fiziksel giriş zaten yapılmıştır. Tahsilat eşlemesi bakiyeyi neden değiştirmiyor? Çünkü bakiye tahsilat onayında değişmiştir. Aynı ürün için AI neden farklı model seçebilir? Çünkü model tercihi geçmiş pencerelerde ölçülen hata ile belirlenir; tek bir model zorunlu tutulmaz.</p>
+<p>MRP neden otomatik satın alma emri vermiyor? Çünkü önerinin doğruluğu veri kalitesine, tedarik varsayımlarına ve işletme kararına bağlıdır. 455 test neden üretim garantisi değildir? Çünkü testler belirli yerel koşullarda belirli davranışları kanıtlar; gerçek müşteri verisi, işletim yükü ve ortam güvenliği farklı kanıt ister.</p>
+<p>İnceleme sırası bu rapor, OpenApi.v1.json, API_Integration_Guide.md ve Professionalization_Runbook.md olmalıdır. Ayrıntılı kaynakta ERP.Business iş kurallarını, ErpDbContext ilişkileri ve kısıtları, ERP.WebAPI HTTP/kimlik sınırını, 04_AI_MODULE model ve değerlendirmeyi gösterir. Faz raporları tarihsel kanıttır; güncel bütünsel sonuç bu rapor ve Final_Review_Evidence.json içindedir.</p>
+</section>
+<section id="s14"><h2>15 API operasyon envanteri</h2>
+<p>Aşağıdaki liste doğrudan teslim edilen OpenAPI sözleşmesinden alınmıştır. Yetki ayrıntıları sözleşme ve sunucudaki Read, Write ve Admin politikalarıyla birlikte incelenmelidir. Public health yolları kullanıcı tokenı istemez.</p>
+<table><thead><tr><th scope="col">Metot</th><th scope="col">Yol</th><th scope="col">Sözleşme yetkisi</th></tr></thead><tbody>
+<tr><td>GET</td><td>/api/accounts</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/accounts</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/accounts/{id}</td><td>Read</td></tr>
+<tr><td>PUT</td><td>/api/accounts/{id}</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/accounts/{id}/statement</td><td>Read</td></tr>
+<tr><td>GET</td><td>/api/audit-events</td><td>Admin</td></tr>
+<tr><td>GET</td><td>/api/cash-transactions</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/cash-transactions</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/cash-transactions/{id}</td><td>Read</td></tr>
+<tr><td>PUT</td><td>/api/cash-transactions/{id}</td><td>Write</td></tr>
+<tr><td>POST</td><td>/api/cash-transactions/{id}/cancel</td><td>Write</td></tr>
+<tr><td>POST</td><td>/api/cash-transactions/{id}/post</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/financial-period</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/financial-period/close</td><td>Admin</td></tr>
+<tr><td>GET</td><td>/api/goods-receipts</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/goods-receipts</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/goods-receipts/{id}</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/goods-receipts/{id}/cancel</td><td>Write</td></tr>
+<tr><td>POST</td><td>/api/goods-receipts/{id}/invoice</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/invoices</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/invoices</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/invoices/{id}</td><td>Read</td></tr>
+<tr><td>PUT</td><td>/api/invoices/{id}</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/invoices/{id}/allocations</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/invoices/{id}/cancel</td><td>Write</td></tr>
+<tr><td>PUT</td><td>/api/invoices/{id}/due-date</td><td>Write</td></tr>
+<tr><td>POST</td><td>/api/invoices/{id}/post</td><td>Write</td></tr>
+<tr><td>POST</td><td>/api/mrp/from-orders</td><td>Write</td></tr>
+<tr><td>POST</td><td>/api/mrp/suggestions</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/open-invoices</td><td>Read</td></tr>
+<tr><td>GET</td><td>/api/overview</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/payment-allocations</td><td>Write</td></tr>
+<tr><td>POST</td><td>/api/payment-allocations/{id}/reverse</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/products</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/products</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/products/{id}</td><td>Read</td></tr>
+<tr><td>PUT</td><td>/api/products/{id}</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/products/{id}/movements</td><td>Read</td></tr>
+<tr><td>GET</td><td>/api/purchase-orders</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/purchase-orders</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/purchase-orders/{id}</td><td>Read</td></tr>
+<tr><td>POST</td><td>/api/purchase-orders/{id}/cancel</td><td>Write</td></tr>
+<tr><td>POST</td><td>/api/purchase-orders/{id}/post</td><td>Write</td></tr>
+<tr><td>GET</td><td>/api/session</td><td>Read</td></tr>
+<tr><td>GET</td><td>/api/v2/accounts/{id}/statement</td><td>Read</td></tr>
+<tr><td>GET</td><td>/api/v2/products/{id}/movements</td><td>Read</td></tr>
+<tr><td>GET</td><td>/health/live</td><td>Public</td></tr>
+<tr><td>GET</td><td>/health/ready</td><td>Public</td></tr>
+</tbody></table>
+</section>
+<section id="s15"><h2>16 Kanıt dosyaları ve teknik başvuru</h2>
+<p>Test toplamları yukarıdaki son koşuların makine okunur çıktılarından alınmıştır. Gizli yerel yapılandırma, parolalar ve tokenlar bu rapora eklenmemiştir. Kaynak teslim ZIP dosyası ve SHA manifesti proje içindeki .local/deliveries/latest.json işaretçisinden bulunur.</p>
+<table><thead><tr><th scope="col">Dosya</th><th scope="col">İnceleme amacı</th></tr></thead><tbody>
+<tr><td>Final_Review_Evidence.json</td><td>Bu raporun test, bütünlük ve güvenlik özeti</td></tr>
+<tr><td>API_Integration_Guide.md</td><td>Tipli istemci ve frontend çağrı ilkeleri</td></tr>
+<tr><td>OpenApi.v1.json</td><td>Request, response ve operasyon sözleşmesi</td></tr>
+<tr><td>Professionalization_Runbook.md</td><td>Sipariş, finans ve işletim kuralları</td></tr>
+<tr><td>System_Design.md</td><td>Katmanlar ve tarihsel mimari gelişimi</td></tr>
+<tr><td>04_AI_MODULE/Model_Performans_Raporu.md</td><td>Son sentetik model test metrikleri</td></tr>
+<tr><td>04_AI_MODULE/artifacts/Phase8_Evaluation.json</td><td>Ayrı dış test pencerelerinin ham sonuçları</td></tr>
+<tr><td>Delivery_Guide.md</td><td>Kaynak paketi ve yeni makine adımları</td></tr>
+</tbody></table>
+<p>01_DOKUMANTASYON altında adı verilen dosyalar aynı dizindedir; 04_AI_MODULE yolları proje köküne göredir. Yerel ham kanıtlar: .local/general-checks-last.json, .local/ci-checks-last.json, .local/regression-results.json, .local/logs/api-client-live.json, .local/logs/final-restore.json, .local/performance-last.json ve .local/final-review-integrity.json.</p>
+<h3>Uygulanmış migrationlar</h3>
+<p>20261120112758_InitialCreate; 20261122101926_AddCashTransactions; 20261122114124_AddProcurement; 20261122115025_AddFinancialControls.</p>
+<h3>Teslimin kabul sınırı</h3>
+<p>Yeni frontend ekranlarına başlanmasını engelleyen bir backend veya API açığı bu koşularda tespit edilmedi. Testlerin başarılı olması yeni gereksinimlerin, gerçek işletme süreçlerinin veya gelecekte bulunabilecek hataların tümünün karşılandığı garantisi değildir. Yeni ekran geliştirmesi mevcut sözleşmeye dayanabilir; üretime geçiş ayrıca gerçek veri ve işletim kabulü gerektirir.</p>
+</section>
+</main></html>

@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./style.css" layer(components);
+
+/* Public Sans (SIL OFL 1.1) uygulamayla birlikte sunulur; dışarıdan yazı tipi istenmez. */
+@font-face {
+ font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;
+ src:url("./assets/fonts/public-sans-latin-ext.woff2") format("woff2");
+ unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+ font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;
+ src:url("./assets/fonts/public-sans-latin.woff2") format("woff2");
+ unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@theme inline {
+ --font-sans:"Public Sans","Segoe UI",system-ui,sans-serif;
+ --color-nav:var(--nav);
+ --color-canvas:var(--canvas);
+ --color-ink:var(--ink);
+ --color-ink-2:var(--ink-2);
+ --color-ink-3:var(--ink-3);
+ --color-line:var(--line);
+ --color-line-2:var(--line-2);
+ --color-control:var(--control);
+ --color-control-hover:var(--control-hover);
+ --color-brand:var(--brand);
+ --color-brand-dark:var(--brand-dark);
+ --color-brand-soft:var(--brand-soft);
+ --color-warn:var(--warn);
+ --color-warn-soft:var(--warn-soft);
+ --color-bad:var(--bad);
+ --color-bad-soft:var(--bad-soft);
+ --color-good:var(--good);
+ --color-good-soft:var(--good-soft);
+ --color-background:var(--background);
+ --color-foreground:var(--ink);
+ --color-primary:var(--brand);
+ --color-primary-foreground:#fff;
+ --color-secondary:var(--neutral-soft);
+ --color-secondary-foreground:var(--ink);
+ --color-muted:var(--canvas);
+ --color-muted-foreground:var(--ink-3);
+ --color-accent:var(--hover);
+ --color-accent-foreground:var(--ink);
+ --color-destructive:var(--bad);
+ --color-border:var(--line);
+ --color-input:var(--control);
+ --color-ring:var(--brand);
+ --radius-sm:4px;
+ --radius-md:6px;
+ --radius-lg:8px;
+ --radius-xl:10px;
+}
+:root {
+ --nav:#10243D;--nav-hover:#17304D;--nav-active:#1B3757;--nav-line:#234163;--nav-ink:#C3D0E0;--nav-muted:#93A6BD;
+ --canvas:#F3F6F9;--background:#fff;--hover:#F6F9FC;--head:#F7F9FC;--row-hover:#F8FBFE;--neutral-soft:#EDF1F6;
+ --ink:#132031;--ink-2:#435368;--ink-3:#5B6B80;
+ --line:#DCE3EB;--line-2:#EAEFF4;--control:#C3CEDA;--control-hover:#93A5B9;
+ --brand:#1E5AA8;--brand-dark:#17498A;--brand-soft:#E9F0F9;
+ --warn:#8A4D00;--warn-soft:#FDF3E1;--bad:#B3261E;--bad-soft:#FCEDEB;--good:#1D6B47;--good-soft:#E6F4EC;
+ --chart-surface:#fff;--chart-ink:var(--ink);--chart-label:var(--ink-3);--chart-grid:#E9EEF3;--chart-base:#B9C5D2;
+ --chart-main:var(--brand);--chart-bar:#A9C1DE;--chart-limit:#935408;--chart-end:var(--bad);
+}
+@layer base {
+ * {border-color:var(--line)}
+ html {-webkit-text-size-adjust:100%}
+ body {
+  margin:0;background:var(--canvas);color:var(--ink);font:400 14px/1.5 var(--font-sans);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+ }
+ button:not(:disabled),select:not(:disabled),summary {cursor:pointer}
+ :focus-visible {outline:2px solid var(--focus,var(--brand));outline-offset:2px}
+}
+/* px-3 gibi yardımcı sınıflar okun payını siler; yazı okun altında kalmasın. */
+select{padding-right:2rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

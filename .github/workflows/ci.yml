@@ -1,0 +1,48 @@
+name: ERP backend regression
+# Elle başlatılır: Actions sekmesinden "Run workflow".
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare isolated prerequisites
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          foreach($command in @('sqlcmd','sqllocaldb')){if(-not(Get-Command $command -ErrorAction SilentlyContinue)){throw "Runner missing $command; use a Windows runner with SQL LocalDB, sqlcmd and ODBC Driver 18."}}
+          if(-not(Get-OdbcDriver -Name 'ODBC Driver 18 for SQL Server' -ErrorAction SilentlyContinue)){throw 'Runner missing ODBC Driver 18'}
+          sqllocaldb start MSSQLLocalDB
+          if($LASTEXITCODE -ne 0){sqllocaldb create MSSQLLocalDB -s; if($LASTEXITCODE -ne 0){throw 'LocalDB startup failed'}}
+          dotnet tool install --global dotnet-ef --version 8.0.34
+          if($LASTEXITCODE -ne 0){throw 'EF tool installation failed'}
+          python -m venv 04_AI_MODULE/.venv
+          & 04_AI_MODULE/.venv/Scripts/python.exe -m pip install -r 04_AI_MODULE/requirements.txt
+          if($LASTEXITCODE -ne 0){throw 'Python dependencies failed'}
+          Push-Location 06_FRONTEND
+          try {npm ci; if($LASTEXITCODE -ne 0){throw 'npm ci failed'}} finally {Pop-Location}
+      - name: SQL HTTP Python MRP frontend and performance checks
+        shell: pwsh
+        run: ./01_DOKUMANTASYON/run_ci_checks.ps1
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erp-check-results
+          path: |
+            .local/regression-results.json
+            .local/performance-last.json
+            .local/nuget-audit.json

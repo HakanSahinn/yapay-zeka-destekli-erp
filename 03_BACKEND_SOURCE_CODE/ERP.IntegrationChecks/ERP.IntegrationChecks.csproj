@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup><ItemGroup><ProjectReference Include="../ERP.Business/ERP.Business.csproj" /><ProjectReference Include="../ERP.WebAPI/ERP.WebAPI.csproj" /></ItemGroup></Project>
