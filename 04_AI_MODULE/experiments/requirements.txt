@@ -1,0 +1,8 @@
+# Yalnızca deneyler içindir; tahmin servisi bu paketlere ihtiyaç duymaz.
+-r ../requirements.txt
+statsmodels==0.15.0
+patsy==1.0.3
+packaging==26.4
+formulaic==1.2.2
+interface-meta==2.0.1
+wrapt==2.5.2

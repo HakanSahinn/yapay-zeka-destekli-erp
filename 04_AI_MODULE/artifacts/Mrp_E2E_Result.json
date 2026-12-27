@@ -1,44 +1,28 @@
 {
-  "GeneratedAt": "2026-12-22T21:16:38.5890235+00:00",
-  "PlanningDate": "2026-12-23",
+  "GeneratedAt": "2026-12-27T18:57:01.9025615+00:00",
+  "PlanningDate": "2026-12-27",
   "IncomingQuantitySource": "planner_input",
   "Suggestions": [
     {
-      "ProductId": "0d11cb9b-b536-5eb5-bfc6-6c97a00d967f",
+      "ProductId": "996f55d1-757b-5616-ad3d-3d0aaed830da",
       "Code": "DEMO-P1",
       "LeadTimeDays": 30,
       "CurrentStock": 100.0000,
       "SafetyStock": 50.0000,
       "ConfirmedIncomingQuantity": 0,
-      "PredictedDemand": 445.910819053649906,
-      "SuggestedPurchaseQuantity": 396,
+      "PredictedDemand": 432.301073074340817,
+      "SuggestedPurchaseQuantity": 383,
       "SelectedModel": "xgboost",
-      "SelectedModelTestMae": 4.690048853556315,
-      "BaselineTestMae": 5.033333333333333,
+      "SelectedModelTestMae": 5.998107274373372,
+      "BaselineTestMae": 11,
       "ModelUnderperformsBaseline": false,
-      "StockRowVersion": "AAAAAAABtQQ=",
+      "StockRowVersion": "AAAAAAABtQY=",
       "OverdueIncomingQuantity": null,
-      "SelectedModelTestRmse": 5.789525655657306,
-      "BaselineTestRmse": 6.82886032463202,
-      "SelectedModelTestMapePercent": 34.29315229960151,
-      "BaselineTestMapePercent": 37.547958991373314,
+      "SelectedModelTestRmse": 7.132349075156221,
+      "BaselineTestRmse": 12.659647177811342,
+      "SelectedModelTestMapePercent": 52.01592793512692,
+      "BaselineTestMapePercent": 92.91587457252419,
       "RecentSales": [
-        {
-          "Date": "2026-10-24",
-          "Quantity": 5.0000
-        },
-        {
-          "Date": "2026-10-25",
-          "Quantity": 8.0000
-        },
-        {
-          "Date": "2026-10-26",
-          "Quantity": 15.0000
-        },
-        {
-          "Date": "2026-10-27",
-          "Quantity": 11.0000
-        },
         {
           "Date": "2026-10-28",
           "Quantity": 8.0000
@@ -262,167 +246,167 @@
         {
           "Date": "2026-12-22",
           "Quantity": 18.0000
+        },
+        {
+          "Date": "2026-12-23",
+          "Quantity": 14.0000
+        },
+        {
+          "Date": "2026-12-24",
+          "Quantity": 13.0000
+        },
+        {
+          "Date": "2026-12-25",
+          "Quantity": 20.0000
+        },
+        {
+          "Date": "2026-12-26",
+          "Quantity": 7.0000
         }
       ],
       "DailyForecast": [
         {
-          "Date": "2026-12-23",
-          "Quantity": 16.348785400390625
-        },
-        {
-          "Date": "2026-12-24",
-          "Quantity": 15.669612884521484
-        },
-        {
-          "Date": "2026-12-25",
-          "Quantity": 15.451361656188965
-        },
-        {
-          "Date": "2026-12-26",
-          "Quantity": 10.238261222839355
-        },
-        {
           "Date": "2026-12-27",
-          "Quantity": 10.314684867858887
+          "Quantity": 8.76339340209961
         },
         {
           "Date": "2026-12-28",
-          "Quantity": 18.788949966430664
+          "Quantity": 16.53865623474121
         },
         {
           "Date": "2026-12-29",
-          "Quantity": 17.7003173828125
+          "Quantity": 17.336889266967773
         },
         {
           "Date": "2026-12-30",
-          "Quantity": 17.92344093322754
+          "Quantity": 17.602462768554688
         },
         {
           "Date": "2026-12-31",
-          "Quantity": 16.16012191772461
+          "Quantity": 16.62703514099121
         },
         {
           "Date": "2027-01-01",
-          "Quantity": 15.348570823669434
+          "Quantity": 15.686244010925293
         },
         {
           "Date": "2027-01-02",
-          "Quantity": 8.37148380279541
+          "Quantity": 7.996193885803223
         },
         {
           "Date": "2027-01-03",
-          "Quantity": 9.408766746520996
+          "Quantity": 10.013842582702637
         },
         {
           "Date": "2027-01-04",
-          "Quantity": 17.071269989013672
+          "Quantity": 15.720931053161621
         },
         {
           "Date": "2027-01-05",
-          "Quantity": 17.7003173828125
+          "Quantity": 16.389118194580078
         },
         {
           "Date": "2027-01-06",
-          "Quantity": 17.92344093322754
+          "Quantity": 16.659210205078125
         },
         {
           "Date": "2027-01-07",
-          "Quantity": 17.221776962280273
+          "Quantity": 16.254106521606445
         },
         {
           "Date": "2027-01-08",
-          "Quantity": 15.592737197875977
+          "Quantity": 15.571131706237793
         },
         {
           "Date": "2027-01-09",
-          "Quantity": 9.494192123413086
+          "Quantity": 8.970844268798828
         },
         {
           "Date": "2027-01-10",
-          "Quantity": 9.522333145141602
+          "Quantity": 8.831548690795898
         },
         {
           "Date": "2027-01-11",
-          "Quantity": 15.005290031433105
+          "Quantity": 15.257582664489746
         },
         {
           "Date": "2027-01-12",
-          "Quantity": 15.768446922302246
+          "Quantity": 15.976192474365234
         },
         {
           "Date": "2027-01-13",
-          "Quantity": 15.768446922302246
+          "Quantity": 15.976192474365234
         },
         {
           "Date": "2027-01-14",
-          "Quantity": 16.153844833374023
+          "Quantity": 16.308616638183594
         },
         {
           "Date": "2027-01-15",
-          "Quantity": 16.01624870300293
+          "Quantity": 16.842805862426758
         },
         {
           "Date": "2027-01-16",
-          "Quantity": 10.012928009033203
+          "Quantity": 9.082359313964844
         },
         {
           "Date": "2027-01-17",
-          "Quantity": 9.356836318969727
+          "Quantity": 8.943062782287598
         },
         {
           "Date": "2027-01-18",
-          "Quantity": 17.28006935119629
+          "Quantity": 17.26331329345703
         },
         {
           "Date": "2027-01-19",
-          "Quantity": 18.132238388061523
+          "Quantity": 18.287010192871094
         },
         {
           "Date": "2027-01-20",
-          "Quantity": 18.132238388061523
+          "Quantity": 18.287010192871094
         },
         {
           "Date": "2027-01-21",
-          "Quantity": 18.03380584716797
+          "Quantity": 18.179723739624023
+        },
+        {
+          "Date": "2027-01-22",
+          "Quantity": 17.611860275268555
+        },
+        {
+          "Date": "2027-01-23",
+          "Quantity": 9.117359161376953
+        },
+        {
+          "Date": "2027-01-24",
+          "Quantity": 8.943062782287598
+        },
+        {
+          "Date": "2027-01-25",
+          "Quantity": 17.26331329345703
         }
       ]
     },
     {
-      "ProductId": "0d56a6e5-9c83-5d4a-baff-f0b349d3b9ef",
+      "ProductId": "2542c8c4-ee72-528c-8ef7-1b8dd47e8ccb",
       "Code": "DEMO-P2",
       "LeadTimeDays": 30,
       "CurrentStock": 100.0000,
       "SafetyStock": 50.0000,
       "ConfirmedIncomingQuantity": 0,
-      "PredictedDemand": 663.759454727172848,
-      "SuggestedPurchaseQuantity": 614,
+      "PredictedDemand": 732.328448295593263,
+      "SuggestedPurchaseQuantity": 683,
       "SelectedModel": "xgboost",
-      "SelectedModelTestMae": 13.764604568481445,
-      "BaselineTestMae": 12.6,
-      "ModelUnderperformsBaseline": true,
-      "StockRowVersion": "AAAAAAABtQY=",
+      "SelectedModelTestMae": 10.181599140167236,
+      "BaselineTestMae": 21.9,
+      "ModelUnderperformsBaseline": false,
+      "StockRowVersion": "AAAAAAABtQU=",
       "OverdueIncomingQuantity": null,
-      "SelectedModelTestRmse": 14.687151992772137,
-      "BaselineTestRmse": 17.035257556021865,
-      "SelectedModelTestMapePercent": 86.61693960559359,
-      "BaselineTestMapePercent": 71.17805658804045,
+      "SelectedModelTestRmse": 11.513332931663063,
+      "BaselineTestRmse": 23.926972228010797,
+      "SelectedModelTestMapePercent": 70.91265693144226,
+      "BaselineTestMapePercent": 125.44035997115147,
       "RecentSales": [
-        {
-          "Date": "2026-10-24",
-          "Quantity": 10.0000
-        },
-        {
-          "Date": "2026-10-25",
-          "Quantity": 10.0000
-        },
-        {
-          "Date": "2026-10-26",
-          "Quantity": 16.0000
-        },
-        {
-          "Date": "2026-10-27",
-          "Quantity": 16.0000
-        },
         {
           "Date": "2026-10-28",
           "Quantity": 19.0000
@@ -646,167 +630,167 @@
         {
           "Date": "2026-12-22",
           "Quantity": 23.0000
+        },
+        {
+          "Date": "2026-12-23",
+          "Quantity": 21.0000
+        },
+        {
+          "Date": "2026-12-24",
+          "Quantity": 31.0000
+        },
+        {
+          "Date": "2026-12-25",
+          "Quantity": 29.0000
+        },
+        {
+          "Date": "2026-12-26",
+          "Quantity": 12.0000
         }
       ],
       "DailyForecast": [
         {
-          "Date": "2026-12-23",
-          "Quantity": 25.993078231811523
-        },
-        {
-          "Date": "2026-12-24",
-          "Quantity": 27.1722354888916
-        },
-        {
-          "Date": "2026-12-25",
-          "Quantity": 24.74850845336914
-        },
-        {
-          "Date": "2026-12-26",
-          "Quantity": 10.236968994140625
-        },
-        {
           "Date": "2026-12-27",
-          "Quantity": 10.402935981750488
+          "Quantity": 11.734210968017578
         },
         {
           "Date": "2026-12-28",
-          "Quantity": 23.106529235839844
+          "Quantity": 23.815597534179688
         },
         {
           "Date": "2026-12-29",
-          "Quantity": 24.629257202148438
+          "Quantity": 26.292694091796875
         },
         {
           "Date": "2026-12-30",
-          "Quantity": 24.77583885192871
+          "Quantity": 28.304996490478516
         },
         {
           "Date": "2026-12-31",
-          "Quantity": 24.84632682800293
+          "Quantity": 26.668363571166992
         },
         {
           "Date": "2027-01-01",
-          "Quantity": 30.948938369750977
+          "Quantity": 30.846214294433594
         },
         {
           "Date": "2027-01-02",
-          "Quantity": 10.642694473266602
+          "Quantity": 13.15733814239502
         },
         {
           "Date": "2027-01-03",
-          "Quantity": 10.315174102783203
+          "Quantity": 12.691304206848145
         },
         {
           "Date": "2027-01-04",
-          "Quantity": 24.64670181274414
+          "Quantity": 27.2458553314209
         },
         {
           "Date": "2027-01-05",
-          "Quantity": 24.567617416381836
+          "Quantity": 26.717761993408203
         },
         {
           "Date": "2027-01-06",
-          "Quantity": 25.10378646850586
+          "Quantity": 30.34052276611328
         },
         {
           "Date": "2027-01-07",
-          "Quantity": 25.159435272216797
+          "Quantity": 28.392471313476562
         },
         {
           "Date": "2027-01-08",
-          "Quantity": 27.18352699279785
+          "Quantity": 30.262203216552734
         },
         {
           "Date": "2027-01-09",
-          "Quantity": 10.378721237182617
+          "Quantity": 14.523664474487305
         },
         {
           "Date": "2027-01-10",
-          "Quantity": 9.909323692321777
+          "Quantity": 12.720703125
         },
         {
           "Date": "2027-01-11",
-          "Quantity": 23.16984748840332
+          "Quantity": 26.001859664916992
         },
         {
           "Date": "2027-01-12",
-          "Quantity": 24.605575561523438
+          "Quantity": 26.968677520751953
         },
         {
           "Date": "2027-01-13",
-          "Quantity": 25.90839958190918
+          "Quantity": 29.694536209106445
         },
         {
           "Date": "2027-01-14",
-          "Quantity": 24.58773422241211
+          "Quantity": 27.057540893554688
         },
         {
           "Date": "2027-01-15",
-          "Quantity": 26.047080993652344
+          "Quantity": 28.917678833007812
         },
         {
           "Date": "2027-01-16",
-          "Quantity": 11.275309562683105
+          "Quantity": 14.276572227478027
         },
         {
           "Date": "2027-01-17",
-          "Quantity": 11.595850944519043
+          "Quantity": 14.603578567504883
         },
         {
           "Date": "2027-01-18",
-          "Quantity": 29.54754638671875
+          "Quantity": 30.171663284301758
         },
         {
           "Date": "2027-01-19",
-          "Quantity": 29.917240142822266
+          "Quantity": 30.883888244628906
         },
         {
           "Date": "2027-01-20",
-          "Quantity": 30.350629806518555
+          "Quantity": 31.647239685058594
         },
         {
           "Date": "2027-01-21",
-          "Quantity": 31.98664093017578
+          "Quantity": 31.94660186767578
+        },
+        {
+          "Date": "2027-01-22",
+          "Quantity": 32.336387634277344
+        },
+        {
+          "Date": "2027-01-23",
+          "Quantity": 16.235729217529297
+        },
+        {
+          "Date": "2027-01-24",
+          "Quantity": 15.219524383544922
+        },
+        {
+          "Date": "2027-01-25",
+          "Quantity": 32.65306854248047
         }
       ]
     },
     {
-      "ProductId": "156c77c6-8bee-5d89-b076-e8031fa7610b",
+      "ProductId": "ce1eeea2-ac61-5bd5-97c9-06434edaa402",
       "Code": "DEMO-P3",
       "LeadTimeDays": 30,
       "CurrentStock": 100.0000,
       "SafetyStock": 50.0000,
       "ConfirmedIncomingQuantity": 0,
-      "PredictedDemand": 1089.695880889892586,
-      "SuggestedPurchaseQuantity": 1040,
+      "PredictedDemand": 1055.682148933410656,
+      "SuggestedPurchaseQuantity": 1006,
       "SelectedModel": "xgboost",
-      "SelectedModelTestMae": 11.098036702473959,
-      "BaselineTestMae": 15.066666666666666,
+      "SelectedModelTestMae": 7.580681864420573,
+      "BaselineTestMae": 24.533333333333335,
       "ModelUnderperformsBaseline": false,
-      "StockRowVersion": "AAAAAAABtQU=",
+      "StockRowVersion": "AAAAAAABtQQ=",
       "OverdueIncomingQuantity": null,
-      "SelectedModelTestRmse": 13.285915247878144,
-      "BaselineTestRmse": 20.432001044113782,
-      "SelectedModelTestMapePercent": 35.492093432607405,
-      "BaselineTestMapePercent": 45.25274003452363,
+      "SelectedModelTestRmse": 9.44620718770165,
+      "BaselineTestRmse": 28.241812972966166,
+      "SelectedModelTestMapePercent": 27.212818750845607,
+      "BaselineTestMapePercent": 82.13352536111802,
       "RecentSales": [
-        {
-          "Date": "2026-10-24",
-          "Quantity": 11.0000
-        },
-        {
-          "Date": "2026-10-25",
-          "Quantity": 11.0000
-        },
-        {
-          "Date": "2026-10-26",
-          "Quantity": 26.0000
-        },
-        {
-          "Date": "2026-10-27",
-          "Quantity": 30.0000
-        },
         {
           "Date": "2026-10-28",
           "Quantity": 31.0000
@@ -1030,128 +1014,144 @@
         {
           "Date": "2026-12-22",
           "Quantity": 40.0000
+        },
+        {
+          "Date": "2026-12-23",
+          "Quantity": 42.0000
+        },
+        {
+          "Date": "2026-12-24",
+          "Quantity": 49.0000
+        },
+        {
+          "Date": "2026-12-25",
+          "Quantity": 28.0000
+        },
+        {
+          "Date": "2026-12-26",
+          "Quantity": 21.0000
         }
       ],
       "DailyForecast": [
         {
-          "Date": "2026-12-23",
-          "Quantity": 42.85922622680664
-        },
-        {
-          "Date": "2026-12-24",
-          "Quantity": 41.24371337890625
-        },
-        {
-          "Date": "2026-12-25",
-          "Quantity": 45.459320068359375
-        },
-        {
-          "Date": "2026-12-26",
-          "Quantity": 19.707910537719727
-        },
-        {
           "Date": "2026-12-27",
-          "Quantity": 18.051769256591797
+          "Quantity": 15.416693687438965
         },
         {
           "Date": "2026-12-28",
-          "Quantity": 43.722042083740234
+          "Quantity": 38.84097671508789
         },
         {
           "Date": "2026-12-29",
-          "Quantity": 43.560546875
+          "Quantity": 41.7026252746582
         },
         {
           "Date": "2026-12-30",
-          "Quantity": 45.693016052246094
+          "Quantity": 44.70968246459961
         },
         {
           "Date": "2026-12-31",
-          "Quantity": 44.41007614135742
+          "Quantity": 42.610015869140625
         },
         {
           "Date": "2027-01-01",
-          "Quantity": 43.45491409301758
+          "Quantity": 40.4419059753418
         },
         {
           "Date": "2027-01-02",
-          "Quantity": 19.047025680541992
+          "Quantity": 19.651193618774414
         },
         {
           "Date": "2027-01-03",
-          "Quantity": 17.904804229736328
+          "Quantity": 17.459020614624023
         },
         {
           "Date": "2027-01-04",
-          "Quantity": 43.19968795776367
+          "Quantity": 43.87055206298828
         },
         {
           "Date": "2027-01-05",
-          "Quantity": 42.13682556152344
+          "Quantity": 43.135162353515625
         },
         {
           "Date": "2027-01-06",
-          "Quantity": 41.03464126586914
+          "Quantity": 43.11454772949219
         },
         {
           "Date": "2027-01-07",
-          "Quantity": 43.369361877441406
+          "Quantity": 43.15937423706055
         },
         {
           "Date": "2027-01-08",
-          "Quantity": 40.51643753051758
+          "Quantity": 42.401832580566406
         },
         {
           "Date": "2027-01-09",
-          "Quantity": 16.978673934936523
+          "Quantity": 17.80469512939453
         },
         {
           "Date": "2027-01-10",
-          "Quantity": 17.57624053955078
+          "Quantity": 16.873445510864258
         },
         {
           "Date": "2027-01-11",
-          "Quantity": 42.791194915771484
+          "Quantity": 41.82900619506836
         },
         {
           "Date": "2027-01-12",
-          "Quantity": 42.08407974243164
+          "Quantity": 41.66281509399414
         },
         {
           "Date": "2027-01-13",
-          "Quantity": 41.69587326049805
+          "Quantity": 41.2424430847168
         },
         {
           "Date": "2027-01-14",
-          "Quantity": 40.71992111206055
+          "Quantity": 40.17964553833008
         },
         {
           "Date": "2027-01-15",
-          "Quantity": 40.54328536987305
+          "Quantity": 41.42619323730469
         },
         {
           "Date": "2027-01-16",
-          "Quantity": 16.532793045043945
+          "Quantity": 19.713001251220703
         },
         {
           "Date": "2027-01-17",
-          "Quantity": 19.933143615722656
+          "Quantity": 19.189544677734375
         },
         {
           "Date": "2027-01-18",
-          "Quantity": 44.59264373779297
+          "Quantity": 43.473697662353516
         },
         {
           "Date": "2027-01-19",
-          "Quantity": 43.72203826904297
+          "Quantity": 44.130496978759766
         },
         {
           "Date": "2027-01-20",
-          "Quantity": 43.35886764526367
+          "Quantity": 43.24087905883789
         },
         {
           "Date": "2027-01-21",
-          "Quantity": 43.795806884765625
+          "Quantity": 44.19850540161133
+        },
+        {
+          "Date": "2027-01-22",
+          "Quantity": 40.634525299072266
+        },
+        {
+          "Date": "2027-01-23",
+          "Quantity": 19.846670150756836
+        },
+        {
+          "Date": "2027-01-24",
+          "Quantity": 19.323213577270508
+        },
+        {
+          "Date": "2027-01-25",
+          "Quantity": 44.39978790283203
         }
       ]
     }

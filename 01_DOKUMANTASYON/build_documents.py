@@ -466,7 +466,7 @@ def build_srs(data):
         "Alarm uygulama içinde gösterilir; e-posta, SMS veya telefon bildirimi gönderilmez.",
         "İkmal önerisi kendiliğinden siparişe dönüşmez; karar kullanıcınındır.",
         "Tahmin yalnızca geçmiş satışa bakar. Planlanan kampanya, fiyat değişikliği ve stok yokken kaçan satış modele girmez.",
-        "Tahmin başarısı yapay (sentetik) veriyle ölçüldü. Gerçek bir işletmenin verisiyle doğrulanmadı.",
+        "Tahmin yöntemleri yapay veriyle ve herkese açık iki gerçek satış kümesiyle ölçüldü. Uygulamayı kullanan bir işletmenin verisiyle doğrulanmadı.",
         "Yeni kullanıcı ve firma açma ekranı yoktur; bu işlem Keycloak yönetiminden yapılır.",
         "Mobil uygulama, bulut kurulumu ve yük altında çalışma bu teslimin dışındadır."]),
         "<h2>6. Veri gereksinimleri</h2><p>Veritabanı 16 iş tablosundan oluşur. Her satır firma kimliği, oluşturma ve değiştirme bilgisi, silinme işareti ve sürüm taşır. "
@@ -598,7 +598,7 @@ def build_slides(data):
               "Çok adımlı tahminde gelecek günlerin gerçek satışı kullanılmaz. MAPE, satışın sıfır olduğu günleri dışarıda bırakır."),
         slide("Ölçüm sonuçları", "Son 30 günlük testte ürün bazında hata", f"730 günlük yapay veri, 3 ürün. XGBoost'un haftalık referanstan az hata yaptığı ürün: {best} / {len(results)}.",
               f'<div class="chart">{error_chart(results)}</div>',
-              "MAE, tahminin günde ortalama kaç adet saptığıdır. MAPE yüksektir: model kampanya sıçramasını tam yakalamaz, sonraki az satışlı günleri de fazla tahmin eder. Sonuçlar gerçek işletme başarısı değildir."),
+              "MAE, tahminin günde ortalama kaç adet saptığıdır. MAPE yüksektir: model, kampanyanın ardından gelen az satışlı günleri fazla tahmin eder. Haftalık referans testten önceki haftayı tekrarlar; o hafta kampanyaysa fark büyür. Sonuçlar gerçek işletme başarısı değildir."),
         slide("Karar desteği", "Tahminden satın alma önerisine", "Öneri = tahmini talep + kritik eşik − mevcut stok − beklenen giriş",
               '<div class="wide tall">' + shot("ikmal.png", "A4 fotokopi kâğıdı için 30 günlük öneri. Adetle sayılan ürün tam sayıya yuvarlanır.") + "</div>",
               "Öneri kendiliğinden sipariş oluşturmaz. Geçmiş yetersizse veya servis kapalıysa nedeni gösterilir."),
@@ -610,10 +610,10 @@ def build_slides(data):
               cards(("Yazılım", "SQL kurulum betikleri, katmanlı .NET kaynağı, Python tahmin modülü ve web arayüzü."),
                     ("Belgeler", "SRS, ER ve UML diyagramları, model performans raporu."),
                     ("Doğrulama", f"{tests['total']} otomatik kontrol; gerçek oturum, tarayıcıda satış ve yeniden başlatma testi."),
-                    ("Tahminin sınırı", "Yapay veriyle ölçüldü. Kampanya ve fiyat değişikliğini önceden bilmez."),
+                    ("Tahminin sınırı", "Sonuç talep türüne göre değişir; seyrek satışta hata büyür. Kampanya ve fiyat değişikliğini önceden bilmez."),
                     ("ERP'nin sınırı", "Tek depo, tek para birimi. Stok sayım düzeltmesi ve iade belgesi yok."),
                     ("Kapsam dışı", "e-Fatura, mobil uygulama ve bulut kurulumu.")),
-              "Sıradaki adım: gerçek bir işletmenin satış verisiyle tahmini yeniden değerlendirmek.")]
+              "Tahmin yöntemlerinin 256 üründe karşılaştırması ilerleme raporundadır. Sıradaki adım: uygulamayı kullanan bir işletmenin verisiyle değerlendirme.")]
     css = ("section{height:176mm;break-after:page;position:relative}section:last-child{break-after:auto}h1{font-size:25pt}.kicker{color:#1a56b0;font-weight:600}.lead{font-size:14pt;margin-bottom:14pt}"
            ".cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12pt}.card{border:1pt solid #cdd7e6;border-radius:6pt;padding:11pt 13pt;background:#fbfcfe;break-inside:avoid}"
            ".card h3{color:#1a56b0;font-size:13.5pt;margin:0 0 4pt}.card p{font-size:11.5pt;margin:0}.split{display:grid;grid-template-columns:1.75fr 1fr;gap:14pt;align-items:start}.split>div:first-child{order:0}"

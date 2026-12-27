@@ -19,11 +19,11 @@ SKIP = {".local", ".venv", "node_modules", "bin", "obj", "dist", "__pycache__",
         ".git", ".vs", ".idea"}
 EXTENSIONS = {".md", ".cs", ".csproj", ".sln", ".props", ".py", ".ps1", ".sql",
               ".ts", ".tsx", ".mjs", ".css", ".html", ".yml", ".editorconfig"}
-EXACT = {"04_AI_MODULE/requirements.txt", "04_AI_MODULE/requirements.in",
+EXACT = {"04_AI_MODULE/requirements.txt", "04_AI_MODULE/requirements.in", "04_AI_MODULE/experiments/requirements.txt",
          "06_FRONTEND/package.json", "06_FRONTEND/package-lock.json", "06_FRONTEND/tsconfig.json",
          "05_DEV_ENVIRONMENT/runtime-lock.json", "03_BACKEND_SOURCE_CODE/dotnet-tools.json"}
 ARTIFACTS = {f"04_AI_MODULE/artifacts/{name}.json" for name in
-             ("Phase3_Evaluation", "Phase4_Evaluation", "Phase8_Evaluation", "Mrp_E2E_Result")}
+             ("Phase3_Evaluation", "Phase4_Evaluation", "Phase8_Evaluation", "Mrp_E2E_Result", "Experiment_Results")}
 EXACT |= {"01_DOKUMANTASYON/OpenApi.v1.json", "01_DOKUMANTASYON/Api_Examples.http"}
 EXACT |= {"03_BACKEND_SOURCE_CODE/"+name+"/packages.lock.json" for name in ("ERP.Entities","ERP.DataAccess","ERP.Business","ERP.WebAPI","ERP.IntegrationChecks","ERP.MrpChecks")}
 # Ön dosyanın (Bitirme Projesi.pdf, s. 2) istediği teslim dosyaları; biri eksikse paket üretilmez.
@@ -31,6 +31,8 @@ REQUIRED_DELIVERABLES = {"01_DOKUMANTASYON/SRS_Gereksinim_Dokumani.pdf", "01_DOK
                          "02_VERITABANI/Database_Design_and_Scripts.sql", "03_BACKEND_SOURCE_CODE/ERP.sln",
                          "04_AI_MODULE/Demand_Forecasting.py", "04_AI_MODULE/Model_Performans_Raporu.pdf"}
 EXACT |= REQUIRED_DELIVERABLES | {"01_DOKUMANTASYON/Rota_ERP_Juri_Sunumu.pdf", "01_DOKUMANTASYON/Bitirme_Projesi_Teknik_Raporu.pdf",
+                                  "01_DOKUMANTASYON/Ilerleme_Raporu.pdf",
+                                  "01_DOKUMANTASYON/Ekranlar/deney-yontemler.svg", "01_DOKUMANTASYON/Ekranlar/deney-hata-turu.svg",
                                   "01_DOKUMANTASYON/Ekranlar/gercek-tahmin.svg", "06_FRONTEND/components.json"}
 EXACT |= {f"01_DOKUMANTASYON/Ekranlar/{name}.png" for name in ("pano", "ekstre", "ikmal", "bildirim", "ssms-diyagram")}
 EXACT |= {f"06_FRONTEND/src/assets/fonts/{name}" for name in ("public-sans-latin.woff2", "public-sans-latin-ext.woff2", "OFL.txt")}

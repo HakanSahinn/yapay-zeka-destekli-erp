@@ -139,7 +139,7 @@ def inline(value):
 
 def convert(text):
     """Raporda kullanılan Markdown'ı HTML'e çevirir; başlıkları içindekiler için ayrıca döndürür."""
-    out, headings, lines, i = [], [], text.splitlines(), 0
+    out, headings, lines, i = [], [], re.sub(r"<!-- .*? -->\n", "", text).splitlines(), 0
     while i < len(lines):
         line = lines[i]
         if not line.strip() or line.strip() == "---":

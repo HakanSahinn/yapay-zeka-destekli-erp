@@ -16,7 +16,7 @@ Bitirme Projesi Teknik Raporu
 | Öğrenci | Hakan Şahin |
 | Öğrenci numarası | 2312•••••• |
 | Danışman | Dr. Öğretim Üyesi Melike Şişeci Çeşmeli |
-| Rapor tarihi | 23 Aralık 2026 |
+| Rapor tarihi | 27 Aralık 2026 |
 | GitHub deposu | https://github.com/HakanSahinn/yapay-zeka-destekli-erp |
 
 ## İçindekiler
@@ -40,7 +40,7 @@ Bitirme Projesi Teknik Raporu
 
 **Teknoloji.** Sunucu tarafı .NET 8 üzerinde ASP.NET Core Web API ve Entity Framework Core 8 ile dört katmanlı olarak, veritabanı Microsoft SQL Server üzerinde, tahmin servisi Python, FastAPI ve XGBoost ile, kullanıcı arayüzü React ve TypeScript ile geliştirilmiştir. Kimlik doğrulama OpenID Connect üzerinden Keycloak ile yapılmaktadır.
 
-**Durum.** Çekirdek modüller, tahmin servisi ve aralarındaki entegrasyon tamamlanmıştır. 23 Aralık 2026 tarihli son genel koşuda 719 otomatik kontrolün tamamı başarılı olmuştur. Tahmin modeli yalnızca yapay (sentetik) veriyle değerlendirilmiştir. Son 30 günlük testte XGBoost üç ürünün ikisinde haftalık referanstan daha düşük ortalama mutlak hata vermiştir. Referansın daha iyi olduğu ürün test dönemine göre değişmiştir. Gerçek işletme verisiyle doğrulama, ikinci bir bilgisayarda kurulum ve yük testi yapılmamıştır.
+**Durum.** Çekirdek modüller, tahmin servisi ve aralarındaki entegrasyon tamamlanmıştır. 27 Aralık 2026 tarihli son genel koşuda 743 otomatik kontrolün tamamı başarılı olmuştur. Tahmin yöntemleri 96 yapay ve herkese açık kümelerden alınan 160 gerçek ürünle karşılaştırılmıştır. XGBoost düzenli satışta haftalık referanstan daha düşük, seyrek satışta daha yüksek hata vermiştir; genelde en düşük hata SARIMA ve Holt-Winters yöntemlerindedir (Bölüm 8.7). Uygulamayı kullanan bir işletmenin verisiyle doğrulama, ikinci bir bilgisayarda kurulum ve yük testi yapılmamıştır.
 
 ## 3. Giriş, Problem Tanımı ve Proje Kapsamı
 
@@ -118,7 +118,7 @@ Gereksinimler, proje tanım dosyasındaki istekler esas alınarak `SRS_Gereksini
 | K-06 | Bütünlük | Belge, hareket ve özet aynı transaction içinde; `RowVersion` ile eşzamanlılık denetimi |
 | K-07 | Gevşek bağlılık | Tahmin ayrı süreçte çalışan bir HTTP servisidir; kapalıyken ERP'nin geri kalanı çalışır |
 | K-08 | Kullanılabilirlik | Türkçe arayüz; 360, 768 ve 1440 piksel genişlikte yatay taşma olmadan çalışır |
-| K-09 | Test edilebilirlik | Tek komutla çalışan 719 otomatik kontrol (Bölüm 9) |
+| K-09 | Test edilebilirlik | Tek komutla çalışan 743 otomatik kontrol (Bölüm 9) |
 
 ### 4.4. Kullanım durumu diyagramı
 
@@ -607,7 +607,7 @@ Aşağıda Tablo 5'teki ortak kolonlar tekrarlanmamıştır. FK, `TenantId` ile 
 
 ### 6.4. Test verisi ve varsayımlar
 
-Projede gerçek işletme verisi kullanılmamıştır. Rastgele sayı üreteci sabit tohumla (`seed = 42`) çalıştırılarak birbirinden bağımsız iki yapay veri seti üretilmiştir.
+ERP veritabanında gerçek işletme verisi yoktur; herkese açık gerçek satış kayıtları yalnızca Bölüm 8.7'deki çevrimdışı deneylerde kullanılmıştır. Uygulama için rastgele sayı üreteci sabit tohumla (`seed = 42`) çalıştırılarak birbirinden bağımsız iki yapay veri seti üretilmiştir.
 
 **Tablo 6.** Yapay veri setleri
 
@@ -616,7 +616,7 @@ Projede gerçek işletme verisi kullanılmamıştır. Rastgele sayı üreteci sa
 | Üreten betik | `seed_synthetic_data.py` | `demo_company.py` |
 | Amaç | Model hatasının ölçülmesi | Uygulamanın gösterimi |
 | Ürün / cari | 3 / 1 | 10 / 13 (5 tedarikçi, 8 müşteri) |
-| Tarih aralığı | 23.12.2024–22.12.2026 (730 gün) | 22.12.2024–21.12.2026 |
+| Tarih aralığı | 27.12.2024–26.12.2026 (730 gün) | 22.12.2024–21.12.2026 |
 | Fatura / fatura satırı | 731 / 2.193 (biri açılış alışı) | 2.421 / 13.793 (2.157 onaylı satış) |
 | Stok / cari hareketi | 2.193 / 731 | 13.793 / 3.430 |
 | Diğer belgeler | — | 265 sipariş, 263 mal kabul, 1.009 tahsilat/ödeme, 14 alarm |
@@ -740,13 +740,13 @@ Kullanımdaki bir belge numarasıyla yapılan isteğe test koşusunda alınan ge
   "detail": "Bu belge numarası daha önce kullanıldı.", "traceId": "c3e4128f5055b6b28f6598ae4d5648dd" }
 ```
 
-`POST /api/mrp/suggestions` ucunun 23.12.2026 tarihli uçtan uca testte kaydedilen yanıtı (`artifacts/Mrp_E2E_Result.json`; ilk ürün, günlük diziler çıkarılmış, kesirler yuvarlanmıştır):
+`POST /api/mrp/suggestions` ucunun 27.12.2026 tarihli uçtan uca testte kaydedilen yanıtı (`artifacts/Mrp_E2E_Result.json`; ilk ürün, günlük diziler çıkarılmış, kesirler yuvarlanmıştır):
 
 ```json
-{ "planningDate": "2026-12-23", "incomingQuantitySource": "planner_input",
+{ "planningDate": "2026-12-27", "incomingQuantitySource": "planner_input",
   "suggestions": [ { "code": "DEMO-P1", "leadTimeDays": 30, "currentStock": 100, "safetyStock": 50,
-      "confirmedIncomingQuantity": 0, "predictedDemand": 445.9108, "suggestedPurchaseQuantity": 396,
-      "selectedModel": "xgboost", "selectedModelTestMae": 4.690, "baselineTestMae": 5.033,
+      "confirmedIncomingQuantity": 0, "predictedDemand": 432.3011, "suggestedPurchaseQuantity": 383,
+      "selectedModel": "xgboost", "selectedModelTestMae": 5.998, "baselineTestMae": 11,
       "modelUnderperformsBaseline": false } ],
   "skipped": [] }
 ```
@@ -847,9 +847,9 @@ Otuz günlük tahmin özyinelemeli üretilir: her günün tahmini seriye eklenir
 
 Zaman serisinde rastgele bölme geleceğin bilgisini eğitime sızdıracağı için veri zaman sırasıyla ayrılmıştır:
 
-- **Doğrulama:** 24.09.2026 ve 24.10.2026 tarihlerinde başlayan 30'ar günlük iki pencere. Her pencerede model yalnızca o tarihten önceki veriyle eğitilir.
+- **Doğrulama:** 28.09.2026 ve 28.10.2026 tarihlerinde başlayan 30'ar günlük iki pencere. Her pencerede model yalnızca o tarihten önceki veriyle eğitilir.
 - **Model seçimi:** XGBoost ile haftalık referanstan, iki penceredeki ortalama MAE değeri düşük olan seçilir; eşitlikte referans tercih edilir.
-- **Test:** 23.11.2026–22.12.2026 arasındaki son 30 gün. Bu dönem model seçiminde kullanılmaz.
+- **Test:** 27.11.2026–26.12.2026 arasındaki son 30 gün. Bu dönem model seçiminde kullanılmaz.
 - **Canlı tahmin:** Seçilen yöntem bütün geçmişle yeniden eğitilerek gelecek 30 gün için çalıştırılır.
 
 Haftalık referans (seasonal naive), her gün için yedi gün önceki satışı tahmin olarak kullanan basit yöntemdir. Karmaşık bir modelin yararlı sayılabilmesi için bu yöntemi geçmesi beklenir.
@@ -869,22 +869,22 @@ Hiperparametreler sabittir; otomatik hiperparametre araması yapılmamıştır.
 
 | Ürün | Yöntem | MAE | RMSE | MAPE (%) | WAPE (%) |
 |---|---|---|---|---|---|
-| Demo 1 | XGBoost | 4,69 | 5,79 | 34,29 | 31,48 |
-|  | Haftalık referans | 5,03 | 6,83 | 37,55 | 33,78 |
-| Demo 2 | XGBoost | 13,76 | 14,69 | 86,62 | 56,49 |
-|  | Haftalık referans | 12,60 | 17,04 | 71,18 | 51,71 |
-| Demo 3 | XGBoost | 11,10 | 13,29 | 35,49 | 30,94 |
-|  | Haftalık referans | 15,07 | 20,43 | 45,25 | 42,01 |
+| Demo 1 | XGBoost | 6,00 | 7,13 | 52,02 | 47,23 |
+|  | Haftalık referans | 11,00 | 12,66 | 92,92 | 86,61 |
+| Demo 2 | XGBoost | 10,18 | 11,51 | 70,91 | 49,27 |
+|  | Haftalık referans | 21,90 | 23,93 | 125,44 | 105,97 |
+| Demo 3 | XGBoost | 7,58 | 9,45 | 27,21 | 23,94 |
+|  | Haftalık referans | 24,53 | 28,24 | 82,13 | 77,47 |
 
 **Tablo 11.** Doğrulama pencerelerinde MAE ve seçilen yöntem
 
 | Ürün | Pencere 1: XGBoost / referans | Pencere 2: XGBoost / referans | Ortalama: XGBoost / referans | Seçilen |
 |---|---|---|---|---|
-| Demo 1 | 2,28 / 3,77 | 2,27 / 3,13 | 2,28 / 3,45 | XGBoost |
-| Demo 2 | 3,08 / 4,17 | 4,06 / 6,57 | 3,57 / 5,37 | XGBoost |
-| Demo 3 | 3,35 / 3,37 | 4,13 / 5,60 | 3,74 / 4,48 | XGBoost |
+| Demo 1 | 2,27 / 3,43 | 3,56 / 4,67 | 2,92 / 4,05 | XGBoost |
+| Demo 2 | 2,97 / 4,70 | 6,85 / 9,50 | 4,91 / 7,10 | XGBoost |
+| Demo 3 | 3,16 / 3,83 | 5,63 / 10,10 | 4,40 / 6,97 | XGBoost |
 
-Demo 1 ve Demo 3 için XGBoost dört ölçütte de daha düşük hata vermiştir. Demo 2'de doğrulama pencereleri XGBoost'u seçtirmiş, bağımsız testte ise haftalık referansın MAE değeri daha düşük çıkmıştır. Bu ürünün 23–27 Kasım kampanya günlerinde XGBoost günde ortalama 12,69 adet eksik, kalan 25 günde 13,98 adet fazla tahmin yapmıştır. Satışların azaldığı bu ikinci bölümde MAPE %99,05'e yükselmiştir. Bu nedenle planlayıcı her ürün için referans hatasını ve model uyarısını birlikte görür.
+XGBoost üç üründe de dört ölçütte daha düşük hata vermiştir. Bu fark büyük ölçüde test döneminin yerinden kaynaklanır: haftalık referans, testten hemen önceki yedi günü (20–26 Kasım) tekrarlar ve bu günlerin tamamı kampanyaya denk gelir. Referans kampanyadan önceki haftayı (13–19 Kasım) tekrarlasaydı MAE değeri sırasıyla 3,50, 6,17 ve 6,97 olur, üç üründe de XGBoost'tan düşük kalırdı. XGBoost da kampanyadan etkilenmiştir: 28 Kasım–26 Aralık arasında Demo 1'de günde ortalama 5,52, Demo 2'de 10,40 ve Demo 3'te 6,15 adet fazla tahmin yapmıştır. Bu nedenle tek bir test dönemine dayanarak üstünlük sonucuna varılamaz; planlayıcı her ürün için referans hatasını ve model uyarısını birlikte görür. Daha geniş karşılaştırma Bölüm 8.7'dedir.
 
 **Kayan pencereli ikinci değerlendirme.** Tek bir test döneminin şansa bağlı olabileceği düşünülerek 20.11.2026 tarihi esas alınan ve art arda üç 30 günlük pencereden oluşan ayrı bir değerlendirme yapılmıştır.
 
@@ -907,7 +907,7 @@ Demo 1 ve Demo 3 için XGBoost dört ölçütte de daha düşük hata vermiştir
 
 *Şekil 8. Test döneminde günlük gerçekleşen satış ve tahminler, adet/gün (yapay veri; panellerin ölçekleri farklıdır)*
 
-Testin ilk beş günü kampanya dönemidir. Haftalık referans, testten hemen önceki yedi günü tekrarlar. Bu aralıkta 20–22 Kasım kampanyası da bulunduğu için sonraki haftalarda aynı satış sıçramasını bekler. XGBoost da özellikle Demo 2'de kampanya sonrası satış düzeyini yüksek tahmin etmiştir. Grafik `build_report.py` tarafından aynı tohumla yeniden hesaplanır; hatalar kayıtlı sonuçlardan saparsa rapor üretilmez.
+Testin yalnızca ilk günü (27 Kasım) kampanya dönemindedir. Haftalık referans kampanya haftasını tekrarladığı için dönem boyunca yüksek kalır. XGBoost da kampanya sonrası satış düzeyini, özellikle Demo 2'de, yüksek tahmin etmiştir. Grafik `build_report.py` tarafından aynı tohumla yeniden hesaplanır; hatalar kayıtlı sonuçlardan saparsa rapor üretilmez.
 
 ### 8.6. .NET ve Python arasındaki veri akışı
 
@@ -933,14 +933,14 @@ sequenceDiagram
 
 *Şekil 9. İkmal önerisinin istek akışı*
 
-Haberleşme HTTP üzerinden JSON ile yapılır. Python servisinin yanıtından bir kesit (Demo 1, 23.12.2026; diziler kısaltılmış, kesirler yuvarlanmıştır):
+Haberleşme HTTP üzerinden JSON ile yapılır. Python servisinin yanıtından bir kesit (Demo 1, 27.12.2026; diziler kısaltılmış, kesirler yuvarlanmıştır):
 
 ```json
-{ "schema_version": 1, "horizon_days": 30, "trained_through": "2026-12-22", "selected_model": "xgboost",
-  "total_predicted_quantity": 445.9108,
-  "daily_forecast": [ { "date": "2026-12-23", "quantity": 16.3488 }, … ],
-  "test_metrics": { "xgboost": { "mae": 4.690, "rmse": 5.790, "mape_percent": 34.293 },
-                    "seasonal_naive": { "mae": 5.033, "rmse": 6.829, "mape_percent": 37.548 } } }
+{ "schema_version": 1, "horizon_days": 30, "trained_through": "2026-12-26", "selected_model": "xgboost",
+  "total_predicted_quantity": 432.3011,
+  "daily_forecast": [ { "date": "2026-12-27", "quantity": 8.7634 }, … ],
+  "test_metrics": { "xgboost": { "mae": 5.998, "rmse": 7.132, "mape_percent": 52.016 },
+                    "seasonal_naive": { "mae": 11.000, "rmse": 12.660, "mape_percent": 92.916 } } }
 ```
 
 .NET tarafı yanıtı kullanmadan önce sürümü, firma ve ürün kimliğini, 30 ardışık günü ve günlük toplamı denetler. Çağrı 30 saniye, yanıt 64 KB ile sınırlıdır. Tahmin alınamazsa talep 0 sayılmaz, hata kullanıcıya bildirilir. Öneri aşağıdaki kuralla hesaplanır:
@@ -952,11 +952,76 @@ decimal shortage = Math.Max(0, demand + product.CriticalStock - product.CurrentS
 decimal quantity = ProductRules.RoundUpToOrder(shortage, product.Unit);
 ```
 
-Demo 1 için 30 günlük tahmin 445,91 adet, kritik eşik 50 ve mevcut stok 100 adettir. Beklenen giriş sıfırken açık 395,91 adettir. Tam sayıya yukarı yuvarlama sonucunda 396 adet önerilir. `POST /api/mrp/from-orders` ucu beklenen girişi kullanıcıdan istemez; tedarik süresi içinde beklenen açık siparişlerin teslim edilmemiş miktarından hesaplar. Gecikmiş siparişler varsayılan olarak hesaba katılır ve ayrıca gösterilir; `includeOverdue: false` seçimiyle dışarıda bırakılır.
+Demo 1 için 30 günlük tahmin 432,30 adet, kritik eşik 50 ve mevcut stok 100 adettir. Beklenen giriş sıfırken açık 382,30 adettir. Tam sayıya yukarı yuvarlama sonucunda 383 adet önerilir. `POST /api/mrp/from-orders` ucu beklenen girişi kullanıcıdan istemez; tedarik süresi içinde beklenen açık siparişlerin teslim edilmemiş miktarından hesaplar. Gecikmiş siparişler varsayılan olarak hesaba katılır ve ayrıca gösterilir; `includeOverdue: false` seçimiyle dışarıda bırakılır.
 
 ![İkmal önerisi ekranı: tahmini talep, önerilen miktar ve model hatası](Ekranlar/ikmal.png)
 
 *Şekil 10. İkmal önerisi ekranı (yapay demo verisi)*
+
+### 8.7. Genişletilmiş deneyler
+
+Jüri geri bildirimi üzerine değerlendirme üç yapay üründen 256 ürüne çıkarılmıştır: sekiz farklı talep davranışında 96 yapay ürün, Online Retail II [17] kümesinden 60 ve M5 [18] kümesinden 100 gerçek ürün. Ürünler, satışlar arasındaki süreye ve miktar değişkenliğine göre düzenli, dalgalı, seyrek ve düzensiz-seyrek sınıflarına ayrılmıştır [19]. On yöntem, aynı üç test penceresinde (son 90, 60 ve 30. günden başlayan 30'ar gün) karşılaştırılmıştır. Hata, ürünler arasında karşılaştırılabilen MASE ölçüsüyle verilir [20]; 1'in altındaki değer, geçmişteki “yedi gün önceki satış” kuralından daha düşük hatayı gösterir. Bu deneyler uygulamadan ayrı çalışır; ERP'nin tahmin servisi değiştirilmemiştir.
+
+**Tablo 13.** On yöntemin tahmin hatası (256 ürün; sınıf sütunları MASE ortalamasıdır)
+
+<!-- tablo:dogruluk -->
+| Yöntem | Ortalama sıra | MASE ortalama | MASE ortanca | RMSSE ortalama | Düzenli | Dalgalı | Seyrek | Düzensiz-seyrek |
+|---|---|---|---|---|---|---|---|---|
+| SARIMA | 4,3 | 0,870 | 0,790 | 0,690 | 0,764 | 0,754 | 1,087 | 0,885 |
+| Holt-Winters | 4,2 | 0,874 | 0,791 | 0,692 | 0,774 | 0,781 | 1,087 | 0,868 |
+| Ridge regresyonu | 4,8 | 0,882 | 0,823 | 0,699 | 0,784 | 0,805 | 1,072 | 0,883 |
+| 28 günlük ortalama | 5,3 | 0,939 | 0,837 | 0,747 | 0,972 | 0,803 | 1,107 | 0,833 |
+| Üstel düzeltme (SES) | 5,4 | 0,942 | 0,825 | 0,746 | 0,979 | 0,812 | 1,086 | 0,852 |
+| Croston-SBA | 5,4 | 0,962 | 0,842 | 0,755 | 0,972 | 0,807 | 1,136 | 0,898 |
+| HistGradientBoosting | 5,6 | 0,966 | 0,833 | 0,717 | 0,762 | 0,850 | 1,252 | 1,043 |
+| Rastgele orman | 6,0 | 1,033 | 0,839 | 0,717 | 0,755 | 0,833 | 1,437 | 1,160 |
+| Haftalık referans | 7,2 | 1,045 | 0,947 | 0,905 | 0,989 | 1,027 | 1,236 | 0,943 |
+| **XGBoost** | **6,8** | **1,208** | **0,870** | **0,810** | **0,788** | **0,876** | **2,014** | **1,227** |
+<!-- tablo sonu -->
+
+![Dört talep sınıfında on yöntemin MASE değeri](Ekranlar/deney-yontemler.svg)
+
+*Şekil 11. Talep sınıfına göre tahmin hatası*
+
+XGBoost'un hatası düzenli satışta haftalık referanstan %20 düşüktür. Seyrek satışta ise on yöntemin en kötüsüdür: MASE değeri 2,014, haftalık referansın değeri 1,236'dır. Genelde en düşük hatayı SARIMA (0,870) ve Holt-Winters (0,874) vermiştir. Seyrek satıştaki hatanın nedeni “gün sayısı” ve “yılın günü” özellikleridir: model bunlarla geçmişteki tek bir satışı ezberleyip geleceğe taşımaktadır. İki özellik çıkarıldığında test hatası 1,208'den 0,878'e iner. Bu modelin üçüncü aday olarak eklendiği seçim düzeni, ilk deneyde yer almayan 346 yeni üründe sınanmış ve hata 1,001'den 0,959'a inmiştir; güçlü mevsimsel yapay ürünlerde ise sonuç kötüleşmiştir. Değişiklik öneri aşamasındadır, uygulanmamıştır.
+
+**Satın alma önerisine etkisi.** Bölüm 8.6'daki ikmal formülü, haftada bir sipariş verilen gün gün bir stok benzetiminde çalıştırılmıştır (tedarik 7 gün, plan 14 gün, kritik stok 5 günlük ortalama satış).
+
+**Tablo 14.** Yöntemin sipariş ve stok sonucu
+
+<!-- tablo:siparis -->
+| Yöntem | Plandaki eksik (%) | Plandaki fazla (%) | Karşılanan talep (%) | Stoksuz gün (%) | Ortanca stok (gün) |
+|---|---|---|---|---|---|
+| SARIMA | 9,2 | 13,5 | 93,7 | 1,8 | 9,2 |
+| Holt-Winters | 9,5 | 13,3 | 93,7 | 1,9 | 9,5 |
+| Ridge regresyonu | 8,7 | 13,5 | 92,7 | 2,1 | 9,5 |
+| 28 günlük ortalama | 12,5 | 12,8 | 93,6 | 2,1 | 9,3 |
+| Üstel düzeltme (SES) | 10,4 | 14,4 | 93,7 | 1,8 | 9,6 |
+| Croston-SBA | 13,7 | 11,5 | 92,4 | 2,5 | 8,7 |
+| HistGradientBoosting | 10,2 | 16,7 | 95,3 | 1,7 | 10,1 |
+| Rastgele orman | 6,9 | 20,3 | 96,7 | 1,2 | 11,0 |
+| Haftalık referans | 16,4 | 17,0 | 95,7 | 1,9 | 11,0 |
+| **XGBoost** | 8,5 | 23,6 | 97,0 | 1,2 | 11,9 |
+| ERP'deki seçim | 11,9 | 19,4 | 96,5 | 1,4 | 11,6 |
+| Önerilen seçim | 10,7 | 17,2 | 95,8 | 1,6 | 10,3 |
+| Hatasız tahmin | 0,0 | 0,0 | 100,0 | 0,0 | 8,4 |
+<!-- tablo sonu -->
+
+“Önerilen seçim”, yukarıda anlatılan üç adaylı düzendir; plandaki eksik ve fazla ürünlerin ortancasıdır. XGBoost talebin en büyük bölümünü karşılar (%97,0), ancak en çok stoğu da o tutar. Kritik stok yokken SARIMA aynı stokla 3,6 puan daha çok talep karşılar; kritik stok 5 güne çıkınca fark 0,9 puana, 10 günde 0,2 puana iner. Kritik stok, tahmin yöntemleri arasındaki farkın çoğunu kapatmaktadır.
+
+**Tablo 15.** Aynı büyüklükteki üç hata türünün etkisi (karşılanan talep / ortanca stok, gün)
+
+<!-- tablo:hata_turu -->
+| Hata büyüklüğü | Hep eksik | Hep fazla | Rastgele | Hep eksik, kritik stok yok | Rastgele, kritik stok yok |
+|---|---|---|---|---|---|
+| %0 | %100,0 / 8,4 | %100,0 / 8,4 | %100,0 / 8,4 | %100,0 / 3,3 | %100,0 / 3,3 |
+| %10 | %100,0 / 7,3 | %100,0 / 9,9 | %100,0 / 8,7 | %92,3 / 2,7 | %98,7 / 3,6 |
+| %20 | %100,0 / 5,9 | %100,0 / 11,3 | %100,0 / 8,7 | %83,1 / 2,3 | %97,1 / 3,8 |
+| %30 | %100,0 / 4,5 | %100,0 / 12,8 | %100,0 / 8,6 | %74,2 / 2,0 | %95,5 / 4,0 |
+| %50 | %90,1 / 2,8 | %100,0 / 15,5 | %100,0 / 8,8 | %57,3 / 1,4 | %93,1 / 4,4 |
+<!-- tablo sonu -->
+
+Hatanın yönü büyüklüğünden daha belirleyicidir: sürekli eksik tahmin satış kaybettirir, sürekli fazla tahmin stok biriktirir, rastgele hata ise büyük ölçüde birbirini götürür. Haftada bir sipariş verilirken ekrana yalnızca 7 günlük tedarik süresi yazılırsa hatasız tahmin bile talebin ancak %80,6'sını karşılar; süreye sipariş aralığı da eklenmelidir. Yöntemin ayrıntıları, istatistik testleri ve sınırlar `Ilerleme_Raporu.pdf` belgesindedir.
 
 ## 9. Test, Doğrulama ve Çalıştırma Rehberi
 
@@ -964,16 +1029,16 @@ Demo 1 için 30 günlük tahmin 445,91 adet, kritik eşik 50 ve mevcut stok 100 
 
 Kontroller `run_general_checks.ps1` betiğiyle tek komutla çalıştırılır. Veritabanı kontrolleri sahte bir depo yerine gerçek SQL Server LocalDB üzerinde, benzersiz adlı geçici veritabanlarında yapılır.
 
-**Tablo 13.** Son genel koşu (23.12.2026, 00:05–00:09)
+**Tablo 16.** Son genel koşu (27.12.2026, 21:55–21:59)
 
 | Kontrol grubu | Başarılı | Başarısız |
 |---|---|---|
 | Sunucu: iş kuralları, SQL, HTTP, yetki, sözleşme | 426 | 0 |
 | Arayüz (Vitest) | 190 | 0 |
-| Python birim | 41 | 0 |
+| Python birim | 65 | 0 |
 | Python SQL ve servis | 17 | 0 |
 | Uçtan uca tahmin ve ikmal (.NET → Python → SQL) | 45 | 0 |
-| **Toplam** | **719** | **0** |
+| **Toplam** | **743** | **0** |
 
 Aynı koşuda üç rolle gerçek Keycloak girişi, canlı ikmal hesabı ve yeniden başlatma sonrası verinin korunması da sınanmıştır.
 
@@ -981,7 +1046,7 @@ Aynı koşuda üç rolle gerçek Keycloak girişi, canlı ikmal hesabı ve yenid
 
 Kontrol adları koşu günlüğünde geçtiği biçimde verilmiştir.
 
-**Tablo 14.** Seçilmiş test senaryoları
+**Tablo 17.** Seçilmiş test senaryoları
 
 | Test adı | Girdi | Beklenen sonuç | Gerçekleşen sonuç | Durum |
 |---|---|---|---|---|
@@ -999,7 +1064,7 @@ Kontrol adları koşu günlüğünde geçtiği biçimde verilmiştir.
 | **T-12** İleri tarih `ileri tarihli fatura onaylanamaz` | Gelecek tarihli fatura onayı | 409 | 409 “Belge ileri tarihli; tarihi gelmeden işlenemez.” | Başarılı |
 | **T-13** Firma ayrımı `tenant read isolation`, `cross tenant write rejected` | Başka firmanın kaydını okuma ve yazma | Görünmez / reddedilir | Görünmedi / reddedildi | Başarılı |
 | **T-14** Yetki `anonymous API rejected (401)`, `viewer write rejected (403)`, `expired JWT rejected (401)` | Belirteçsiz istek; Viewer ile yazma; süresi dolmuş belirteç | 401; 403; 401 | 401; 403; 401 | Başarılı |
-| **T-15** Uçtan uca öneri `JWT -> .NET -> Python -> MSSQL -> recommendation (200)`, `recommendation formula DEMO-P1` | Demo 1, tedarik süresi 30 gün | 200; talep + 50 − 100, tam sayıya yuvarlanır | 200; öneri 396 | Başarılı |
+| **T-15** Uçtan uca öneri `JWT -> .NET -> Python -> MSSQL -> recommendation (200)`, `recommendation formula DEMO-P1` | Demo 1, tedarik süresi 30 gün | 200; talep + 50 − 100, tam sayıya yuvarlanır | 200; öneri 383 | Başarılı |
 | **T-16** Servis kesintisi `unreachable AI does not become zero demand` | Tahmin servisi kapalı | Hata döner, talep 0 sayılmaz | Hata döndü | Başarılı |
 | **T-17** Salt okunurluk `MRP creates no invoice, movement or stock mutation` | Öneri isteği öncesi ve sonrası kayıtlar | Değişiklik yok | Değişiklik yok | Başarılı |
 
@@ -1060,27 +1125,27 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 ### 10.1. Tamamlananlar ve kalan işler
 
-**Tablo 15.** Proje durumu
+**Tablo 18.** Proje durumu
 
 | Alan | Durum | Açıklama |
 |---|---|---|
 | Cari, stok, satış modülleri | Tamamlandı | F-01–F-13 |
 | Kritik Stok Seviyesi Uyarı Sistemi | Tamamlandı | Otomatik açılan ve kapanan, tarihli alarm |
 | Satın alma ve finansal kontroller | Tamamlandı | Sipariş, kısmi mal kabul, eşleme, dönem kapanışı, değişiklik geçmişi |
-| Tahmin servisi ve ikmal önerisi | Tamamlandı | Yapay veriyle değerlendirildi |
+| Tahmin servisi ve ikmal önerisi | Tamamlandı | 96 yapay ve 160 gerçek ürünle değerlendirildi (Bölüm 8.7) |
 | Kimlik, rol ve firma ayrımı | Tamamlandı | Kullanıcı ve firma açma ekranı yoktur; Keycloak üzerinden yönetilir |
 | Web arayüzü | Tamamlandı | Dört ekran genişliğinde denendi |
-| Gerçek işletme verisiyle doğrulama | Yapılmadı | Model başarısı hakkında genelleme yapılamaz |
+| Kullanıcı işletmenin kendi verisiyle doğrulama | Yapılmadı | Gerçek veriler herkese açık iki kümeden alındı |
 | İkinci bilgisayarda kurulum | Yapılmadı | Temiz bir kaynak kopyasında derleme ve birim testleri çalıştırıldı |
 | Yük ve sızma testi | Yapılmadı | — |
 
 ![Pano: aylık satış, stok bitiş günü ve bugün yapılacaklar](Ekranlar/pano.png)
 
-*Şekil 11. Uygulamanın pano ekranı (yapay demo verisi)*
+*Şekil 12. Uygulamanın pano ekranı (yapay demo verisi)*
 
 ### 10.2. Karşılaşılan teknik zorluklar
 
-**Tablo 16.** Geliştirme sırasında karşılaşılan sorunlar ve çözümleri
+**Tablo 19.** Geliştirme sırasında karşılaşılan sorunlar ve çözümleri
 
 | Sorun | Nedeni | Çözüm |
 |---|---|---|
@@ -1096,7 +1161,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 Aşağıdaki özellikler **kodda bulunmamaktadır**:
 
-- **Model:** Gerçek satış verisiyle değerlendirme, kampanya ve tatil bilgisinin özellik olarak eklenmesi, hiperparametre araması, tahmin aralığı üretilmesi.
+- **Model:** Seyrek satış için takvim konumu özellikleri olmayan XGBoost'un veya SARIMA/Holt-Winters'ın model adayı yapılması, uygulamayı kullanan bir işletmenin verisiyle değerlendirme, kampanya ve tatil bilgisinin özellik olarak eklenmesi, hiperparametre araması, tahmin aralığı üretilmesi.
 - **İş süreçleri:** Çoklu depo ve para birimi, iade belgesi, sayım düzeltmesi, açılış bakiyesi belgesi, e-Fatura/e-Arşiv, belge çıktısı, önerinin sipariş taslağına dönüştürülmesi.
 - **Bildirim:** Alarmların e-posta veya SMS ile iletilmesi.
 - **Dağıtım:** Docker paketlemesi, bulut ortamına kurulum, mobil uygulama.
@@ -1106,7 +1171,7 @@ Aşağıdaki özellikler **kodda bulunmamaktadır**:
 
 Çalışmada cari, stok ve satış kayıtlarını tutarlı biçimde yöneten bir ERP uygulaması ile bu kayıtlardan talep tahmini üreten bağımsız bir servis geliştirilmiş ve bütünleştirilmiştir. Stok ve bakiyenin yalnızca hareketlerle değişmesi, belgenin ve etkilerinin tek transaction içinde yazılması ve kritik stok kuralının aynı işlemde değerlendirilmesi, tahmin için güvenilir bir veri temeli sağlamıştır.
 
-Son 30 günlük yapay veri testinde XGBoost'un MAE değeri haftalık referansa göre Demo 1'de %6,8 ve Demo 3'te %26,3 daha düşüktür. Demo 2'de ise %9,2 daha yüksektir. Kayan pencereli değerlendirmede referansın daha iyi olduğu ürün Demo 3'tür. Sonuçların ürüne ve döneme göre değişmesi, modelin referansla birlikte izlenmesini gerektirir. İşletme performansını ölçmek için gerçek satış verisiyle değerlendirme yapılmalıdır.
+Tahmin yöntemleri dört talep sınıfından 256 üründe karşılaştırılmıştır. Düzenli satışta XGBoost'un hatası haftalık referanstan %20 düşüktür; seyrek satışta model fazla tahmin yapmaktadır ve bunun nedeni belirlenmiştir. Stok benzetimi, satın alma önerisi için hatanın yönünün büyüklüğünden daha önemli olduğunu ve kritik stokun yöntemler arasındaki farkın çoğunu kapattığını göstermiştir. Sonuçların ürüne ve döneme göre değişmesi, modelin referansla birlikte izlenmesini gerektirir. Bir sonraki adım, uygulamayı kullanan bir işletmenin satış verisiyle değerlendirmedir.
 
 ## 11. Kaynakça ve GitHub Deposu Eşleştirmesi
 
@@ -1128,21 +1193,25 @@ Son 30 günlük yapay veri testinde XGBoost'un MAE değeri haftalık referansa g
 14. IETF, “RFC 9457: Problem Details for HTTP APIs”. https://www.rfc-editor.org/rfc/rfc9457
 15. Keycloak belgeleri. https://www.keycloak.org/documentation
 16. React belgeleri. https://react.dev/
+17. D. Chen, “Online Retail II”, UCI Machine Learning Repository, 2012. CC BY 4.0. doi: 10.24432/C5CG6D. https://archive.ics.uci.edu/dataset/502/online+retail+ii
+18. S. Makridakis, E. Spiliotis ve V. Assimakopoulos, “The M5 competition: Background, organization, and implementation”, *International Journal of Forecasting*, 38(4), 2022, s. 1325–1336. doi: 10.1016/j.ijforecast.2021.07.007. Veri kopyası: https://github.com/Nixtla/m5-forecasts
+19. A. A. Syntetos, J. E. Boylan ve J. D. Croston, “On the categorization of demand patterns”, *Journal of the Operational Research Society*, 56(5), 2005, s. 495–503.
+20. R. J. Hyndman ve A. B. Koehler, “Another look at measures of forecast accuracy”, *International Journal of Forecasting*, 22(4), 2006, s. 679–688. doi: 10.1016/j.ijforecast.2006.03.001
 
-Çevrimiçi kaynaklara 22 Aralık 2026 tarihinde erişilmiştir.
+Çevrimiçi kaynaklara 22 Aralık 2026, son dört kaynağa 27 Aralık 2026 tarihinde erişilmiştir.
 
 ### 11.2. GitHub deposu eşleştirmesi
 
 Depo adresi: https://github.com/HakanSahinn/yapay-zeka-destekli-erp
 
-**Tablo 17.** Depo dizinleri ve rapordaki karşılıkları
+**Tablo 20.** Depo dizinleri ve rapordaki karşılıkları
 
 | Dizin | Başlıca dosyalar | Rapor bölümü |
 |---|---|---|
-| `01_DOKUMANTASYON` | `Bitirme_Projesi_Teknik_Raporu.md/.pdf`, `SRS_Gereksinim_Dokumani.pdf`, `UML_ve_ER_Diyagramlari.pdf`, `Rota_ERP_Juri_Sunumu.pdf`, `OpenApi.v1.json`, `Api_Examples.http`, `Delivery_Guide.md`, `Duzeltme_Raporu.md`, `run_general_checks.ps1`, `Ekranlar/` | 4, 7.2, 7.3, 9, 10 |
+| `01_DOKUMANTASYON` | `Bitirme_Projesi_Teknik_Raporu.md/.pdf`, `Ilerleme_Raporu.md/.pdf`, `SRS_Gereksinim_Dokumani.pdf`, `UML_ve_ER_Diyagramlari.pdf`, `Rota_ERP_Juri_Sunumu.pdf`, `OpenApi.v1.json`, `Api_Examples.http`, `Delivery_Guide.md`, `Duzeltme_Raporu.md`, `run_general_checks.ps1`, `Ekranlar/` | 4, 7.2, 7.3, 9, 10 |
 | `02_VERITABANI` | `Create_Database.sql`, `Database_Design_and_Scripts.sql`, `Sample_Data.sql` | 6, 9.4 |
 | `03_BACKEND_SOURCE_CODE` | `ERP.sln`; `ERP.Entities`, `ERP.DataAccess`, `ERP.Business`, `ERP.WebAPI`, `ERP.IntegrationChecks`, `ERP.MrpChecks` | 5, 7, 9 |
-| `04_AI_MODULE` | `Demand_Forecasting.py`, `main.py`, `repository.py`, `seed_synthetic_data.py`, `demo_company.py`, `evaluate_history.py`, `tests/`, `artifacts/`, `Model_Performans_Raporu.md/.pdf`, `requirements.txt` | 6.4, 8 |
+| `04_AI_MODULE` | `Demand_Forecasting.py`, `main.py`, `repository.py`, `seed_synthetic_data.py`, `demo_company.py`, `evaluate_history.py`, `experiments/`, `tests/`, `artifacts/`, `Model_Performans_Raporu.md/.pdf`, `requirements.txt` | 6.4, 8 |
 | `05_DEV_ENVIRONMENT` | `install_runtime.ps1`, `development.ps1`, `backup_restore.py`, `runtime-lock.json` | 9.4 |
 | `06_FRONTEND` | React arayüzü (`src/`), `package.json` | 5, 9 |
 

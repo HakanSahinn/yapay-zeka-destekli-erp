@@ -1,6 +1,10 @@
-# Düzeltme raporu — 23 Aralık 2026
+# Düzeltme raporu — 27 Aralık 2026
 
 Proje, ön dosyayla (`Bitirme Projesi.pdf`) karşılaştırılarak baştan incelendi; bulunan eksik ve hatalar giderildi. Bu sayfa neyin değiştiğini, neyin çalıştırılarak doğrulandığını ve neyin açık kaldığını yazar.
+
+## 27 Aralık: jüri geri bildirimi
+
+Üç yapay ürünle sınırlı değerlendirme 256 ürüne (96 yapay, 160 gerçek) çıkarıldı, on tahmin yöntemi karşılaştırıldı ve hatanın satın alma önerisine etkisi stok benzetimiyle ölçüldü. Sonuçlar [ilerleme raporundadır](Ilerleme_Raporu.pdf). Uygulama kodu, veritabanı ve tahmin servisi değişmedi; genel koşuya 24 deney kontrolü eklendi.
 
 ## 23 Aralık düzeltmeleri
 
@@ -44,16 +48,16 @@ Bütün ekranlar Lacivert tasarıma geçirildi: koyu lacivert menü, Public Sans
 
 ## Doğrulama
 
-Genel koşu 23.12.2026 tarihinde 00:05–00:09 arasında tamamlandı. Tüm kontroller geçti.
+Genel koşu 27.12.2026 tarihinde 21:55–21:59 arasında tamamlandı. Tüm kontroller geçti.
 
 | Kontrol grubu | Sayı |
 |---|---|
 | Sunucu: iş kuralları, SQL, HTTP, yetki, sözleşme | 426 |
 | Arayüz | 190 |
-| Python birim | 41 |
+| Python birim | 65 |
 | Python SQL ve servis | 17 |
 | Uçtan uca tahmin ve ikmal | 45 |
-| **Toplam** | **719** |
+| **Toplam** | **743** |
 
 - Aynı koşuda üç rolle gerçek Keycloak girişi, 401/403, fatura ve tahsilat yaşam döngüsü, canlı ikmal hesabı, tipli istemci akışı ve yeniden başlatma sonrası verinin korunması geçti.
 - Geçici veritabanında Edge ile satış onayı, iptali ve hareketlerin geri alınması doğrulandı. Örnek SQL iki kez çalıştırıldı.
@@ -68,7 +72,8 @@ Genel koşu 23.12.2026 tarihinde 00:05–00:09 arasında tamamlandı. Tüm kontr
 
 ## Açık kalanlar
 
-- Tahmin yapay veriyle ölçüldü; gerçek işletme başarısı değildir. MAPE yüksektir: model test ayının başındaki kampanya sıçramasını yalnızca kısmen yakalar, sonrasındaki az satışlı günleri de fazla tahmin eder.
+- XGBoost seyrek satışta fazla tahmin yapar; nedeni ve denenmiş düzeltmesi ilerleme raporundadır, uygulamaya eklenmedi. Uygulamayı kullanan bir işletmenin verisiyle ölçüm yapılmadı.
+- Üç demo ürününde MAPE yüksektir: model, kampanyanın ardından gelen az satışlı günleri fazla tahmin eder.
 - Kurulum ikinci bir bilgisayarda denenmedi. Yük ve sızma testi yapılmadı.
 - Tek depo, tek para birimi; stok sayım düzeltmesi, iade, e-Fatura ve mobil uygulama yoktur. Tam liste SRS'nin 5. bölümündedir.
 - Demo verisi kurulduğu günden bir gün öncesinde biter. Sunumdan önce `development.ps1 refresh_demo` çalıştırılmalıdır.

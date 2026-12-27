@@ -79,6 +79,10 @@ Teknik kaynaklar:
 Windows uçtan uca test koşucusu: ./run_checks.ps1 (kendi benzersiz test DB'sini oluşturur ve temizler).
 Tam koşucu: ../01_DOKUMANTASYON/run_full_checks.ps1. Son sonuç: [düzeltme raporu](../01_DOKUMANTASYON/Duzeltme_Raporu.md).
 
+## Genişletilmiş deneyler
+
+`experiments/`, 96 yapay ve 160 gerçek ürünle on tahmin yöntemini karşılaştırır ve hatanın satın alma önerisine etkisini stok benzetimiyle ölçer. Servis bu klasörü kullanmaz. [Çalıştırma](experiments/README.md), [sonuçlar](../01_DOKUMANTASYON/Ilerleme_Raporu.pdf).
+
 ## Gerçek veriyle çevrimdışı değerlendirme
 
 evaluate_history.py CSV dosyasını tek tenant ve açık günlük gözlemlerle doğrular; iç model seçimi ve ayrı dış test pencereleriyle değerlendirme üretir. SQL yazımı veya canlı model değişikliği yapmaz. [Sözleşme ve komutlar](../01_DOKUMANTASYON/Gelistirme_Kayitlari/Phase8_Runbook.md), [ilk sonuçlar](../01_DOKUMANTASYON/Gelistirme_Kayitlari/Phase8_Checks.md).

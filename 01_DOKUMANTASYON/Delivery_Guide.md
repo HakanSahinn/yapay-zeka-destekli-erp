@@ -13,6 +13,7 @@ Bu teslim, stok ve cari hareketlerini fatura yaşam döngüsüyle yöneten, 30 g
 | Yerel kimlik ve süreç yönetimi | [Ortam rehberi](../05_DEV_ENVIRONMENT/README.md) |
 | Jüri sunumu ve teknik savunma | [Sunum](Rota_ERP_Juri_Sunumu.pdf), [Teknik özet](Technical_Summary.md) |
 | Bitirme projesi teknik raporu | [PDF](Bitirme_Projesi_Teknik_Raporu.pdf), [Markdown](Bitirme_Projesi_Teknik_Raporu.md) |
+| İlerleme raporu (genişletilmiş deneyler) | [PDF](Ilerleme_Raporu.pdf), [deney kodu](../04_AI_MODULE/experiments/README.md) |
 | Gereksinim ve diyagramlar | [SRS](SRS_Gereksinim_Dokumani.pdf), [UML ve ER](UML_ve_ER_Diyagramlari.pdf) |
 | Güncel test sonucu | [Düzeltme raporu](Duzeltme_Raporu.md) |
 

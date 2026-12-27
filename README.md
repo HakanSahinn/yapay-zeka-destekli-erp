@@ -34,6 +34,7 @@ Tahmin servisi ayrı çalışır ve satış geçmişini yalnızca okur; stok ve 
 | Belge | Konum |
 |---|---|
 | Bitirme projesi teknik raporu | [PDF](01_DOKUMANTASYON/Bitirme_Projesi_Teknik_Raporu.pdf), [Markdown](01_DOKUMANTASYON/Bitirme_Projesi_Teknik_Raporu.md) |
+| İlerleme raporu: 256 ürün, on tahmin yöntemi, ikmal etkisi | [PDF](01_DOKUMANTASYON/Ilerleme_Raporu.pdf), [Markdown](01_DOKUMANTASYON/Ilerleme_Raporu.md) |
 | Yazılım gereksinimleri (SRS) | [SRS_Gereksinim_Dokumani.pdf](01_DOKUMANTASYON/SRS_Gereksinim_Dokumani.pdf) |
 | ER, sınıf, kullanım ve sıra diyagramları | [UML_ve_ER_Diyagramlari.pdf](01_DOKUMANTASYON/UML_ve_ER_Diyagramlari.pdf) |
 | Model performans raporu | [Model_Performans_Raporu.pdf](04_AI_MODULE/Model_Performans_Raporu.pdf) |
@@ -85,8 +86,8 @@ Servisleri durdurmak için `development.ps1 stop` kullanılır; veriler kalır. 
 .\01_DOKUMANTASYON\run_general_checks.ps1
 ```
 
-Birim, SQL, HTTP, arayüz ve uçtan uca tahmin kontrollerini, ardından gerçek oturum açma, satış ve yeniden başlatma akışını çalıştırır. Son koşuda 719 kontrolün tamamı geçti (23.12.2026).
+Birim, SQL, HTTP, arayüz ve uçtan uca tahmin kontrollerini, ardından gerçek oturum açma, satış ve yeniden başlatma akışını çalıştırır. Son koşuda 743 kontrolün tamamı geçti (27.12.2026).
 
 ## Sınırlar
 
-Tek depo ve tek para birimiyle çalışır; e-Fatura ve mobil uygulama yoktur. Demo verisi yapaydır, tahmin gerçek işletme verisiyle doğrulanmadı. Tam liste SRS'nin 5. bölümündedir.
+Tek depo ve tek para birimiyle çalışır; e-Fatura ve mobil uygulama yoktur. Demo verisi yapaydır. Tahmin yöntemleri herkese açık iki gerçek satış kümesiyle de karşılaştırıldı; uygulamayı kullanan bir işletmenin verisiyle doğrulanmadı. Tam liste SRS'nin 5. bölümündedir.

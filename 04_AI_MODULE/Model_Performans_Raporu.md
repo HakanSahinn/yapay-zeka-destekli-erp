@@ -2,8 +2,8 @@
 
 ## Veri ve deney tasarımı
 
-Üretim zamanı (UTC): 2026-12-22T21:16:39.907873+00:00
-Kaynak: ayrı, koşu sonunda temizlenen LocalDB üzerinde sentetik satışlar. 2024-12-23–2026-12-22; 730 gün ve 3 ürün.
+Üretim zamanı (UTC): 2026-12-27T18:57:02.933501+00:00
+Kaynak: ayrı, koşu sonunda temizlenen LocalDB üzerinde sentetik satışlar. 2024-12-27–2026-12-26; 730 gün ve 3 ürün.
 
 RNG seed=42. Hafta sonu düşüşü, yıllık mevsimsellik ve belirli kampanya günlerinde sıçrama içerir. Gerçek işletme verisi kullanılmadı.
 
@@ -17,20 +17,20 @@ Tahmin recursive 30 adımdır; gelecek günlerin gerçek satışları gecikme/or
 
 | Ürün | Aday | MAE | RMSE | MAPE % | WAPE % |
 |---|---|---:|---:|---:|---:|
-| Demo 1 | xgboost | 4.690 | 5.790 | 34.293 | 31.477 |
-| Demo 1 | seasonal_naive | 5.033 | 6.829 | 37.548 | 33.781 |
-| Demo 2 | xgboost | 13.765 | 14.687 | 86.617 | 56.489 |
-| Demo 2 | seasonal_naive | 12.600 | 17.035 | 71.178 | 51.710 |
-| Demo 3 | xgboost | 11.098 | 13.286 | 35.492 | 30.942 |
-| Demo 3 | seasonal_naive | 15.067 | 20.432 | 45.253 | 42.007 |
+| Demo 1 | xgboost | 5.998 | 7.132 | 52.016 | 47.229 |
+| Demo 1 | seasonal_naive | 11.000 | 12.660 | 92.916 | 86.614 |
+| Demo 2 | xgboost | 10.182 | 11.513 | 70.913 | 49.266 |
+| Demo 2 | seasonal_naive | 21.900 | 23.927 | 125.440 | 105.968 |
+| Demo 3 | xgboost | 7.581 | 9.446 | 27.213 | 23.939 |
+| Demo 3 | seasonal_naive | 24.533 | 28.242 | 82.134 | 77.474 |
 
 ## Model seçimi ve zayıflıklar
 
 | Ürün | Validation seçimi | XGBoost validation MAE | Referans validation MAE | Seçilen model testte referanstan kötü mü? |
 |---|---|---:|---:|---|
-| Demo 1 | xgboost | 2.280 | 3.450 | Hayır |
-| Demo 2 | xgboost | 3.569 | 5.367 | Evet |
-| Demo 3 | xgboost | 3.740 | 4.483 | Hayır |
+| Demo 1 | xgboost | 2.915 | 4.050 | Hayır |
+| Demo 2 | xgboost | 4.912 | 7.100 | Hayır |
+| Demo 3 | xgboost | 4.396 | 6.967 | Hayır |
 
 MAE ve RMSE ürün miktarı birimindedir. MAPE sıfır gerçek satış günlerini dışlar; dışlanan gün sayısı ham JSON'da bulunur. WAPE bütün günleri kapsar. MAPE/WAPE paydası sıfırsa null kullanılır; sıfır günleri keyfi epsilon ile doldurulmaz.
 
