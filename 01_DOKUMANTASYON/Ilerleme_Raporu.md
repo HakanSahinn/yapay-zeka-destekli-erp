@@ -10,7 +10,7 @@ Bu rapor, jüri geri bildiriminde istenen üç çalışmayı ve sonuçlarını s
 | XGBoost'un farklı algoritmalarla karşılaştırılması | Aynı ürün ve aynı test pencerelerinde on yöntem | XGBoost düzenli satışta haftalık referanstan belirgin iyi, seyrek satışta on yöntemin en kötüsü. Genelde en düşük hata SARIMA ve Holt-Winters'ta. |
 | Tahmin hatasının satın alma önerisine etkisi | ERP'nin ikmal formülü gün gün işleyen bir stok benzetiminde çalıştırıldı | Belirleyici olan hatanın büyüklüğünden çok yönü. Kritik stok, yöntemler arasındaki farkın çoğunu kapatıyor. |
 
-Deneyler sırasında XGBoost'un seyrek satıştaki hatasının nedeni de bulundu ve bir düzeltme, deneyde hiç kullanılmamış 346 yeni üründe sınandı (Bölüm 3). ERP uygulamasında henüz değişiklik yapılmadı; öneriler Bölüm 5'tedir.
+Deneyler sırasında XGBoost'un seyrek satıştaki hatasının nedeni de bulundu ve bir düzeltme, deneyde hiç kullanılmamış 346 yeni üründe sınandı (Bölüm 3). ERP uygulamasında yalnızca “Tedarik süresi” alanının açıklaması düzeltildi; diğer öneriler Bölüm 5'tedir.
 
 ## 1. Veri ve yöntem
 
@@ -226,12 +226,11 @@ Son satır kullanım biçimiyle ilgili önemli bir bulgudur. Haftada bir sipari�
 
 ## 5. Projeye etkisi ve öneriler
 
-Aşağıdaki değişiklikler uygulanmadı; jüri ve danışman görüşüne sunulmaktadır.
+“Tedarik süresi” alanının açıklaması Bölüm 4'teki bulguya göre düzeltildi: ekran artık malın gelme süresi ile iki sipariş arasındaki günün toplamını istemektedir. Aşağıdaki değişiklikler uygulanmadı; jüri ve danışman görüşüne sunulmaktadır.
 
 1. **Takvim konumu olmayan XGBoost'un üçüncü aday olarak eklenmesi.** Yeni paket gerektirmez, yeni ürünlerde sınanmıştır.
-2. **“Tedarik süresi” alanına açıklama eklenmesi.** Yazılacak sürenin tedarik süresi ile sipariş aralığının toplamı olduğu ekranda belirtilmelidir.
-3. **Öneri ekranında yanlılığın da gösterilmesi.** Bugün yalnızca ortalama mutlak hata gösterilmektedir; stok sonucunu daha iyi açıklayan ölçü yanlılıktır.
-4. **SARIMA veya Holt-Winters'ın aday havuzuna alınması.** Genelde en düşük hatayı verdiler; ancak tahmin servisine yeni bir paket (statsmodels) gerektirir.
+2. **Öneri ekranında yanlılığın da gösterilmesi.** Bugün yalnızca ortalama mutlak hata gösterilmektedir; stok sonucunu daha iyi açıklayan ölçü yanlılıktır.
+3. **SARIMA veya Holt-Winters'ın aday havuzuna alınması.** Genelde en düşük hatayı verdiler; ancak tahmin servisine yeni bir paket (statsmodels) gerektirir.
 
 ## 6. Sınırlar
 

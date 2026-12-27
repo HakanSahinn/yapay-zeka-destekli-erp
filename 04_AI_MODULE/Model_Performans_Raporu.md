@@ -2,7 +2,7 @@
 
 ## Veri ve deney tasarımı
 
-Üretim zamanı (UTC): 2026-12-27T18:57:02.933501+00:00
+Üretim zamanı (UTC): 2026-12-27T19:15:29.945116+00:00
 Kaynak: ayrı, koşu sonunda temizlenen LocalDB üzerinde sentetik satışlar. 2024-12-27–2026-12-26; 730 gün ve 3 ürün.
 
 RNG seed=42. Hafta sonu düşüşü, yıllık mevsimsellik ve belirli kampanya günlerinde sıçrama içerir. Gerçek işletme verisi kullanılmadı.

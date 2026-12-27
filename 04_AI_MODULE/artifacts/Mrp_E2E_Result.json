@@ -1,10 +1,10 @@
 {
-  "GeneratedAt": "2026-12-27T18:57:01.9025615+00:00",
+  "GeneratedAt": "2026-12-27T19:15:28.9389092+00:00",
   "PlanningDate": "2026-12-27",
   "IncomingQuantitySource": "planner_input",
   "Suggestions": [
     {
-      "ProductId": "996f55d1-757b-5616-ad3d-3d0aaed830da",
+      "ProductId": "37aa53b1-3092-5646-9ab7-79642f21e35e",
       "Code": "DEMO-P1",
       "LeadTimeDays": 30,
       "CurrentStock": 100.0000,
@@ -16,7 +16,7 @@
       "SelectedModelTestMae": 5.998107274373372,
       "BaselineTestMae": 11,
       "ModelUnderperformsBaseline": false,
-      "StockRowVersion": "AAAAAAABtQY=",
+      "StockRowVersion": "AAAAAAABtQU=",
       "OverdueIncomingQuantity": null,
       "SelectedModelTestRmse": 7.132349075156221,
       "BaselineTestRmse": 12.659647177811342,
@@ -388,7 +388,7 @@
       ]
     },
     {
-      "ProductId": "2542c8c4-ee72-528c-8ef7-1b8dd47e8ccb",
+      "ProductId": "b39e1f12-2f81-59ba-bd28-f8bf2ed7585b",
       "Code": "DEMO-P2",
       "LeadTimeDays": 30,
       "CurrentStock": 100.0000,
@@ -400,7 +400,7 @@
       "SelectedModelTestMae": 10.181599140167236,
       "BaselineTestMae": 21.9,
       "ModelUnderperformsBaseline": false,
-      "StockRowVersion": "AAAAAAABtQU=",
+      "StockRowVersion": "AAAAAAABtQY=",
       "OverdueIncomingQuantity": null,
       "SelectedModelTestRmse": 11.513332931663063,
       "BaselineTestRmse": 23.926972228010797,
@@ -772,7 +772,7 @@
       ]
     },
     {
-      "ProductId": "ce1eeea2-ac61-5bd5-97c9-06434edaa402",
+      "ProductId": "3ae0e19b-b4a2-5dd4-852f-4f527661f07b",
       "Code": "DEMO-P3",
       "LeadTimeDays": 30,
       "CurrentStock": 100.0000,

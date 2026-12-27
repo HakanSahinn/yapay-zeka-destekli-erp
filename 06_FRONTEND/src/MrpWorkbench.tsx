@@ -42,7 +42,7 @@ export function MrpPage({canWrite}:{canWrite:boolean}){
     <form className="p-5" onSubmit={e=>{e.preventDefault();run();}}>
      <fieldset disabled={action.busy} className="space-y-5">
       <CardPicker label="Ürün" product value={product} onChange={value=>{setProduct(value);reset();}}/>
-      <ControlField label="Tedarik süresi (gün)" hint="Siparişin depoya ulaşması için geçen süre">
+      <ControlField label="Tedarik süresi (gün)" hint="Malın gelme süresi ile iki sipariş arasındaki günün toplamı. Örnek: 7 günde geliyor ve haftada bir sipariş veriyorsanız 14.">
        <Input required type="number" min={1} max={30} step={1} value={days} onChange={e=>{setDays(e.target.value);reset();}}/>
       </ControlField>
       <ControlField label="Beklenen giriş kaynağı">

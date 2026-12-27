@@ -1021,7 +1021,7 @@ XGBoost'un hatası düzenli satışta haftalık referanstan %20 düşüktür. Se
 | %50 | %90,1 / 2,8 | %100,0 / 15,5 | %100,0 / 8,8 | %57,3 / 1,4 | %93,1 / 4,4 |
 <!-- tablo sonu -->
 
-Hatanın yönü büyüklüğünden daha belirleyicidir: sürekli eksik tahmin satış kaybettirir, sürekli fazla tahmin stok biriktirir, rastgele hata ise büyük ölçüde birbirini götürür. Haftada bir sipariş verilirken ekrana yalnızca 7 günlük tedarik süresi yazılırsa hatasız tahmin bile talebin ancak %80,6'sını karşılar; süreye sipariş aralığı da eklenmelidir. Yöntemin ayrıntıları, istatistik testleri ve sınırlar `Ilerleme_Raporu.pdf` belgesindedir.
+Hatanın yönü büyüklüğünden daha belirleyicidir: sürekli eksik tahmin satış kaybettirir, sürekli fazla tahmin stok biriktirir, rastgele hata ise büyük ölçüde birbirini götürür. Haftada bir sipariş verilirken ekrana yalnızca 7 günlük tedarik süresi yazılırsa hatasız tahmin bile talebin ancak %80,6'sını karşılar; süreye sipariş aralığı da eklenmelidir. Ekrandaki açıklama buna göre düzeltilmiştir. Yöntemin ayrıntıları, istatistik testleri ve sınırlar `Ilerleme_Raporu.pdf` belgesindedir.
 
 ## 9. Test, Doğrulama ve Çalıştırma Rehberi
 
@@ -1029,7 +1029,7 @@ Hatanın yönü büyüklüğünden daha belirleyicidir: sürekli eksik tahmin sa
 
 Kontroller `run_general_checks.ps1` betiğiyle tek komutla çalıştırılır. Veritabanı kontrolleri sahte bir depo yerine gerçek SQL Server LocalDB üzerinde, benzersiz adlı geçici veritabanlarında yapılır.
 
-**Tablo 16.** Son genel koşu (27.12.2026, 21:55–21:59)
+**Tablo 16.** Son genel koşu (27.12.2026, 22:14–22:17)
 
 | Kontrol grubu | Başarılı | Başarısız |
 |---|---|---|

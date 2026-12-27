@@ -567,6 +567,37 @@ def architecture():
     return d.svg()
 
 
+def experiment_slides(slide, cards, picture):
+    """256 ürünlük deneyin iki sayfası; sayılar deney kaydından okunur, grafikleri build_progress_report.py çizer."""
+    data = json.loads((AI / "artifacts/Experiment_Results.json").read_text(encoding="utf-8"))
+    mase = lambda group, name, digits=2: tr(data["accuracy"][group][name]["mase"], digits)
+    ranked = lambda group: sorted((n for n, v in data["accuracy"][group].items() if "rank_mase" in v), key=lambda n: data["accuracy"][group][n]["mase"])
+    response, products = data["error_response"], data["products"]
+    fill = lambda scenario, kind, size: response[scenario]["tümü"][kind][size]["fill_rate"]
+    days = lambda size: tr(response["kritik_0"]["tümü"]["fazla"][size]["stock_days"], 1)
+    real = data["tests"]["gerçek"]["mase"]["pairs"]["seasonal_naive"]
+    sizes = list(response["ana"]["tümü"]["eksik"])
+    covered = max((z for z in sizes if fill("ana", "eksik", z) > .9995), key=float)
+    if ranked("tümü")[:2] != ["sarima", "holt_winters"] or ranked("seyrek")[-1] != "xgboost" or real["p_holm"] < .05:
+        raise SystemExit("Sunumdaki deney yorumu kayıtla uyuşmuyor.")
+    better = 100 * (1 - data["accuracy"]["düzenli"]["xgboost"]["mase"] / data["accuracy"]["düzenli"]["seasonal_naive"]["mase"])
+    return [
+        slide("Genişletilmiş deney", f"{products['tümü']['count']} üründe on yöntem karşılaştırıldı",
+              f"{products['yapay']['count']} yapay, {products['gerçek']['count']} gerçek ürün (Online Retail II ve M5). Nokta ne kadar soldaysa hata o kadar azdır.",
+              f'<div class="chart plot"><img src="{picture("deney-yontemler.svg")}"></div>'
+              + cards(("Düzenli satış", f"XGBoost'un hatası haftalık referanstan %{tr(better, 0)} düşük."),
+                      ("Seyrek satış", f"XGBoost on yöntemin en kötüsü: {mase('seyrek', 'xgboost')}. Haftalık referans {mase('seyrek', 'seasonal_naive')}."),
+                      ("Bütün ürünler", f"En az hata SARIMA ({mase('tümü', 'sarima', 3)}) ve Holt-Winters'ta ({mase('tümü', 'holt_winters', 3)}). XGBoost {mase('tümü', 'xgboost', 3)}.")),
+              "Gerçek ürünlerde XGBoost ile haftalık referans arasında anlamlı fark çıkmadı. Seyrek satıştaki hatanın nedeni bulundu; düzeltmesi uygulamaya henüz eklenmedi."),
+        slide("Satın almaya etkisi", "Hatanın yönü, büyüklüğünden önemli", "ERP'nin ikmal formülü, haftada bir sipariş verilen bir stok benzetiminde çalıştırıldı.",
+              f'<div class="chart plot large"><img src="{picture("deney-hata-sunum.svg")}"></div>'
+              + cards(("Hep eksik tahmin", f"Satış kaybettirir. %30 eksik tahminde talebin %{tr(100 * (1 - fill('kritik_0', 'eksik', '0.3')), 1)}'i karşılanamaz."),
+                      ("Hep fazla tahmin", f"Stok biriktirir. %50 fazla tahminde ortanca stok {days(sizes[0])} günden {days('0.5')} güne çıkar."),
+                      ("Rastgele hata", f"Büyük ölçüde birbirini götürür. %30 hatada talebin %{tr(100 * fill('kritik_0', 'rastgele', '0.3'), 1)}'i karşılanır.")),
+              f"5 günlük kritik stok, %{tr(100 * float(covered), 0)}'a kadar eksik tahmini tamamen karşılar. Haftada bir sipariş verilirken yalnızca teslim süresi yazılırsa hatasız tahmin bile "
+              f"talebin %{tr(100 * data['stock']['aralik_yazilmadi']['tümü']['perfect']['fill_rate'], 1)}'sını karşılar; ekrandaki açıklama buna göre düzeltildi.")]
+
+
 def build_slides(data):
     tests, results = data["tests"], data["evaluation"]["results"]
     picture = lambda name: (DOCS / "Ekranlar" / name).resolve().as_uri()
@@ -599,6 +630,7 @@ def build_slides(data):
         slide("Ölçüm sonuçları", "Son 30 günlük testte ürün bazında hata", f"730 günlük yapay veri, 3 ürün. XGBoost'un haftalık referanstan az hata yaptığı ürün: {best} / {len(results)}.",
               f'<div class="chart">{error_chart(results)}</div>',
               "MAE, tahminin günde ortalama kaç adet saptığıdır. MAPE yüksektir: model, kampanyanın ardından gelen az satışlı günleri fazla tahmin eder. Haftalık referans testten önceki haftayı tekrarlar; o hafta kampanyaysa fark büyür. Sonuçlar gerçek işletme başarısı değildir."),
+        *experiment_slides(slide, cards, picture),
         slide("Karar desteği", "Tahminden satın alma önerisine", "Öneri = tahmini talep + kritik eşik − mevcut stok − beklenen giriş",
               '<div class="wide tall">' + shot("ikmal.png", "A4 fotokopi kâğıdı için 30 günlük öneri. Adetle sayılan ürün tam sayıya yuvarlanır.") + "</div>",
               "Öneri kendiliğinden sipariş oluşturmaz. Geçmiş yetersizse veya servis kapalıysa nedeni gösterilir."),
@@ -608,20 +640,20 @@ def build_slides(data):
               f"{tests['total']} otomatik kontrol ile gerçek oturum, satış, tahmin ve yeniden başlatma testi geçti ({data['test_date']})."),
         slide("Sonuç ve sınırlar", "Bitirme projesinin teslimi", "Çalışan bir ERP çekirdeği, izlenebilir bir satış akışı ve ölçülen bir tahmin yöntemi.",
               cards(("Yazılım", "SQL kurulum betikleri, katmanlı .NET kaynağı, Python tahmin modülü ve web arayüzü."),
-                    ("Belgeler", "SRS, ER ve UML diyagramları, model performans raporu."),
+                    ("Belgeler", "SRS, ER ve UML diyagramları, teknik rapor, model ve ilerleme raporları."),
                     ("Doğrulama", f"{tests['total']} otomatik kontrol; gerçek oturum, tarayıcıda satış ve yeniden başlatma testi."),
                     ("Tahminin sınırı", "Sonuç talep türüne göre değişir; seyrek satışta hata büyür. Kampanya ve fiyat değişikliğini önceden bilmez."),
                     ("ERP'nin sınırı", "Tek depo, tek para birimi. Stok sayım düzeltmesi ve iade belgesi yok."),
                     ("Kapsam dışı", "e-Fatura, mobil uygulama ve bulut kurulumu.")),
-              "Tahmin yöntemlerinin 256 üründe karşılaştırması ilerleme raporundadır. Sıradaki adım: uygulamayı kullanan bir işletmenin verisiyle değerlendirme.")]
+              "Deneylerin ayrıntısı ilerleme raporundadır. Sıradaki adım: uygulamayı kullanan bir işletmenin verisiyle değerlendirme.")]
     css = ("section{height:176mm;break-after:page;position:relative}section:last-child{break-after:auto}h1{font-size:25pt}.kicker{color:#1a56b0;font-weight:600}.lead{font-size:14pt;margin-bottom:14pt}"
            ".cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12pt}.card{border:1pt solid #cdd7e6;border-radius:6pt;padding:11pt 13pt;background:#fbfcfe;break-inside:avoid}"
            ".card h3{color:#1a56b0;font-size:13.5pt;margin:0 0 4pt}.card p{font-size:11.5pt;margin:0}.split{display:grid;grid-template-columns:1.75fr 1fr;gap:14pt;align-items:start}.split>div:first-child{order:0}"
            ".split .card{margin-bottom:9pt}"
            "figure{margin:0}img{width:100%;border:1pt solid #cdd7e6;border-radius:5pt;display:block}figcaption{font-size:9.5pt;color:#51607a;margin-top:4pt}"
-           ".wide{margin:12pt auto 0;width:74%}.wide img{max-height:82mm;object-fit:cover;object-position:top}.tall{margin-top:0;width:80%}.tall img{max-height:104mm}"
-           ".chart{width:96%;margin:0 auto}.forecast{margin-top:16pt}.forecast h3{margin:0 0 4pt;font-size:12pt}.arch{width:92%;margin:0 auto}section:first-child{padding-top:34mm;box-sizing:border-box}section:first-child h1{font-size:33pt;line-height:1.2}section:first-child .cards{margin-top:16mm}.end{position:absolute;left:0;right:0;bottom:2mm;font-size:12.5pt;color:#17233b;margin:0}")
-    css += "section:nth-child(8) .split{grid-template-columns:1fr 1.5fr}"
+           ".wide{margin:12pt auto 0;width:74%}.wide img{max-height:82mm;object-fit:cover;object-position:top}.tall{margin-top:0;width:80%}.tall img{max-height:111mm}"
+           ".chart{width:96%;margin:0 auto}.plot{width:84%;margin-bottom:8pt}.plot img{border:0;border-radius:0}.large{width:100%}.forecast{margin-top:16pt}.forecast h3{margin:0 0 4pt;font-size:12pt}.arch{width:92%;margin:0 auto}section:first-child{padding-top:34mm;box-sizing:border-box}section:first-child h1{font-size:33pt;line-height:1.2}section:first-child .cards{margin-top:16mm}.end{position:absolute;left:0;right:0;bottom:2mm;font-size:12.5pt;color:#17233b;margin:0}")
+    css += "section:nth-child(10) .split{grid-template-columns:1fr 1.5fr}"
     print_pdf("Rota_ERP_Juri_Sunumu.pdf", "".join(pages), css=css, page="size:A4 landscape;margin:14mm 15mm 14mm")
 
 

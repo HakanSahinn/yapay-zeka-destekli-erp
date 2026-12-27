@@ -1,11 +1,11 @@
 {
   "source": "synthetic_phase4_test_database",
   "seed": {
-    "tenant_id": "391c40a0-6bce-442e-b8e0-3f9dcc8fab33",
+    "tenant_id": "e3d5302e-e211-4b8b-8011-61b1a8e5edcd",
     "products": [
-      "996f55d1-757b-5616-ad3d-3d0aaed830da",
-      "2542c8c4-ee72-528c-8ef7-1b8dd47e8ccb",
-      "ce1eeea2-ac61-5bd5-97c9-06434edaa402"
+      "37aa53b1-3092-5646-9ab7-79642f21e35e",
+      "b39e1f12-2f81-59ba-bd28-f8bf2ed7585b",
+      "3ae0e19b-b4a2-5dd4-852f-4f527661f07b"
     ],
     "start_date": "2024-12-27",
     "end_date": "2026-12-26",
@@ -22,7 +22,7 @@
   },
   "results": [
     {
-      "product_id": "996f55d1-757b-5616-ad3d-3d0aaed830da",
+      "product_id": "37aa53b1-3092-5646-9ab7-79642f21e35e",
       "schema_version": 1,
       "selected_model": "xgboost",
       "trained_through": "2026-12-26",
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "product_id": "2542c8c4-ee72-528c-8ef7-1b8dd47e8ccb",
+      "product_id": "b39e1f12-2f81-59ba-bd28-f8bf2ed7585b",
       "schema_version": 1,
       "selected_model": "xgboost",
       "trained_through": "2026-12-26",
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "product_id": "ce1eeea2-ac61-5bd5-97c9-06434edaa402",
+      "product_id": "3ae0e19b-b4a2-5dd4-852f-4f527661f07b",
       "schema_version": 1,
       "selected_model": "xgboost",
       "trained_through": "2026-12-26",

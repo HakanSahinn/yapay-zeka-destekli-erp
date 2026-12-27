@@ -4,7 +4,7 @@ Proje, ön dosyayla (`Bitirme Projesi.pdf`) karşılaştırılarak baştan incel
 
 ## 27 Aralık: jüri geri bildirimi
 
-Üç yapay ürünle sınırlı değerlendirme 256 ürüne (96 yapay, 160 gerçek) çıkarıldı, on tahmin yöntemi karşılaştırıldı ve hatanın satın alma önerisine etkisi stok benzetimiyle ölçüldü. Sonuçlar [ilerleme raporundadır](Ilerleme_Raporu.pdf). Uygulama kodu, veritabanı ve tahmin servisi değişmedi; genel koşuya 24 deney kontrolü eklendi.
+Üç yapay ürünle sınırlı değerlendirme 256 ürüne (96 yapay, 160 gerçek) çıkarıldı, on tahmin yöntemi karşılaştırıldı ve hatanın satın alma önerisine etkisi stok benzetimiyle ölçüldü. Sonuçlar [ilerleme raporundadır](Ilerleme_Raporu.pdf). Sunuma bu deneyleri anlatan iki sayfa eklendi. Uygulamada yalnızca “Tedarik süresi” alanının açıklaması değişti: deney, sipariş aralığı eklenmeden girilen sürenin satış kaybettirdiğini gösterdi. Veritabanı ve tahmin servisi aynı kaldı; genel koşuya 24 deney kontrolü eklendi.
 
 ## 23 Aralık düzeltmeleri
 
@@ -48,7 +48,7 @@ Bütün ekranlar Lacivert tasarıma geçirildi: koyu lacivert menü, Public Sans
 
 ## Doğrulama
 
-Genel koşu 27.12.2026 tarihinde 21:55–21:59 arasında tamamlandı. Tüm kontroller geçti.
+Genel koşu 27.12.2026 tarihinde 22:14–22:17 arasında tamamlandı. Tüm kontroller geçti.
 
 | Kontrol grubu | Sayı |
 |---|---|

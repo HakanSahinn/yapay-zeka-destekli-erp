@@ -149,21 +149,22 @@ def draw_accuracy(data):
     svg("deney-yontemler.svg", "Talep sınıfına göre on yöntemin tahmin hatası", width, bottom + 50, parts)
 
 
-def draw_response(data):
-    """Aynı büyüklükte üç tür hatanın karşılanamayan talebe ve stoğa etkisi."""
+def draw_response(data, name, scenarios):
+    """Aynı büyüklükte üç tür hatanın karşılanamayan talebe ve stoğa etkisi; sunumda yalnızca kritik stoksuz satır kullanılır."""
     looks = {"eksik": ("Hep eksik", "#b45309"), "fazla": ("Hep fazla", "#7c3aed"), "rastgele": ("Rastgele", "#0e9f6e")}
     width, parts, x = 900, [], 60
     for label, color in looks.values():
         parts.append(f'<path d="M{x} 14h24" stroke="{color}" stroke-width="2.4"/>' + text(x + 31, 18, label))
         x += 130
-    response, box, height = data["error_response"], 355, 150
+    response, box, height, drawn = data["error_response"], 355, 150, 0
     measures = (("Karşılanamayan talep (%)", lambda r: 100 * (1 - r["fill_rate"])), ("Ortanca stok (gün)", lambda r: r["stock_days"]))
-    for row, (title, value) in enumerate(measures):
-        series = {(s, k): [value(v) for v in response[s]["tümü"][k].values()] for s in ("ana", "kritik_0") for k in looks}
+    for title, value in measures:
+        series = {(s, k): [value(v) for v in response[s]["tümü"][k].values()] for s in scenarios for k in looks}
         limit = max(max(v) for v in series.values()) * 1.08
         tick = next(t for t in (1, 2, 4, 5, 10) if limit / t <= 5)
-        for column, scenario in enumerate(("ana", "kritik_0")):
-            left, top = 60 + column * 440, 62 + row * 222
+        for scenario in scenarios:
+            left, top = 60 + drawn % 2 * 440, 62 + drawn // 2 * 222
+            drawn += 1
             sizes = [float(z) for z in response[scenario]["tümü"]["eksik"]]
             at, up = lambda z: left + z / .5 * box, lambda v: top + height * (1 - v / limit)
             parts.append(text(left, top - 12, f'{title}, {"kritik stok 5 gün" if scenario == "ana" else "kritik stok yok"}', weight=600))
@@ -175,8 +176,9 @@ def draw_response(data):
                 points = list(zip(map(at, sizes), map(up, series[scenario, kind])))
                 parts.append(f'<path d="M{"L".join(f"{a:.1f} {b:.1f}" for a, b in points)}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round"/>'
                              + "".join(dot(a, b, color, 4) for a, b in points))
-    parts.append(text(60, 480, "Yatay eksen: tahminin ortalama mutlak hatası, günlük ortalama satışın yüzdesi.", color=MUTED))
-    svg("deney-hata-turu.svg", "Tahmin hatasının türüne göre karşılanamayan talep ve stok", width, 492, parts)
+    bottom = 36 + drawn // 2 * 222
+    parts.append(text(60, bottom, "Yatay eksen: tahminin ortalama mutlak hatası, günlük ortalama satışın yüzdesi.", color=MUTED))
+    svg(name, "Tahmin hatasının türüne göre karşılanamayan talep ve stok", width, bottom + 12, parts)
 
 
 def verify(text, data, short=False):
@@ -218,7 +220,8 @@ def verify(text, data, short=False):
 def main():
     data = json.loads((AI / "artifacts/Experiment_Results.json").read_text(encoding="utf-8"))
     draw_accuracy(data)
-    draw_response(data)
+    draw_response(data, "deney-hata-turu.svg", ("ana", "kritik_0"))
+    draw_response(data, "deney-hata-sunum.svg", ("kritik_0",))
     made = tables(data)
     verify(refresh(TECHNICAL, made), data, short=True)
     report = refresh(SOURCE, made)

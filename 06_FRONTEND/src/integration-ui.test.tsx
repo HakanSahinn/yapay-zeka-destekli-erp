@@ -60,6 +60,7 @@ it('defaults MRP to recorded open orders without a manual incoming field',async(
  await screen.findByRole('option',{name:/P-001/});
  await userEvent.selectOptions(screen.getByLabelText('Ürün'),'p1');
  expect(screen.queryByLabelText('Dönem içinde teyitli giriş miktarı')).not.toBeInTheDocument();
+ expect(screen.getByLabelText(/^Tedarik süresi/).closest('label')).toHaveTextContent(/iki sipariş arasındaki günün toplamı/);
  await userEvent.click(screen.getByRole('button',{name:'İkmal önerisini hesapla'}));
  await waitFor(()=>expect(calls.some(c=>c.path==='/api/mrp/from-orders')).toBe(true));
  const call=calls.find(c=>c.path==='/api/mrp/from-orders')!;

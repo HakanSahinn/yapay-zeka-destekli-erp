@@ -33,6 +33,7 @@ REQUIRED_DELIVERABLES = {"01_DOKUMANTASYON/SRS_Gereksinim_Dokumani.pdf", "01_DOK
 EXACT |= REQUIRED_DELIVERABLES | {"01_DOKUMANTASYON/Rota_ERP_Juri_Sunumu.pdf", "01_DOKUMANTASYON/Bitirme_Projesi_Teknik_Raporu.pdf",
                                   "01_DOKUMANTASYON/Ilerleme_Raporu.pdf",
                                   "01_DOKUMANTASYON/Ekranlar/deney-yontemler.svg", "01_DOKUMANTASYON/Ekranlar/deney-hata-turu.svg",
+                                  "01_DOKUMANTASYON/Ekranlar/deney-hata-sunum.svg",
                                   "01_DOKUMANTASYON/Ekranlar/gercek-tahmin.svg", "06_FRONTEND/components.json"}
 EXACT |= {f"01_DOKUMANTASYON/Ekranlar/{name}.png" for name in ("pano", "ekstre", "ikmal", "bildirim", "ssms-diyagram")}
 EXACT |= {f"06_FRONTEND/src/assets/fonts/{name}" for name in ("public-sans-latin.woff2", "public-sans-latin-ext.woff2", "OFL.txt")}
